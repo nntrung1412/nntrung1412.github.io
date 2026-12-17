@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "name": "Quản lý thư viện",
+    "hours": "Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
+    "loanDays": 14,
+    "fine": 2000,
+    "max": 5,
+    "pin": "1234",
+    "notice": "Chào mừng bạn đến với hệ thống quản lý thư viện trực tuyến."
+  },
+  "books": [
+    {
+      "id": "B001",
+      "title": "Mắt biếc",
+      "author": "Nguyễn Nhật Ánh",
+      "ddc": "895.92234",
+      "isbn": "9786041000011",
+      "year": 2019,
+      "copies": 4,
+      "avail": 3
+    },
+    {
+      "id": "B002",
+      "title": "Dế Mèn phiêu lưu ký",
+      "author": "Tô Hoài",
+      "ddc": "895.9223",
+      "isbn": "9786041000028",
+      "year": 2020,
+      "copies": 3,
+      "avail": 3
+    },
+    {
+      "id": "B003",
+      "title": "Sapiens: Lược sử loài người",
+      "author": "Yuval Noah Harari",
+      "ddc": "909",
+      "isbn": "9786041000035",
+      "year": 2018,
+      "copies": 2,
+      "avail": 1
+    },
+    {
+      "id": "B004",
+      "title": "Lập trình Python cơ bản",
+      "author": "Nguyễn Văn An",
+      "ddc": "005.133",
+      "isbn": "9786041000042",
+      "year": 2022,
+      "copies": 5,
+      "avail": 5
+    },
+    {
+      "id": "B005",
+      "title": "Nguyên lý Marketing",
+      "author": "Philip Kotler",
+      "ddc": "658.8",
+      "isbn": "9786041000059",
+      "year": 2021,
+      "copies": 2,
+      "avail": 2
+    },
+    {
+      "id": "B006",
+      "title": "Quản trị thư viện hiện đại",
+      "author": "Trần Thị Mai",
+      "ddc": "025.1",
+      "isbn": "9786041000066",
+      "year": 2023,
+      "copies": 2,
+      "avail": 1
+    }
+  ],
+  "loans": [
+    {
+      "id": "L001",
+      "member": "Lê Minh Châu (TV0231)",
+      "bookId": "B001",
+      "out": "2026-11-27",
+      "due": "2026-12-11",
+      "back": null
+    },
+    {
+      "id": "L002",
+      "member": "Phạm Quốc Bảo (TV0412)",
+      "bookId": "B003",
+      "out": "2026-12-14",
+      "due": "2026-12-28",
+      "back": null
+    },
+    {
+      "id": "L003",
+      "member": "Võ Thanh Hà (TV0158)",
+      "bookId": "B006",
+      "out": "2026-12-15",
+      "due": "2026-12-29",
+      "back": null
+    }
+  ]
+}
