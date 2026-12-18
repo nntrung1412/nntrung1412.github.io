@@ -8,10 +8,10 @@
 <link rel="canonical" href="https://nntrung1412.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Quản lý thư viện | Biên mục, mượn trả, phạt quá hạn, chatbot AI">
-<meta property="og:description" content="Website quản lý thư viện do Nguyễn Ngọc Trung thực hiện.">
+<meta property="og:description" content="Website quản lý thư viện do nhóm sinh viên Nguyễn Ngọc Trung và Lê Thanh Phong thực hiện, giảng viên hướng dẫn Nguyễn Hữu Trung.">
 <meta property="og:url" content="https://nntrung1412.github.io/">
 <meta name="theme-color" content="#0a1f3c">
-<meta name="author" content="Nguyễn Ngọc Trung">
+<meta name="author" content="Nguyễn Ngọc Trung, Lê Thanh Phong">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5a524'/%3E%3Cpath d='M8 8h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H8zM24 8h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z' fill='%230a1f3c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,7 +85,7 @@ th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vert
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
 footer{background:var(--navy);color:#b9c9db;padding:44px 0 36px;margin-top:0}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
-footer strong{display:block;color:#fff;font:700 1.25rem Newsreader,serif}footer .by{font-size:1rem}footer .by b{color:var(--gold);font-size:1.15rem}
+footer strong{display:block;color:#fff;font:700 1.25rem Newsreader,serif}footer .by{font-size:1rem}footer .by span{display:block;margin-top:14px;font-size:.75rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}footer .by span:first-child{margin-top:0}footer .by b{display:block;color:#fff;font-weight:600}
 footer nav a{padding:4px 10px}
 #cb-btn{position:fixed;right:22px;bottom:22px;z-index:40;width:62px;height:62px;border-radius:50%;border:0;background:var(--gold);color:#2b1a00;font-size:1.6rem;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 #cb{position:fixed;right:22px;bottom:96px;z-index:40;width:min(380px,calc(100vw - 44px));height:490px;max-height:70vh;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
@@ -95,13 +95,30 @@ footer nav a{padding:4px 10px}
 #cb form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px;background:var(--paper)}.chips button{border:1px solid var(--teal);color:var(--teal-d);background:#fff;border-radius:99px;padding:4px 12px;font:500 .8rem "Be Vietnam Pro",sans-serif;cursor:pointer}
 @media(max-width:900px){.hero-in,.grid3,.steps{grid-template-columns:1fr}.grid4,.stats{grid-template-columns:repeat(2,1fr)}.ccard{transform:none}.steps li::after{display:none}.hero{padding-top:48px}nav a{padding:6px 9px;font-size:.88rem}section.blk{padding:60px 0}}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.92rem;margin:4px 0 16px}.chk input{width:auto;margin-top:5px}
+.info{margin:0;padding-left:20px;color:var(--ink2);font-size:.95rem}.info li{margin-bottom:8px}
+.lcard{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);margin-top:18px}
+.lc-h{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--gold)}.lc-h span{color:var(--gold);font-size:.75rem;font-weight:700;letter-spacing:.08em}
+.lc-b{padding:16px 18px}.lc-b h3{margin-bottom:10px}.lc-b dl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;margin:0;font-size:.92rem}.lc-b dt{color:var(--ink2)}.lc-b dd{margin:0;font-weight:600}
+.chipbar{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 24px}
+.chipbar button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 16px;font:500 .88rem "Be Vietnam Pro",sans-serif;cursor:pointer;color:var(--ink2)}
+.chipbar button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.sbook{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:2px}
+.sbook h3{font-size:1.15rem;margin:8px 0 4px}.sbook small{color:var(--ink2)}
+.sbook .btn,.book .btn{margin-top:12px;align-self:flex-start}
+.bd{align-self:flex-start;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--teal-d)}.bd.new{background:var(--gold);color:#2b1a00}.bd.free{background:var(--ok-t);color:var(--ok)}
+.legal{margin-top:24px;font-size:.88rem;color:var(--ink2);max-width:none;border-left:4px solid var(--gold);padding-left:14px}
+@media print{body *{visibility:hidden}#cardOut,#cardOut *{visibility:visible}#cardOut{position:absolute;left:20px;top:20px;width:360px}#cardOut .actions{display:none}}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f5a524"/><path d="M8 8h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H8zM24 8h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z" fill="#0a1f3c"/></svg><span data-bind="name"></span></a>
-  <nav aria-label="Điều hướng chính"><a href="#tra-cuu">Tra cứu</a><a href="#muon-tra">Mượn – trả</a><a href="#phat">Phạt quá hạn</a><a class="cta" href="#quan-tri">Quản trị</a></nav>
+  <nav aria-label="Điều hướng chính"><a href="#kham-pha">Khám phá</a><a href="#tra-cuu">Tra cứu</a><a href="#dang-ky">Đăng ký thẻ</a><a href="#muon-tra">Mượn – trả</a><a href="#phat">Phạt</a><a class="cta" href="#quan-tri">Quản trị</a></nav>
 </div></header>
 <main id="top">
 <section class="hero">
@@ -110,7 +127,7 @@ footer nav a{padding:4px 10px}
       <span class="pill">Nền tảng quản lý thư viện trực tuyến</span>
       <h1>Quản lý thư viện gọn gàng, từ phiếu biên mục đến tiền phạt.</h1>
       <p>Biên mục chuẩn DDC, mượn – trả rõ hạn, phạt quá hạn tính tự động và trợ lý AI giải đáp cho bạn đọc mọi lúc.</p>
-      <div class="actions"><a class="btn gold" href="#tra-cuu">Tra cứu sách</a><a class="btn alt" href="#quan-tri">Vào khu quản trị</a></div>
+      <div class="actions"><a class="btn gold" href="#kham-pha">Khám phá sách</a><a class="btn alt" href="#dang-ky">Đăng ký thẻ bạn đọc</a></div>
       <div class="notice" id="notice"></div>
     </div>
     <article class="ccard" aria-label="Phiếu biên mục mẫu" id="heroCard"></article>
@@ -129,6 +146,14 @@ footer nav a{padding:4px 10px}
   </div>
 </div></section>
 
+<section class="blk alt" id="kham-pha"><div class="wrap">
+  <div class="head"><h2>Khám phá kho sách</h2><p>Tuyển chọn sách Văn học, Văn hóa, Công nghệ thông tin: tác phẩm nổi tiếng, ấn phẩm mới và sách đọc miễn phí hợp pháp.</p></div>
+  <div class="tabs" id="catTabs" role="tablist"><button role="tab" data-c="Văn học">Văn học</button><button role="tab" data-c="Văn hóa">Văn hóa</button><button role="tab" data-c="CNTT">Công nghệ thông tin</button></div>
+  <div class="chipbar" id="kindBar"><button data-k="all">Tất cả</button><button data-k="new">Mới nhất</button><button data-k="classic">Kinh điển</button><button data-k="free">Đọc miễn phí</button></div>
+  <div class="shelf" id="shelf" aria-live="polite"></div>
+  <p class="legal">Mục “Đọc miễn phí” chỉ liệt kê tác phẩm thuộc phạm vi công cộng hoặc phát hành theo giấy phép mở, dẫn về nguồn chính thống (Wikisource, Project Gutenberg, trang của tác giả). Website không lưu trữ hay sao chép nội dung sách có bản quyền. Sách còn lại là tài liệu trong kho, chỉ giới thiệu thông tin và cho mượn bản in.</p>
+</div></section>
+
 <section class="blk" id="tra-cuu"><div class="wrap">
   <div class="head"><h2>Tra cứu tài liệu</h2><p>Gõ nhan đề, tác giả, ISBN hoặc ký hiệu phân loại DDC.</p></div>
   <label for="q">Từ khóa</label>
@@ -136,7 +161,32 @@ footer nav a{padding:4px 10px}
   <div class="results" id="results" aria-live="polite"></div>
 </div></section>
 
-<section class="blk alt" id="muon-tra"><div class="wrap">
+<section class="blk alt" id="dang-ky"><div class="wrap">
+  <div class="head"><h2>Đăng ký cấp thẻ bạn đọc</h2><p>Đăng ký bằng số CMND hoặc CCCD để được cấp thẻ mượn sách.</p></div>
+  <div class="grid2">
+    <form id="regForm" class="box">
+      <div class="row">
+        <div><label for="rn">Họ và tên</label><input id="rn" required autocomplete="name"></div>
+        <div><label for="rd">Ngày sinh</label><input id="rd" type="date" required></div>
+        <div><label for="rid">Số CMND (9 số) hoặc CCCD (12 số)</label><input id="rid" inputmode="numeric" maxlength="12" autocomplete="off" required></div>
+        <div><label for="rp">Số điện thoại (không bắt buộc)</label><input id="rp" type="tel" inputmode="numeric" maxlength="10"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="rok"> Tôi đồng ý để thư viện xử lý thông tin cá nhân của tôi cho mục đích cấp thẻ bạn đọc.</label>
+      <button class="btn gold">Đăng ký cấp thẻ</button>
+    </form>
+    <div class="box flat"><h3>Quy định cấp thẻ</h3>
+      <ul class="info">
+        <li>Dùng CMND 9 số hoặc CCCD 12 số. Số giấy tờ được mã hóa một chiều (SHA-256), chỉ hiển thị 3 số cuối và không đưa lên GitHub.</li>
+        <li>Sau khi đăng ký, mang giấy tờ gốc đến quầy để thủ thư đối chiếu và kích hoạt thẻ.</li>
+        <li>Thẻ có hiệu lực 12 tháng, mượn tối đa <b data-bind="max"></b> cuốn, mỗi lần <b data-bind="loanDays"></b> ngày.</li>
+        <li>Mỗi giấy tờ chỉ được cấp một thẻ.</li>
+      </ul>
+      <div id="cardOut" class="hide" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="blk" id="muon-tra"><div class="wrap">
   <div class="head"><h2>Quy trình mượn – trả</h2></div>
   <p class="lead">Mỗi bạn đọc mượn tối đa <b data-bind="max"></b> cuốn, trong <b data-bind="loanDays"></b> ngày.</p>
   <ol class="steps">
@@ -147,7 +197,7 @@ footer nav a{padding:4px 10px}
   </ol>
 </div></section>
 
-<section class="blk" id="phat"><div class="wrap">
+<section class="blk alt" id="phat"><div class="wrap">
   <div class="head"><h2>Phạt quá hạn</h2><p>Mức phạt hiện hành: <b><span data-bind="fineFmt"></span> đồng mỗi cuốn mỗi ngày</b>, tính từ ngày sau hạn trả.</p></div>
   <div class="grid3">
     <div class="box"><h3>Máy tính phạt</h3>
@@ -159,7 +209,7 @@ footer nav a{padding:4px 10px}
   </div>
 </div></section>
 
-<section class="blk alt" id="quan-tri"><div class="wrap">
+<section class="blk" id="quan-tri"><div class="wrap">
   <div class="head"><h2>Khu quản trị</h2><p>Dành cho thủ thư: biên mục, mượn – trả và thiết lập website.</p></div>
   <div id="lock" class="box lock"><h3>Đăng nhập thủ thư</h3>
     <label for="pin">Mã PIN</label><input id="pin" type="password" autocomplete="off">
@@ -168,6 +218,7 @@ footer nav a{padding:4px 10px}
   <div id="admin" class="hide">
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-t="t1">Biên mục</button>
+      <button role="tab" aria-selected="false" data-t="t4">Bạn đọc</button>
       <button role="tab" aria-selected="false" data-t="t2">Mượn – trả</button>
       <button role="tab" aria-selected="false" data-t="t3">Thiết lập website</button>
     </div>
@@ -179,15 +230,22 @@ footer nav a{padding:4px 10px}
           <div><label for="bd">Ký hiệu DDC</label><input id="bd" required placeholder="895.9"></div>
           <div><label for="bi">ISBN</label><input id="bi"></div>
           <div><label for="by">Năm XB</label><input id="by" type="number"></div>
-          <div><label for="bc">Số bản</label><input id="bc" type="number" min="1" value="1" required></div>
+          <div><label for="bc">Số bản</label><input id="bc" type="number" min="0" value="1" required></div>
+          <div><label for="bcat">Chuyên mục</label><select id="bcat"><option>Văn học</option><option>Văn hóa</option><option value="CNTT">Công nghệ thông tin</option><option>Khác</option></select></div>
+          <div><label for="bkind">Nhóm hiển thị</label><select id="bkind"><option value="new">Mới nhất</option><option value="classic">Kinh điển</option><option value="free">Miễn phí hợp pháp</option></select></div>
+          <div><label for="burl">Liên kết đọc miễn phí (https)</label><input id="burl" type="url" placeholder="Chỉ dùng cho sách hợp pháp"></div>
         </div>
         <div class="actions"><button class="btn" id="bSave">Lưu phiếu biên mục</button><button type="button" class="btn alt" id="bReset">Làm mới</button></div>
       </form>
       <div class="tw" style="margin-top:18px"><table><thead><tr><th>Mã</th><th>Nhan đề</th><th>Tác giả</th><th>DDC</th><th>Còn/Tổng</th><th></th></tr></thead><tbody id="bBody"></tbody></table></div>
     </div>
+    <div id="t4" class="pane hide">
+      <p style="color:var(--ink2);font-size:.92rem">Thủ thư đối chiếu giấy tờ gốc rồi bấm <b>Duyệt</b> để kích hoạt thẻ. Chỉ thẻ đang hiệu lực mới được lập phiếu mượn.</p>
+      <div class="tw"><table><thead><tr><th>Số thẻ</th><th>Họ tên</th><th>Giấy tờ</th><th>Điện thoại</th><th>Hết hạn</th><th>Trạng thái</th><th></th></tr></thead><tbody id="mBody"></tbody></table></div>
+    </div>
     <div id="t2" class="pane hide">
       <form id="loanForm" class="box flat"><div class="row">
-        <div><label for="lm">Bạn đọc (họ tên / mã thẻ)</label><input id="lm" required></div>
+        <div><label for="lm">Bạn đọc (thẻ còn hiệu lực)</label><select id="lm" required></select></div>
         <div><label for="lb">Tài liệu</label><select id="lb" required></select></div></div>
         <button class="btn">Lập phiếu mượn</button></form>
       <div class="tw" style="margin-top:18px"><table><thead><tr><th>Bạn đọc</th><th>Sách</th><th>Ngày mượn</th><th>Hạn trả</th><th>Trạng thái</th><th></th></tr></thead><tbody id="lBody"></tbody></table></div>
@@ -202,12 +260,13 @@ footer nav a{padding:4px 10px}
         <div><label for="sp">PIN thủ thư</label><input id="sp"></div></div>
         <label for="sno">Thông báo trang chủ</label><textarea id="sno" rows="2"></textarea>
         <div class="actions" style="margin-top:12px"><button class="btn">Lưu thiết lập</button>
-        <button type="button" class="btn alt" id="exp">Tải data.json</button>
+        <button type="button" class="btn alt" id="exp">Tải data.json (công khai)</button>
+        <button type="button" class="btn alt" id="bak">Sao lưu bạn đọc (riêng tư)</button>
         <button type="button" class="btn alt" id="imp">Nhập data.json</button>
         <button type="button" class="btn danger" id="rst">Khôi phục mẫu</button></div>
         <input type="file" id="file" accept=".json" class="hide">
       </form>
-      <p style="margin-top:14px;font-size:.9rem;color:var(--ink2)">Dữ liệu lưu trên trình duyệt này. Để cập nhật cho mọi người: tải <b>data.json</b>, rồi đưa lên GitHub cùng thư mục với <b>index.html</b> (xem README).</p>
+      <p style="margin-top:14px;font-size:.9rem;color:var(--ink2)"><b>data.json (công khai)</b> chỉ gồm thiết lập và danh mục sách, an toàn để đưa lên GitHub. Thông tin bạn đọc và phiếu mượn chứa dữ liệu cá nhân nên <b>không</b> nằm trong file này; hãy dùng nút sao lưu riêng tư và cất file ở nơi an toàn, đừng đưa lên GitHub.</p>
     </div>
   </div>
 </div></section>
@@ -215,7 +274,7 @@ footer nav a{padding:4px 10px}
 
 <footer><div class="wrap">
   <div><strong data-bind="name"></strong><span data-bind="hours"></span></div>
-  <div class="by">Đề tài: Quản lý thư viện<br>Người thực hiện: <b>Nguyễn Ngọc Trung</b></div>
+  <div class="by"><span>Giảng viên hướng dẫn</span><b>Nguyễn Hữu Trung</b><span>Nhóm sinh viên thực hiện</span><b>Nguyễn Ngọc Trung - 2510002664</b><b>Lê Thanh Phong - 2310060086</b></div>
 </div></footer>
 
 <button id="cb-btn" aria-label="Mở trợ lý AI" aria-expanded="false">💬</button>
@@ -231,7 +290,7 @@ footer nav a{padding:4px 10px}
 "use strict";
 /* Muốn dùng AI thật: đặt URL proxy (Cloudflare Worker / Vercel) vào đây. KHÔNG đặt API key trong file này. */
 const AI_ENDPOINT = "";
-const KEY = "thuvien-v2";
+const KEY = "thuvien-v3";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const iso = d => d.toISOString().slice(0, 10);
@@ -241,19 +300,403 @@ const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 const money = n => Number(n).toLocaleString("vi-VN");
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 
+const BOOKS = [
+ {
+  "id": "B001",
+  "title": "Mắt biếc",
+  "author": "Nguyễn Nhật Ánh",
+  "ddc": "895.92234",
+  "isbn": "",
+  "year": 2019,
+  "copies": 4,
+  "avail": 3,
+  "cat": "Văn học",
+  "kind": "classic"
+ },
+ {
+  "id": "B002",
+  "title": "Dế Mèn phiêu lưu ký",
+  "author": "Tô Hoài",
+  "ddc": "895.9223",
+  "isbn": "",
+  "year": 2020,
+  "copies": 3,
+  "avail": 3,
+  "cat": "Văn học",
+  "kind": "classic"
+ },
+ {
+  "id": "B003",
+  "title": "Sapiens: Lược sử loài người",
+  "author": "Yuval Noah Harari",
+  "ddc": "909",
+  "isbn": "",
+  "year": 2018,
+  "copies": 2,
+  "avail": 1,
+  "cat": "Văn hóa",
+  "kind": "classic"
+ },
+ {
+  "id": "B004",
+  "title": "Lập trình Python cơ bản",
+  "author": "Nguyễn Văn An",
+  "ddc": "005.133",
+  "isbn": "",
+  "year": 2022,
+  "copies": 5,
+  "avail": 5,
+  "cat": "CNTT",
+  "kind": "classic"
+ },
+ {
+  "id": "B005",
+  "title": "Nguyên lý Marketing",
+  "author": "Philip Kotler",
+  "ddc": "658.8",
+  "isbn": "",
+  "year": 2021,
+  "copies": 2,
+  "avail": 2,
+  "cat": "Khác",
+  "kind": "classic"
+ },
+ {
+  "id": "B006",
+  "title": "Quản trị thư viện hiện đại",
+  "author": "Trần Thị Mai",
+  "ddc": "025.1",
+  "isbn": "",
+  "year": 2023,
+  "copies": 2,
+  "avail": 1,
+  "cat": "Khác",
+  "kind": "classic"
+ },
+ {
+  "id": "B007",
+  "title": "Bí mật tối thượng",
+  "author": "Dan Brown",
+  "ddc": "813.54",
+  "isbn": "",
+  "year": 2025,
+  "copies": 2,
+  "avail": 2,
+  "cat": "Văn học",
+  "kind": "new"
+ },
+ {
+  "id": "B008",
+  "title": "Intermezzo",
+  "author": "Sally Rooney",
+  "ddc": "823.92",
+  "isbn": "",
+  "year": 2024,
+  "copies": 2,
+  "avail": 2,
+  "cat": "Văn học",
+  "kind": "new"
+ },
+ {
+  "id": "B009",
+  "title": "Orbital",
+  "author": "Samantha Harvey",
+  "ddc": "823.92",
+  "isbn": "",
+  "year": 2024,
+  "copies": 2,
+  "avail": 2,
+  "cat": "Văn học",
+  "kind": "new"
+ },
+ {
+  "id": "B010",
+  "title": "Nexus: Lịch sử mạng lưới thông tin",
+  "author": "Yuval Noah Harari",
+  "ddc": "303.48",
+  "isbn": "",
+  "year": 2024,
+  "copies": 2,
+  "avail": 2,
+  "cat": "Văn hóa",
+  "kind": "new"
+ },
+ {
+  "id": "B011",
+  "title": "Cơ sở văn hóa Việt Nam",
+  "author": "Trần Ngọc Thêm",
+  "ddc": "306.09597",
+  "isbn": "",
+  "year": 1999,
+  "copies": 3,
+  "avail": 3,
+  "cat": "Văn hóa",
+  "kind": "classic"
+ },
+ {
+  "id": "B012",
+  "title": "Việt Nam văn hóa sử cương",
+  "author": "Đào Duy Anh",
+  "ddc": "959.7",
+  "isbn": "",
+  "year": 1938,
+  "copies": 2,
+  "avail": 2,
+  "cat": "Văn hóa",
+  "kind": "classic"
+ },
+ {
+  "id": "B013",
+  "title": "AI Engineering",
+  "author": "Chip Huyen",
+  "ddc": "006.3",
+  "isbn": "",
+  "year": 2025,
+  "copies": 2,
+  "avail": 2,
+  "cat": "CNTT",
+  "kind": "new"
+ },
+ {
+  "id": "B014",
+  "title": "Build a Large Language Model (From Scratch)",
+  "author": "Sebastian Raschka",
+  "ddc": "006.3",
+  "isbn": "",
+  "year": 2024,
+  "copies": 2,
+  "avail": 2,
+  "cat": "CNTT",
+  "kind": "new"
+ },
+ {
+  "id": "B015",
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "ddc": "005.1",
+  "isbn": "",
+  "year": 2008,
+  "copies": 3,
+  "avail": 3,
+  "cat": "CNTT",
+  "kind": "classic"
+ },
+ {
+  "id": "B016",
+  "title": "Introduction to Algorithms",
+  "author": "Cormen, Leiserson, Rivest, Stein",
+  "ddc": "005.1",
+  "isbn": "",
+  "year": 2022,
+  "copies": 3,
+  "avail": 3,
+  "cat": "CNTT",
+  "kind": "classic"
+ },
+ {
+  "id": "B017",
+  "title": "Truyện Kiều",
+  "author": "Nguyễn Du",
+  "ddc": "895.92212",
+  "isbn": "",
+  "year": "Đầu thế kỷ XIX",
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://vi.wikisource.org/w/index.php?search=Truy%E1%BB%87n+Ki%E1%BB%81u",
+  "lic": "Phạm vi công cộng"
+ },
+ {
+  "id": "B018",
+  "title": "Tắt đèn",
+  "author": "Ngô Tất Tố",
+  "ddc": "895.92232",
+  "isbn": "",
+  "year": 1939,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://vi.wikisource.org/w/index.php?search=T%E1%BA%AFt+%C4%91%C3%A8n",
+  "lic": "Phạm vi công cộng"
+ },
+ {
+  "id": "B019",
+  "title": "Số đỏ",
+  "author": "Vũ Trọng Phụng",
+  "ddc": "895.92232",
+  "isbn": "",
+  "year": 1936,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://vi.wikisource.org/w/index.php?search=S%E1%BB%91+%C4%91%E1%BB%8F",
+  "lic": "Phạm vi công cộng"
+ },
+ {
+  "id": "B020",
+  "title": "Pride and Prejudice",
+  "author": "Jane Austen",
+  "ddc": "823.7",
+  "isbn": "",
+  "year": 1813,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://www.gutenberg.org/ebooks/1342",
+  "lic": "Phạm vi công cộng"
+ },
+ {
+  "id": "B021",
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "ddc": "823.8",
+  "isbn": "",
+  "year": 1865,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://www.gutenberg.org/ebooks/11",
+  "lic": "Phạm vi công cộng"
+ },
+ {
+  "id": "B022",
+  "title": "Việt Nam sử lược",
+  "author": "Trần Trọng Kim",
+  "ddc": "959.7",
+  "isbn": "",
+  "year": 1920,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn hóa",
+  "kind": "free",
+  "url": "https://vi.wikisource.org/w/index.php?search=Vi%E1%BB%87t+Nam+s%E1%BB%AD+l%C6%B0%E1%BB%A3c",
+  "lic": "Phạm vi công cộng"
+ },
+ {
+  "id": "B023",
+  "title": "Việt Nam phong tục",
+  "author": "Phan Kế Bính",
+  "ddc": "390.09597",
+  "isbn": "",
+  "year": 1915,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn hóa",
+  "kind": "free",
+  "url": "https://vi.wikisource.org/w/index.php?search=Vi%E1%BB%87t+Nam+phong+t%E1%BB%A5c",
+  "lic": "Phạm vi công cộng"
+ },
+ {
+  "id": "B024",
+  "title": "The Art of War (Tôn Tử binh pháp)",
+  "author": "Sun Tzu",
+  "ddc": "355.02",
+  "isbn": "",
+  "year": "Thế kỷ V TCN",
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn hóa",
+  "kind": "free",
+  "url": "https://www.gutenberg.org/ebooks/132",
+  "lic": "Phạm vi công cộng"
+ },
+ {
+  "id": "B025",
+  "title": "Pro Git",
+  "author": "Scott Chacon, Ben Straub",
+  "ddc": "005.1",
+  "isbn": "",
+  "year": 2014,
+  "copies": 0,
+  "avail": 0,
+  "cat": "CNTT",
+  "kind": "free",
+  "url": "https://git-scm.com/book",
+  "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+ },
+ {
+  "id": "B026",
+  "title": "Eloquent JavaScript",
+  "author": "Marijn Haverbeke",
+  "ddc": "005.133",
+  "isbn": "",
+  "year": 2024,
+  "copies": 0,
+  "avail": 0,
+  "cat": "CNTT",
+  "kind": "free",
+  "url": "https://eloquentjavascript.net/",
+  "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+ },
+ {
+  "id": "B027",
+  "title": "Think Python",
+  "author": "Allen B. Downey",
+  "ddc": "005.133",
+  "isbn": "",
+  "year": 2024,
+  "copies": 0,
+  "avail": 0,
+  "cat": "CNTT",
+  "kind": "free",
+  "url": "https://allendowney.github.io/ThinkPython/",
+  "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+ },
+ {
+  "id": "B028",
+  "title": "The Linux Command Line",
+  "author": "William Shotts",
+  "ddc": "005.43",
+  "isbn": "",
+  "year": 2019,
+  "copies": 0,
+  "avail": 0,
+  "cat": "CNTT",
+  "kind": "free",
+  "url": "https://linuxcommand.org/tlcl.php",
+  "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+ },
+ {
+  "id": "B029",
+  "title": "Dive into Deep Learning",
+  "author": "Aston Zhang và cộng sự",
+  "ddc": "006.31",
+  "isbn": "",
+  "year": 2023,
+  "copies": 0,
+  "avail": 0,
+  "cat": "CNTT",
+  "kind": "free",
+  "url": "https://d2l.ai/",
+  "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+ },
+ {
+  "id": "B030",
+  "title": "Automate the Boring Stuff with Python",
+  "author": "Al Sweigart",
+  "ddc": "005.133",
+  "isbn": "",
+  "year": 2019,
+  "copies": 0,
+  "avail": 0,
+  "cat": "CNTT",
+  "kind": "free",
+  "url": "https://automatetheboringstuff.com/",
+  "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+ }
+];
 function seed() {
   const t = new Date();
   return {
     settings: {name:"Quản lý thư viện", hours:"Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
       loanDays:14, fine:2000, max:5, pin:"1234", notice:"Chào mừng bạn đến với hệ thống quản lý thư viện trực tuyến."},
-    books: [
-      {id:"B001",title:"Mắt biếc",author:"Nguyễn Nhật Ánh",ddc:"895.92234",isbn:"9786041000011",year:2019,copies:4,avail:3},
-      {id:"B002",title:"Dế Mèn phiêu lưu ký",author:"Tô Hoài",ddc:"895.9223",isbn:"9786041000028",year:2020,copies:3,avail:3},
-      {id:"B003",title:"Sapiens: Lược sử loài người",author:"Yuval Noah Harari",ddc:"909",isbn:"9786041000035",year:2018,copies:2,avail:1},
-      {id:"B004",title:"Lập trình Python cơ bản",author:"Nguyễn Văn An",ddc:"005.133",isbn:"9786041000042",year:2022,copies:5,avail:5},
-      {id:"B005",title:"Nguyên lý Marketing",author:"Philip Kotler",ddc:"658.8",isbn:"9786041000059",year:2021,copies:2,avail:2},
-      {id:"B006",title:"Quản trị thư viện hiện đại",author:"Trần Thị Mai",ddc:"025.1",isbn:"9786041000066",year:2023,copies:2,avail:1}
-    ],
+    books: BOOKS,
+    members: [["TV0231","Lê Minh Châu"],["TV0412","Phạm Quốc Bảo"],["TV0158","Võ Thanh Hà"]].map(([id, name]) => ({id, name, dob:"", phone:"", h:null, last:"", kind:"", issued:iso(addDays(t,-60)), expires:iso(addDays(t,300)), status:"active"})),
     loans: [
       {id:"L001",member:"Lê Minh Châu (TV0231)",bookId:"B001",out:iso(addDays(t,-20)),due:iso(addDays(t,-6)),back:null},
       {id:"L002",member:"Phạm Quốc Bảo (TV0412)",bookId:"B003",out:iso(addDays(t,-3)),due:iso(addDays(t,11)),back:null},
@@ -264,8 +707,8 @@ function seed() {
 let S;
 async function init() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch { S = null; }
-  if (!S) { try { const r = await fetch("data.json", {cache:"no-store"}); if (r.ok) S = await r.json(); } catch {} }
-  if (!S) S = seed();
+  if (!S) { try { const r = await fetch("data.json", {cache:"no-store"}); if (r.ok) { const f = await r.json(); S = seed(); Object.assign(S, f, {settings:{...S.settings, ...f.settings}}); } } catch {} }
+  if (!S) S = seed(); S.members = S.members || [];
   renderAll();
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} renderAll(); }
@@ -279,7 +722,7 @@ function renderAll() {
   $("#notice").textContent = st.notice; $("#notice").hidden = !st.notice;
   const b = S.books[0];
   $("#heroCard").innerHTML = b ? `<div class="ddc"><span>${esc(b.ddc)}</span><span>${esc(b.id)}</span></div><dl><dt>Nhan đề</dt><dd>${esc(b.title)}</dd><dt>Tác giả</dt><dd>${esc(b.author)}</dd><dt>ISBN</dt><dd>${esc(b.isbn)}</dd><dt>Năm XB</dt><dd>${esc(b.year)}</dd><dt>Tình trạng</dt><dd>${b.avail}/${b.copies} bản có sẵn</dd></dl>` : "";
-  renderStats(); renderSearch(); renderFine(); renderBooks(); renderLoans(); fillSettings();
+  renderStats(); renderShelf(); renderMembers(); renderSearch(); renderFine(); renderBooks(); renderLoans(); fillSettings();
 }
 function renderStats() {
   const act = S.loans.filter(l => !l.back), od = act.filter(l => loanFine(l).late > 0).length;
@@ -290,12 +733,12 @@ function spines() {
   $("#spines").innerHTML = Array.from({length: 46}, (_, i) => `<i style="height:${24 + (i * 37 % 22)}px;background:${c[(i * 5) % c.length]}"></i>`).join("");
 }
 function renderSearch() {
-  const q = norm($("#q").value.trim()), list = S.books.filter(b => !q || norm([b.title, b.author, b.ddc, b.isbn, b.year].join(" ")).includes(q));
-  $("#results").innerHTML = list.length ? list.map(b => `<article class="book"><h3>${esc(b.title)}</h3><small>${esc(b.author)}, ${esc(b.year || "")}</small><small>DDC ${esc(b.ddc)}, ISBN ${esc(b.isbn || "chưa có")}</small><span class="tag ${b.avail ? "ok" : "no"}">${b.avail ? `Còn ${b.avail}/${b.copies} bản` : "Đã mượn hết"}</span></article>`).join("") : `<p>Không tìm thấy tài liệu khớp “${esc($("#q").value)}”. Thử từ khóa ngắn hơn hoặc ký hiệu DDC.</p>`;
+  const q = norm($("#q").value.trim()), list = S.books.filter(b => !q || norm([b.title, b.author, b.ddc, b.isbn, b.year, b.cat].join(" ")).includes(q));
+  $("#results").innerHTML = list.length ? list.map(b => `<article class="book"><h3>${esc(b.title)}</h3><small>${esc(b.author)}, ${esc(b.year || "")}</small><small>DDC ${esc(b.ddc)}, ISBN ${esc(b.isbn || "chưa có")}</small>${tagOf(b)}</article>`).join("") : `<p>Không tìm thấy tài liệu khớp “${esc($("#q").value)}”. Thử từ khóa ngắn hơn hoặc ký hiệu DDC.</p>`;
 }
 function renderFine() { $("#fineOut").textContent = money(Math.max(0, +$("#late").value || 0) * Math.max(1, +$("#cnt").value || 1) * S.settings.fine) + " đồng"; }
 function renderBooks() {
-  $("#bBody").innerHTML = S.books.map(b => `<tr><td>${esc(b.id)}</td><td>${esc(b.title)}</td><td>${esc(b.author)}</td><td>${esc(b.ddc)}</td><td>${b.avail}/${b.copies}</td><td class="actions"><button class="btn sm alt" data-edit="${b.id}" style="color:var(--teal-d)">Sửa</button><button class="btn sm danger" data-del="${b.id}">Xóa</button></td></tr>`).join("") || `<tr><td colspan="6">Chưa có tài liệu. Thêm phiếu biên mục đầu tiên ở biểu mẫu trên.</td></tr>`;
+  $("#bBody").innerHTML = S.books.map(b => `<tr><td>${esc(b.id)}</td><td>${esc(b.title)}</td><td>${esc(b.author)}</td><td>${esc(b.ddc)}</td><td>${b.url ? "Trực tuyến" : b.avail + "/" + b.copies}</td><td class="actions"><button class="btn sm alt" data-edit="${b.id}" style="color:var(--teal-d)">Sửa</button><button class="btn sm danger" data-del="${b.id}">Xóa</button></td></tr>`).join("") || `<tr><td colspan="6">Chưa có tài liệu. Thêm phiếu biên mục đầu tiên ở biểu mẫu trên.</td></tr>`;
   $("#lb").innerHTML = S.books.filter(b => b.avail > 0).map(b => `<option value="${b.id}">${esc(b.title)} (${b.avail} bản)</option>`).join("");
 }
 function loanFine(l) { const end = l.back || today(), late = Math.max(0, daysBetween(l.due, end)); return {late, fine: late * S.settings.fine}; }
@@ -316,12 +759,13 @@ $("#q").addEventListener("input", renderSearch);
 ["late", "cnt"].forEach(i => $("#" + i).addEventListener("input", renderFine));
 $("#unlock").onclick = () => { if ($("#pin").value === S.settings.pin) { $("#lock").classList.add("hide"); $("#admin").classList.remove("hide"); } else toast("PIN chưa đúng. Kiểm tra lại và thử tiếp."); };
 $("#pin").addEventListener("keydown", e => e.key === "Enter" && $("#unlock").click());
-$$(".tabs button").forEach(b => b.onclick = () => { $$(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b)); $$(".pane").forEach(p => p.classList.toggle("hide", p.id !== b.dataset.t)); });
+$$("#admin .tabs button").forEach(b => b.onclick = () => { $$("#admin .tabs button").forEach(x => x.setAttribute("aria-selected", x === b)); $$(".pane").forEach(p => p.classList.toggle("hide", p.id !== b.dataset.t)); });
 
 $("#bookForm").onsubmit = e => {
   e.preventDefault();
   const id = $("#bid").value, copies = +$("#bc").value;
-  const data = {title:$("#bt").value.trim(), author:$("#ba").value.trim(), ddc:$("#bd").value.trim(), isbn:$("#bi").value.trim(), year:+$("#by").value || "", copies};
+  const data = {title:$("#bt").value.trim(), author:$("#ba").value.trim(), ddc:$("#bd").value.trim(), isbn:$("#bi").value.trim(), year:+$("#by").value || "", copies, cat:$("#bcat").value, kind:$("#bkind").value, url:$("#burl").value.trim()};
+  if (data.url && !/^https:\/\//.test(data.url)) return toast("Liên kết cần bắt đầu bằng https://");
   if (id) { const b = bookOf(id), out = b.copies - b.avail; Object.assign(b, data, {avail: Math.max(0, copies - out)}); toast("Đã cập nhật phiếu " + id); }
   else { const n = "B" + String(Math.max(0, ...S.books.map(b => +b.id.slice(1))) + 1).padStart(3, "0"); S.books.push({id:n, ...data, avail:copies}); toast("Đã thêm phiếu " + n); }
   $("#bookForm").reset(); $("#bid").value = ""; save();
@@ -329,13 +773,15 @@ $("#bookForm").onsubmit = e => {
 $("#bReset").onclick = () => { $("#bookForm").reset(); $("#bid").value = ""; };
 $("#bBody").onclick = e => {
   const ed = e.target.dataset.edit, del = e.target.dataset.del;
-  if (ed) { const b = bookOf(ed); $("#bid").value = b.id; $("#bt").value = b.title; $("#ba").value = b.author; $("#bd").value = b.ddc; $("#bi").value = b.isbn; $("#by").value = b.year; $("#bc").value = b.copies; $("#bt").focus(); }
+  if (ed) { const b = bookOf(ed); $("#bid").value = b.id; $("#bt").value = b.title; $("#ba").value = b.author; $("#bd").value = b.ddc; $("#bi").value = b.isbn; $("#by").value = b.year; $("#bc").value = b.copies; $("#bcat").value = b.cat || "Khác"; $("#bkind").value = b.kind || "classic"; $("#burl").value = b.url || ""; $("#bt").focus(); }
   if (del && confirm("Xóa tài liệu " + del + "?")) { S.books = S.books.filter(b => b.id !== del); save(); toast("Đã xóa " + del); }
 };
 $("#loanForm").onsubmit = e => {
   e.preventDefault();
-  const member = $("#lm").value.trim(), b = bookOf($("#lb").value);
-  const active = S.loans.filter(l => !l.back && l.member.toLowerCase() === member.toLowerCase()).length;
+  const m = S.members.find(x => x.id === $("#lm").value), b = bookOf($("#lb").value);
+  if (!m || m.status !== "active" || m.expires < today()) return toast("Thẻ bạn đọc chưa được duyệt hoặc đã hết hạn.");
+  const member = `${m.name} (${m.id})`;
+  const active = S.loans.filter(l => !l.back && l.member === member).length;
   if (!b || b.avail < 1) return toast("Tài liệu này đã hết bản.");
   if (active >= S.settings.max) return toast(`Bạn đọc đã mượn đủ ${S.settings.max} cuốn. Cần trả bớt trước.`);
   const n = "L" + String(Math.max(0, ...S.loans.map(l => +l.id.slice(1))) + 1).padStart(3, "0");
@@ -352,10 +798,77 @@ $("#setForm").onsubmit = e => {
   Object.assign(S.settings, {name:$("#sn").value, hours:$("#sh").value, loanDays:+$("#sl").value || 14, max:+$("#sm").value || 5, fine:+$("#sf").value || 0, pin:$("#sp").value || "1234", notice:$("#sno").value});
   save(); toast("Đã lưu thiết lập");
 };
-$("#exp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], {type:"application/json"})); a.download = "data.json"; a.click(); };
+const dl = (obj, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:"application/json"})); a.download = name; a.click(); };
+$("#exp").onclick = () => dl({settings:{...S.settings, pin:undefined}, books:S.books}, "data.json");
+$("#bak").onclick = () => dl({members:S.members, loans:S.loans}, "sao-luu-ban-doc-RIENG-TU.json");
 $("#imp").onclick = () => $("#file").click();
-$("#file").onchange = async e => { try { S = JSON.parse(await e.target.files[0].text()); save(); toast("Đã nhập dữ liệu"); } catch { toast("File không hợp lệ. Hãy chọn data.json đã tải từ website."); } };
+$("#file").onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.books) S.books = j.books; if (j.settings) S.settings = {...S.settings, ...j.settings}; if (j.members) S.members = j.members; if (j.loans) S.loans = j.loans; save(); toast("Đã nhập dữ liệu"); } catch { toast("File không hợp lệ. Hãy chọn data.json đã tải từ website."); } };
 $("#rst").onclick = () => { if (confirm("Khôi phục dữ liệu mẫu? Dữ liệu hiện tại sẽ mất.")) { S = seed(); save(); toast("Đã khôi phục dữ liệu mẫu"); } };
+
+/* showcase */
+const COL = {"Văn học":"#c2410c", "Văn hóa":"#2b6cb0", "CNTT":"#0b8793"};
+let CAT = "Văn học", KIND = "all";
+const fmt = d => d ? String(d).split("-").reverse().join("/") : "";
+function tagOf(b) {
+  if (b.url) return `<a class="btn sm" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Đọc miễn phí ↗</a>`;
+  return `<span class="tag ${b.avail ? "ok" : "no"}">${b.avail ? `Còn ${b.avail}/${b.copies} bản` : "Đã mượn hết"}</span>`;
+}
+function renderShelf() {
+  $$("#catTabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.c === CAT));
+  $$("#kindBar button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === KIND));
+  const list = S.books.filter(b => b.cat === CAT && (KIND === "all" || b.kind === KIND)).sort((a, b) => (b.kind === "new") - (a.kind === "new") || (Number(b.year) || 0) - (Number(a.year) || 0));
+  const lab = b => b.kind === "new" ? "Mới " + esc(b.year) : b.kind === "free" ? "Miễn phí hợp pháp" : "Kinh điển";
+  $("#shelf").innerHTML = list.map(b => `<article class="sbook" style="--c:${COL[CAT]}"><span class="bd ${esc(b.kind)}">${lab(b)}</span><h3>${esc(b.title)}</h3><small>${esc(b.author)}${b.year ? ", " + esc(b.year) : ""}</small><small>DDC ${esc(b.ddc)}</small>${b.url ? `<small>Bản quyền: ${esc(b.lic || "xem điều kiện tại nguồn")}</small>` : ""}${tagOf(b)}</article>`).join("") || "<p>Chưa có sách trong nhóm này.</p>";
+}
+$("#catTabs").onclick = e => { if (e.target.dataset.c) { CAT = e.target.dataset.c; renderShelf(); } };
+$("#kindBar").onclick = e => { if (e.target.dataset.k) { KIND = e.target.dataset.k; renderShelf(); } };
+
+/* members */
+async function sha(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("tv|" + t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+const idText = m => m.last ? esc(m.kind) + " ***" + esc(m.last) : "—";
+function memStatus(m) {
+  if (m.status === "pending") return '<span class="tag late">Chờ xác minh</span>';
+  if (m.status === "locked") return '<span class="tag no">Đã khóa</span>';
+  return m.expires < today() ? '<span class="tag no">Hết hạn</span>' : '<span class="tag ok">Hiệu lực</span>';
+}
+function renderMembers() {
+  const alt = 'style="color:var(--teal-d)"';
+  $("#mBody").innerHTML = S.members.map(m => `<tr><td>${esc(m.id)}</td><td>${esc(m.name)}</td><td>${idText(m)}</td><td>${esc(m.phone || "—")}</td><td>${fmt(m.expires)}</td><td>${memStatus(m)}</td><td class="actions">${m.status === "active" ? `<button class="btn sm alt" ${alt} data-lk="${m.id}">Khóa</button>` : `<button class="btn sm" data-ap="${m.id}">${m.status === "pending" ? "Duyệt" : "Mở"}</button>`}<button class="btn sm alt" ${alt} data-pc="${m.id}">Thẻ</button><button class="btn sm danger" data-md="${m.id}">Xóa</button></td></tr>`).join("") || '<tr><td colspan="7">Chưa có bạn đọc.</td></tr>';
+  $("#lm").innerHTML = S.members.filter(m => m.status === "active" && m.expires >= today()).map(m => `<option value="${m.id}">${esc(m.name)} (${m.id})</option>`).join("");
+}
+function showCard(m) {
+  const el = $("#cardOut"), st = m.status === "active" ? "Hiệu lực" : m.status === "locked" ? "Đã khóa" : "Chờ thủ thư xác minh";
+  el.classList.remove("hide");
+  el.innerHTML = `<div class="lcard"><div class="lc-h"><b>${esc(S.settings.name)}</b><span>THẺ BẠN ĐỌC</span></div><div class="lc-b"><h3>${esc(m.name)}</h3><dl><dt>Số thẻ</dt><dd>${esc(m.id)}</dd><dt>Giấy tờ</dt><dd>${idText(m)}</dd><dt>Cấp ngày</dt><dd>${fmt(m.issued)}</dd><dt>Hết hạn</dt><dd>${fmt(m.expires)}</dd><dt>Trạng thái</dt><dd>${st}</dd></dl></div></div><div class="actions" style="margin-top:12px"><button class="btn sm" id="prn">In thẻ</button></div>`;
+  $("#prn").onclick = () => window.print();
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+}
+$("#regForm").onsubmit = async e => {
+  e.preventDefault();
+  const id = $("#rid").value.replace(/\s/g, ""), name = $("#rn").value.trim().replace(/\s+/g, " "), dob = $("#rd").value, phone = $("#rp").value.trim();
+  if (name.split(" ").length < 2) return toast("Vui lòng nhập đầy đủ họ và tên.");
+  if (!/^(\d{9}|\d{12})$/.test(id)) return toast("CMND gồm đúng 9 số, CCCD gồm đúng 12 số. Vui lòng kiểm tra lại.");
+  if (!dob || new Date(dob) > new Date()) return toast("Ngày sinh không hợp lệ.");
+  if (phone && !/^0\d{9}$/.test(phone)) return toast("Số điện thoại gồm 10 số, bắt đầu bằng 0.");
+  if (!$("#rok").checked) return toast("Bạn cần đồng ý xử lý thông tin cá nhân để đăng ký.");
+  if (!(window.crypto && crypto.subtle)) return toast("Trình duyệt chưa hỗ trợ mã hóa. Hãy mở website bằng địa chỉ https.");
+  const h = await sha(id);
+  if (S.members.some(m => m.h === h)) return toast("Giấy tờ này đã được cấp thẻ. Liên hệ thủ thư nếu cần hỗ trợ.");
+  const n = "TV" + String(Math.max(0, ...S.members.map(m => +m.id.slice(2))) + 1).padStart(4, "0");
+  const m = {id:n, name, dob, phone, h, last:id.slice(-3), kind:id.length === 12 ? "CCCD" : "CMND", issued:today(), expires:iso(addDays(new Date(), 365)), status:"pending"};
+  S.members.push(m); $("#regForm").reset(); save(); showCard(m); toast("Đã đăng ký. Mang giấy tờ gốc đến quầy để kích hoạt thẻ.");
+};
+$("#mBody").onclick = e => {
+  const d = e.target.dataset, id = d.ap || d.lk || d.pc || d.md; if (!id) return;
+  const m = S.members.find(x => x.id === id);
+  if (d.ap) { m.status = "active"; save(); toast("Đã kích hoạt thẻ " + id); }
+  if (d.lk) { m.status = "locked"; save(); toast("Đã khóa thẻ " + id); }
+  if (d.pc) showCard(m);
+  if (d.md) {
+    if (S.loans.some(l => !l.back && l.member.endsWith(`(${id})`))) return toast("Bạn đọc còn sách chưa trả, chưa thể xóa thẻ.");
+    if (confirm("Xóa thẻ " + id + "?")) { S.members = S.members.filter(x => x.id !== id); save(); toast("Đã xóa thẻ " + id); }
+  }
+};
 
 /* chatbot */
 const cb = $("#cb"), msgs = $("#msgs");
@@ -363,6 +876,8 @@ function say(t, who) { const d = document.createElement("div"); d.className = "m
 $("#cb-btn").onclick = () => { const open = cb.classList.toggle("hide") === false; $("#cb-btn").setAttribute("aria-expanded", open); if (open && !msgs.children.length) say("Xin chào! Mình là trợ lý thư viện. Bạn muốn tìm sách hay hỏi về quy định mượn – trả?", "bot"); if (open) $("#cbIn").focus(); };
 function localAnswer(q) {
   const n = norm(q), s = S.settings;
+  if (/dang ky|lam the|cap the|the ban doc|cccd|cmnd/.test(n)) return "Bạn đăng ký ở mục Đăng ký thẻ: nhập họ tên, ngày sinh và số CMND (9 số) hoặc CCCD (12 số). Sau đó mang giấy tờ gốc đến quầy để thủ thư xác minh và kích hoạt thẻ.";
+  if (/mien phi|online|truc tuyen|ebook|sach dien tu/.test(n)) return "Sách đọc miễn phí hợp pháp:\n" + S.books.filter(b => b.url).slice(0, 6).map(b => `- ${b.title} (${b.author})`).join("\n") + "\nXem đầy đủ ở mục Khám phá, chọn Đọc miễn phí.";
   if (/gio|mo cua|dong cua|lam viec/.test(n)) return "Giờ mở cửa: " + s.hours + ".";
   if (/phat|tre han|qua han|muon han/.test(n)) return `Phạt quá hạn ${money(s.fine)} đồng mỗi cuốn mỗi ngày. Ví dụ trả muộn 5 ngày 1 cuốn: ${money(5 * s.fine)} đồng.`;
   if (/toi da|bao nhieu cuon|may cuon|bao lau|may ngay|thoi han|han tra/.test(n)) return `Bạn đọc mượn tối đa ${s.max} cuốn, mỗi lần ${s.loanDays} ngày.`;
