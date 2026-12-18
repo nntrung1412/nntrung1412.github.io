@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quản lý thư viện | Biên mục, mượn trả, phạt quá hạn, chatbot AI</title>
-<meta name="description" content="Website quản lý thư viện: biên mục, mượn – trả, tính phạt quá hạn và trợ lý AI giải đáp cho bạn đọc.">
+<title>Thư viện online | Biên mục, mượn trả, phạt quá hạn, chatbot AI</title>
+<meta name="description" content="Thư viện online: đọc sách miễn phí hợp pháp, đăng ký thẻ bạn đọc, tra cứu, biên mục, mượn – trả, phạt quá hạn và trợ lý AI.">
 <link rel="canonical" href="https://nntrung1412.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="Quản lý thư viện | Biên mục, mượn trả, phạt quá hạn, chatbot AI">
+<meta property="og:title" content="Thư viện online | Biên mục, mượn trả, phạt quá hạn, chatbot AI">
 <meta property="og:description" content="Website quản lý thư viện do nhóm sinh viên Nguyễn Ngọc Trung và Lê Thanh Phong thực hiện, giảng viên hướng dẫn Nguyễn Hữu Trung.">
 <meta property="og:url" content="https://nntrung1412.github.io/">
 <meta name="theme-color" content="#0a1f3c">
@@ -112,21 +112,57 @@ footer nav a{padding:4px 10px}
 .legal{margin-top:24px;font-size:.88rem;color:var(--ink2);max-width:none;border-left:4px solid var(--gold);padding-left:14px}
 @media print{body *{visibility:hidden}#cardOut,#cardOut *{visibility:visible}#cardOut{position:absolute;left:20px;top:20px;width:360px}#cardOut .actions{display:none}}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+section.blk.dark{background:linear-gradient(180deg,var(--navy),#0d2a4d);color:#e8eef5;border:0}
+.dark .head h2{color:#fff}.dark .head p{color:#b9c9db}
+.rot{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-8px 0 28px;font-size:.92rem;color:#b9c9db}.rot b{color:var(--gold)}
+.covers{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.cv{display:flex;flex-direction:column;gap:6px}
+.cv .art{aspect-ratio:2/3;border-radius:5px 10px 10px 5px;overflow:hidden;background:#1b3a63;box-shadow:0 18px 32px rgba(0,0,0,.5),inset 6px 0 8px -4px rgba(0,0,0,.4);transition:transform .25s}
+.cv:hover .art{transform:translateY(-8px) rotate(-1deg)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.cv h3{font-size:1.02rem;color:#fff;margin:10px 0 0}.cv small{color:#9fb3c6;display:block;font-size:.8rem}
+.cv .btn{align-self:flex-start;margin-top:8px;padding:7px 14px;font-size:.85rem}
+.gen{width:100%;height:100%;padding:12% 10%;display:flex;flex-direction:column;justify-content:space-between;text-align:center;color:#fff;border:6px double rgba(255,255,255,.55);background:var(--g)}
+.gen b{font:700 clamp(1rem,1.7vw,1.35rem) Newsreader,serif;line-height:1.2}.gen i{font-style:normal;font-size:.75rem;letter-spacing:.07em;opacity:.9;text-transform:uppercase}
+@media(max-width:900px){.covers{grid-template-columns:repeat(2,1fr)}}
+body.noscroll{overflow:hidden}
+#reader{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;--bg:#f4ecd8;--fg:#2b2418;--bar:#e8dcbc;--ac:#0b8793;background:var(--bg);color:var(--fg)}
+#reader[data-theme=light]{--bg:#fff;--fg:#1d2733;--bar:#eef2f6}
+#reader[data-theme=dark]{--bg:#12171e;--fg:#d7dde4;--bar:#1b222b;--ac:#f5a524}
+.r-bar{display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--bar);border-bottom:1px solid rgba(128,128,128,.3);flex-wrap:wrap}
+.r-ttl{min-width:0;flex:1}.r-ttl b{display:block;font:700 1.05rem Newsreader,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r-ttl small{opacity:.7}
+.r-tools{display:flex;gap:6px;flex-wrap:wrap}
+.rb{border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;border-radius:8px;padding:6px 12px;font:600 .85rem "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}.rb:hover{background:rgba(128,128,128,.2)}.rb:disabled{opacity:.4;cursor:default}
+.r-prog{height:4px;background:rgba(128,128,128,.25)}.r-prog i{display:block;height:100%;width:0;background:var(--ac)}
+.r-wrap{flex:1;display:flex;min-height:0;position:relative}
+#rSide{width:310px;max-width:88vw;overflow-y:auto;padding:14px;background:var(--bar);border-right:1px solid rgba(128,128,128,.3)}
+.r-find{display:flex;gap:6px;margin-bottom:10px}.r-find input{padding:7px 10px;font-size:.9rem;background:var(--bg);color:var(--fg);border-color:rgba(128,128,128,.5)}
+#rSide button.t{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:7px 8px;border-radius:6px;font:inherit;font-size:.86rem;cursor:pointer}#rSide button.t:hover{background:rgba(128,128,128,.22)}
+#rSide h4{margin:12px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+#rMain{flex:1;overflow-y:auto;padding:30px 18px 50px}
+#rBody{max-width:40em;margin:auto;font-family:Newsreader,Georgia,serif;line-height:1.8;outline:none}
+#rBody p{margin:0 0 1em;max-width:none;text-align:justify}
+#rBody p.v{white-space:pre-line;text-align:left;padding-left:1.2em;font-style:italic}
+#rBody h3{text-align:center;margin:1.4em 0 1em;font-size:1.3em}
+.r-title{text-align:center;font-size:2.3em;margin:1.4em 0 .2em}#rBody p.r-author{text-align:center;font-size:1.2em;opacity:.85}#rBody p.r-note{text-align:center;font-size:.8em;opacity:.7;margin-top:2.5em}
+.r-nav{display:flex;gap:12px;align-items:center;padding:10px 16px;background:var(--bar);border-top:1px solid rgba(128,128,128,.3)}
+.r-nav input[type=range]{flex:1;padding:0;border:0;box-shadow:none;background:transparent;accent-color:var(--ac)}.r-nav span{font-size:.85rem;min-width:110px;text-align:center}
+@media(max-width:700px){#rSide{position:absolute;inset:0 auto 0 0;z-index:2}.r-nav span{min-width:0;font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f5a524"/><path d="M8 8h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H8zM24 8h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z" fill="#0a1f3c"/></svg><span data-bind="name"></span></a>
-  <nav aria-label="Điều hướng chính"><a href="#kham-pha">Khám phá</a><a href="#tra-cuu">Tra cứu</a><a href="#dang-ky">Đăng ký thẻ</a><a href="#muon-tra">Mượn – trả</a><a href="#phat">Phạt</a><a class="cta" href="#quan-tri">Quản trị</a></nav>
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f5a524"/><path d="M8 8h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H8zM24 8h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z" fill="#0a1f3c"/></svg><span data-bind="name">Thư viện online</span></a>
+  <nav aria-label="Điều hướng chính"><a href="#bia-sach">Bìa sách</a><a href="#kham-pha">Khám phá</a><a href="#tra-cuu">Tra cứu</a><a href="#dang-ky">Đăng ký thẻ</a><a href="#muon-tra">Mượn – trả</a><a class="cta" href="#quan-tri">Quản trị</a></nav>
 </div></header>
 <main id="top">
 <section class="hero">
   <div class="wrap hero-in">
     <div>
-      <span class="pill">Nền tảng quản lý thư viện trực tuyến</span>
-      <h1>Quản lý thư viện gọn gàng, từ phiếu biên mục đến tiền phạt.</h1>
-      <p>Biên mục chuẩn DDC, mượn – trả rõ hạn, phạt quá hạn tính tự động và trợ lý AI giải đáp cho bạn đọc mọi lúc.</p>
+      <span class="pill">Biên mục, mượn – trả, phạt quá hạn, chatbot AI</span>
+      <h1 data-bind="name">Thư viện online</h1>
+      <p>Đọc sách miễn phí hợp pháp, đăng ký thẻ bằng CCCD, tra cứu kho sách và theo dõi mượn – trả ngay trên website. Biên mục chuẩn DDC, tiền phạt tính tự động, trợ lý AI giải đáp mọi lúc.</p>
       <div class="actions"><a class="btn gold" href="#kham-pha">Khám phá sách</a><a class="btn alt" href="#dang-ky">Đăng ký thẻ bạn đọc</a></div>
       <div class="notice" id="notice"></div>
     </div>
@@ -137,7 +173,7 @@ footer nav a{padding:4px 10px}
 <div class="wrap"><div class="stats" id="stats" aria-label="Số liệu thư viện"></div></div>
 
 <section class="blk"><div class="wrap">
-  <div class="head"><h2>Bốn chức năng chính</h2><p>Chọn một mục để đi thẳng đến chức năng đó.</p></div>
+  <div class="head"><h2>Giới thiệu Thư viện online</h2><p>Bốn nhóm chức năng chính. Chọn một mục để đi thẳng đến đó.</p></div>
   <div class="grid4">
     <a class="feat" href="#quan-tri"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 8h6M9 12h6"/></svg></div><h3>Biên mục</h3><p>Lập, sửa, xóa phiếu tài liệu với ký hiệu DDC và ISBN.</p></a>
     <a class="feat" href="#muon-tra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></div><h3>Mượn – trả</h3><p>Lập phiếu, theo dõi hạn trả và nhận sách về kho.</p></a>
@@ -146,12 +182,18 @@ footer nav a{padding:4px 10px}
   </div>
 </div></section>
 
+<section class="blk dark" id="bia-sach"><div class="wrap">
+  <div class="head"><h2>Bìa sách tuyển chọn</h2><p>Các tác phẩm thuộc phạm vi công cộng, đọc online miễn phí. Bộ bìa tự động đổi sau mỗi 2 ngày.</p></div>
+  <div class="rot" id="rot"></div>
+  <div class="covers" id="covers"></div>
+</div></section>
+
 <section class="blk alt" id="kham-pha"><div class="wrap">
   <div class="head"><h2>Khám phá kho sách</h2><p>Tuyển chọn sách Văn học, Văn hóa, Công nghệ thông tin: tác phẩm nổi tiếng, ấn phẩm mới và sách đọc miễn phí hợp pháp.</p></div>
   <div class="tabs" id="catTabs" role="tablist"><button role="tab" data-c="Văn học">Văn học</button><button role="tab" data-c="Văn hóa">Văn hóa</button><button role="tab" data-c="CNTT">Công nghệ thông tin</button></div>
   <div class="chipbar" id="kindBar"><button data-k="all">Tất cả</button><button data-k="new">Mới nhất</button><button data-k="classic">Kinh điển</button><button data-k="free">Đọc miễn phí</button></div>
   <div class="shelf" id="shelf" aria-live="polite"></div>
-  <p class="legal">Mục “Đọc miễn phí” chỉ liệt kê tác phẩm thuộc phạm vi công cộng hoặc phát hành theo giấy phép mở, dẫn về nguồn chính thống (Wikisource, Project Gutenberg, trang của tác giả). Website không lưu trữ hay sao chép nội dung sách có bản quyền. Sách còn lại là tài liệu trong kho, chỉ giới thiệu thông tin và cho mượn bản in.</p>
+  <p class="legal">Mục “Đọc miễn phí” chỉ liệt kê tác phẩm thuộc phạm vi công cộng hoặc phát hành theo giấy phép mở, dẫn về nguồn chính thống (Wikisource, Project Gutenberg, trang của tác giả). Sách có nút “Đọc ngay trên website” là bản văn thuộc phạm vi công cộng, được lưu trong thư mục books/ của website kèm nguồn và giấy phép. Website không sao chép nội dung sách còn bản quyền. Sách còn lại là tài liệu trong kho, chỉ giới thiệu thông tin và cho mượn bản in.</p>
 </div></section>
 
 <section class="blk" id="tra-cuu"><div class="wrap">
@@ -234,6 +276,8 @@ footer nav a{padding:4px 10px}
           <div><label for="bcat">Chuyên mục</label><select id="bcat"><option>Văn học</option><option>Văn hóa</option><option value="CNTT">Công nghệ thông tin</option><option>Khác</option></select></div>
           <div><label for="bkind">Nhóm hiển thị</label><select id="bkind"><option value="new">Mới nhất</option><option value="classic">Kinh điển</option><option value="free">Miễn phí hợp pháp</option></select></div>
           <div><label for="burl">Liên kết đọc miễn phí (https)</label><input id="burl" type="url" placeholder="Chỉ dùng cho sách hợp pháp"></div>
+          <div><label for="bread">File sách trong website (books/ten-file.txt)</label><input id="bread" placeholder="books/ten-sach.txt"></div>
+          <div><label for="bcov">Ảnh bìa (https, không vi phạm bản quyền)</label><input id="bcov" type="url" placeholder="Bìa thuộc phạm vi công cộng"></div>
         </div>
         <div class="actions"><button class="btn" id="bSave">Lưu phiếu biên mục</button><button type="button" class="btn alt" id="bReset">Làm mới</button></div>
       </form>
@@ -273,17 +317,33 @@ footer nav a{padding:4px 10px}
 </main>
 
 <footer><div class="wrap">
-  <div><strong data-bind="name"></strong><span data-bind="hours"></span></div>
+  <div><strong data-bind="name">Thư viện online</strong><span data-bind="hours"></span></div>
   <div class="by"><span>Giảng viên hướng dẫn</span><b>Nguyễn Hữu Trung</b><span>Nhóm sinh viên thực hiện</span><b>Nguyễn Ngọc Trung - 2510002664</b><b>Lê Thanh Phong - 2310060086</b></div>
 </div></footer>
 
 <button id="cb-btn" aria-label="Mở trợ lý AI" aria-expanded="false">💬</button>
 <section id="cb" class="hide" aria-label="Trợ lý AI thư viện">
-  <header>Trợ lý thư viện AI<small>Hỏi về sách, giờ mở cửa, quy định, tiền phạt</small></header>
+  <header>Trợ lý Thư viện online<small>Hỏi về sách, giờ mở cửa, quy định, tiền phạt</small></header>
   <div id="msgs" aria-live="polite"></div>
   <div class="chips"><button>Giờ mở cửa</button><button>Mức phạt</button><button>Mượn tối đa mấy cuốn</button></div>
   <form id="cbForm"><input id="cbIn" placeholder="Nhập câu hỏi…" aria-label="Câu hỏi" autocomplete="off"><button class="btn sm">Gửi</button></form>
 </section>
+<div id="reader" class="hide" role="dialog" aria-modal="true" aria-labelledby="rTitle" data-theme="paper">
+  <div class="r-bar">
+    <button class="rb" id="rClose">✕ Đóng</button>
+    <div class="r-ttl"><b id="rTitle"></b><small id="rAuthor"></small></div>
+    <div class="r-tools"><button class="rb" id="rToc" aria-expanded="false">Mục lục, tìm kiếm</button><button class="rb" id="rMinus" aria-label="Giảm cỡ chữ">A−</button><button class="rb" id="rPlus" aria-label="Tăng cỡ chữ">A+</button><button class="rb" id="rTheme">Nền</button></div>
+  </div>
+  <div class="r-prog"><i id="rBar"></i></div>
+  <div class="r-wrap">
+    <aside id="rSide" class="hide" aria-label="Mục lục và tìm kiếm">
+      <form id="rFind" class="r-find"><input id="rQ" placeholder="Tìm trong sách" aria-label="Tìm trong sách"><button class="rb">Tìm</button></form>
+      <div id="rRes"></div><div id="rList"></div>
+    </aside>
+    <div id="rMain"><article id="rBody" tabindex="-1"></article></div>
+  </div>
+  <div class="r-nav"><button class="rb" id="rPrev">← Trước</button><input type="range" id="rRange" min="0" max="0" value="0" aria-label="Chọn trang"><span id="rPos"></span><button class="rb" id="rNext">Sau →</button></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -519,7 +579,9 @@ const BOOKS = [
   "cat": "Văn học",
   "kind": "free",
   "url": "https://vi.wikisource.org/w/index.php?search=T%E1%BA%AFt+%C4%91%C3%A8n",
-  "lic": "Phạm vi công cộng"
+  "lic": "Phạm vi công cộng",
+  "read": "books/tat-den.txt",
+  "src": "Khu đọc mở (khudocmo.github.io), CC0"
  },
  {
   "id": "B019",
@@ -533,7 +595,9 @@ const BOOKS = [
   "cat": "Văn học",
   "kind": "free",
   "url": "https://vi.wikisource.org/w/index.php?search=S%E1%BB%91+%C4%91%E1%BB%8F",
-  "lic": "Phạm vi công cộng"
+  "lic": "Phạm vi công cộng",
+  "read": "books/so-do.txt",
+  "src": "Khu đọc mở (khudocmo.github.io), CC0"
  },
  {
   "id": "B020",
@@ -547,7 +611,10 @@ const BOOKS = [
   "cat": "Văn học",
   "kind": "free",
   "url": "https://www.gutenberg.org/ebooks/1342",
-  "lic": "Phạm vi công cộng"
+  "lic": "Phạm vi công cộng",
+  "cover": "https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg",
+  "read": "books/pride-and-prejudice.txt",
+  "src": "Project Gutenberg (bản sao từ kho GITenberg)"
  },
  {
   "id": "B021",
@@ -561,7 +628,10 @@ const BOOKS = [
   "cat": "Văn học",
   "kind": "free",
   "url": "https://www.gutenberg.org/ebooks/11",
-  "lic": "Phạm vi công cộng"
+  "lic": "Phạm vi công cộng",
+  "cover": "https://www.gutenberg.org/cache/epub/11/pg11.cover.medium.jpg",
+  "read": "books/alice-in-wonderland.txt",
+  "src": "Project Gutenberg (bản sao từ kho GITenberg)"
  },
  {
   "id": "B022",
@@ -603,7 +673,10 @@ const BOOKS = [
   "cat": "Văn hóa",
   "kind": "free",
   "url": "https://www.gutenberg.org/ebooks/132",
-  "lic": "Phạm vi công cộng"
+  "lic": "Phạm vi công cộng",
+  "cover": "https://www.gutenberg.org/cache/epub/132/pg132.cover.medium.jpg",
+  "read": "books/art-of-war.txt",
+  "src": "Project Gutenberg (bản sao từ kho GITenberg)"
  },
  {
   "id": "B025",
@@ -688,13 +761,173 @@ const BOOKS = [
   "kind": "free",
   "url": "https://automatetheboringstuff.com/",
   "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+ },
+ {
+  "id": "B031",
+  "title": "Frankenstein",
+  "author": "Mary Shelley",
+  "ddc": "823.7",
+  "isbn": "",
+  "year": 1818,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://www.gutenberg.org/ebooks/84",
+  "lic": "Phạm vi công cộng",
+  "cover": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg",
+  "read": "books/frankenstein.txt",
+  "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+ },
+ {
+  "id": "B032",
+  "title": "Moby-Dick",
+  "author": "Herman Melville",
+  "ddc": "813.3",
+  "isbn": "",
+  "year": 1851,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://www.gutenberg.org/ebooks/2701",
+  "lic": "Phạm vi công cộng",
+  "cover": "https://www.gutenberg.org/cache/epub/2701/pg2701.cover.medium.jpg",
+  "read": "books/moby-dick.txt",
+  "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+ },
+ {
+  "id": "B033",
+  "title": "Dracula",
+  "author": "Bram Stoker",
+  "ddc": "823.8",
+  "isbn": "",
+  "year": 1897,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://www.gutenberg.org/ebooks/345",
+  "lic": "Phạm vi công cộng",
+  "cover": "https://www.gutenberg.org/cache/epub/345/pg345.cover.medium.jpg",
+  "read": "books/dracula.txt",
+  "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+ },
+ {
+  "id": "B034",
+  "title": "The Adventures of Sherlock Holmes",
+  "author": "Arthur Conan Doyle",
+  "ddc": "823.8",
+  "isbn": "",
+  "year": 1892,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://www.gutenberg.org/ebooks/1661",
+  "lic": "Phạm vi công cộng",
+  "cover": "https://www.gutenberg.org/cache/epub/1661/pg1661.cover.medium.jpg",
+  "read": "books/sherlock-holmes.txt",
+  "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+ },
+ {
+  "id": "B035",
+  "title": "Great Expectations",
+  "author": "Charles Dickens",
+  "ddc": "823.8",
+  "isbn": "",
+  "year": 1861,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "url": "https://www.gutenberg.org/ebooks/1400",
+  "lic": "Phạm vi công cộng",
+  "cover": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
+  "read": "books/great-expectations.txt",
+  "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+ },
+ {
+  "id": "B036",
+  "title": "Chí Phèo",
+  "author": "Nam Cao",
+  "ddc": "895.92234",
+  "isbn": "",
+  "year": 1941,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "lic": "Phạm vi công cộng tại Việt Nam",
+  "read": "books/chi-pheo.txt",
+  "src": "Khu đọc mở (khudocmo.github.io), CC0"
+ },
+ {
+  "id": "B037",
+  "title": "Hồn bướm mơ tiên",
+  "author": "Khái Hưng",
+  "ddc": "895.92234",
+  "isbn": "",
+  "year": 1933,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "lic": "Phạm vi công cộng tại Việt Nam",
+  "read": "books/hon-buom-mo-tien.txt",
+  "src": "Khu đọc mở (khudocmo.github.io), CC0"
+ },
+ {
+  "id": "B038",
+  "title": "Gió đầu mùa",
+  "author": "Thạch Lam",
+  "ddc": "895.92234",
+  "isbn": "",
+  "year": 1937,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "lic": "Phạm vi công cộng tại Việt Nam",
+  "read": "books/gio-dau-mua.txt",
+  "src": "Khu đọc mở (khudocmo.github.io), CC0"
+ },
+ {
+  "id": "B039",
+  "title": "Việc làng",
+  "author": "Ngô Tất Tố",
+  "ddc": "895.92234",
+  "isbn": "",
+  "year": 1940,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn học",
+  "kind": "free",
+  "lic": "Phạm vi công cộng tại Việt Nam",
+  "read": "books/viec-lang.txt",
+  "src": "Khu đọc mở (khudocmo.github.io), CC0"
+ },
+ {
+  "id": "B040",
+  "title": "Nho giáo",
+  "author": "Trần Trọng Kim",
+  "ddc": "181.112",
+  "isbn": "",
+  "year": 1930,
+  "copies": 0,
+  "avail": 0,
+  "cat": "Văn hóa",
+  "kind": "free",
+  "lic": "Phạm vi công cộng tại Việt Nam",
+  "read": "books/nho-giao.txt",
+  "src": "Khu đọc mở (khudocmo.github.io), CC0"
  }
 ];
 function seed() {
   const t = new Date();
   return {
-    settings: {name:"Quản lý thư viện", hours:"Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
-      loanDays:14, fine:2000, max:5, pin:"1234", notice:"Chào mừng bạn đến với hệ thống quản lý thư viện trực tuyến."},
+    settings: {name:"Thư viện online", hours:"Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
+      loanDays:14, fine:2000, max:5, pin:"1234", notice:"Chào mừng bạn đến với Thư viện online."},
     books: BOOKS,
     members: [["TV0231","Lê Minh Châu"],["TV0412","Phạm Quốc Bảo"],["TV0158","Võ Thanh Hà"]].map(([id, name]) => ({id, name, dob:"", phone:"", h:null, last:"", kind:"", issued:iso(addDays(t,-60)), expires:iso(addDays(t,300)), status:"active"})),
     loans: [
@@ -709,6 +942,13 @@ async function init() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch { S = null; }
   if (!S) { try { const r = await fetch("data.json", {cache:"no-store"}); if (r.ok) { const f = await r.json(); S = seed(); Object.assign(S, f, {settings:{...S.settings, ...f.settings}}); } } catch {} }
   if (!S) S = seed(); S.members = S.members || [];
+  BOOKS.forEach(b => {
+    const x = S.books.find(y => y.title === b.title);
+    if (!x) { const c = {...b}; if (S.books.some(y => y.id === c.id)) c.id = "B" + String(Math.max(0, ...S.books.map(y => +y.id.slice(1))) + 1).padStart(3, "0"); S.books.push(c); }
+    else ["cover", "read", "src", "lic"].forEach(k => { if (b[k] && !x[k]) x[k] = b[k]; });
+  });
+  if (S.settings.name === "Quản lý thư viện") S.settings.name = "Thư viện online";
+  if (S.settings.notice === "Chào mừng bạn đến với hệ thống quản lý thư viện trực tuyến.") S.settings.notice = "Chào mừng bạn đến với Thư viện online.";
   renderAll();
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} renderAll(); }
@@ -722,7 +962,7 @@ function renderAll() {
   $("#notice").textContent = st.notice; $("#notice").hidden = !st.notice;
   const b = S.books[0];
   $("#heroCard").innerHTML = b ? `<div class="ddc"><span>${esc(b.ddc)}</span><span>${esc(b.id)}</span></div><dl><dt>Nhan đề</dt><dd>${esc(b.title)}</dd><dt>Tác giả</dt><dd>${esc(b.author)}</dd><dt>ISBN</dt><dd>${esc(b.isbn)}</dd><dt>Năm XB</dt><dd>${esc(b.year)}</dd><dt>Tình trạng</dt><dd>${b.avail}/${b.copies} bản có sẵn</dd></dl>` : "";
-  renderStats(); renderShelf(); renderMembers(); renderSearch(); renderFine(); renderBooks(); renderLoans(); fillSettings();
+  renderStats(); renderCovers(); renderShelf(); renderMembers(); renderSearch(); renderFine(); renderBooks(); renderLoans(); fillSettings();
 }
 function renderStats() {
   const act = S.loans.filter(l => !l.back), od = act.filter(l => loanFine(l).late > 0).length;
@@ -764,8 +1004,9 @@ $$("#admin .tabs button").forEach(b => b.onclick = () => { $$("#admin .tabs butt
 $("#bookForm").onsubmit = e => {
   e.preventDefault();
   const id = $("#bid").value, copies = +$("#bc").value;
-  const data = {title:$("#bt").value.trim(), author:$("#ba").value.trim(), ddc:$("#bd").value.trim(), isbn:$("#bi").value.trim(), year:+$("#by").value || "", copies, cat:$("#bcat").value, kind:$("#bkind").value, url:$("#burl").value.trim()};
-  if (data.url && !/^https:\/\//.test(data.url)) return toast("Liên kết cần bắt đầu bằng https://");
+  const data = {title:$("#bt").value.trim(), author:$("#ba").value.trim(), ddc:$("#bd").value.trim(), isbn:$("#bi").value.trim(), year:+$("#by").value || "", copies, cat:$("#bcat").value, kind:$("#bkind").value, url:$("#burl").value.trim(), cover:$("#bcov").value.trim(), read:$("#bread").value.trim()};
+  if ((data.url && !/^https:\/\//.test(data.url)) || (data.cover && !/^https:\/\//.test(data.cover))) return toast("Liên kết cần bắt đầu bằng https://");
+  if (data.read && !/^books\/[\w.\-]+\.txt$/.test(data.read)) return toast("Đường dẫn file sách phải có dạng books/ten-file.txt");
   if (id) { const b = bookOf(id), out = b.copies - b.avail; Object.assign(b, data, {avail: Math.max(0, copies - out)}); toast("Đã cập nhật phiếu " + id); }
   else { const n = "B" + String(Math.max(0, ...S.books.map(b => +b.id.slice(1))) + 1).padStart(3, "0"); S.books.push({id:n, ...data, avail:copies}); toast("Đã thêm phiếu " + n); }
   $("#bookForm").reset(); $("#bid").value = ""; save();
@@ -773,7 +1014,7 @@ $("#bookForm").onsubmit = e => {
 $("#bReset").onclick = () => { $("#bookForm").reset(); $("#bid").value = ""; };
 $("#bBody").onclick = e => {
   const ed = e.target.dataset.edit, del = e.target.dataset.del;
-  if (ed) { const b = bookOf(ed); $("#bid").value = b.id; $("#bt").value = b.title; $("#ba").value = b.author; $("#bd").value = b.ddc; $("#bi").value = b.isbn; $("#by").value = b.year; $("#bc").value = b.copies; $("#bcat").value = b.cat || "Khác"; $("#bkind").value = b.kind || "classic"; $("#burl").value = b.url || ""; $("#bt").focus(); }
+  if (ed) { const b = bookOf(ed); $("#bid").value = b.id; $("#bt").value = b.title; $("#ba").value = b.author; $("#bd").value = b.ddc; $("#bi").value = b.isbn; $("#by").value = b.year; $("#bc").value = b.copies; $("#bcat").value = b.cat || "Khác"; $("#bkind").value = b.kind || "classic"; $("#burl").value = b.url || ""; $("#bcov").value = b.cover || ""; $("#bread").value = b.read || ""; $("#bt").focus(); }
   if (del && confirm("Xóa tài liệu " + del + "?")) { S.books = S.books.filter(b => b.id !== del); save(); toast("Đã xóa " + del); }
 };
 $("#loanForm").onsubmit = e => {
@@ -805,12 +1046,119 @@ $("#imp").onclick = () => $("#file").click();
 $("#file").onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.books) S.books = j.books; if (j.settings) S.settings = {...S.settings, ...j.settings}; if (j.members) S.members = j.members; if (j.loans) S.loans = j.loans; save(); toast("Đã nhập dữ liệu"); } catch { toast("File không hợp lệ. Hãy chọn data.json đã tải từ website."); } };
 $("#rst").onclick = () => { if (confirm("Khôi phục dữ liệu mẫu? Dữ liệu hiện tại sẽ mất.")) { S = seed(); save(); toast("Đã khôi phục dữ liệu mẫu"); } };
 
+/* reader */
+const RK = "tv-reader", RCACHE = {};
+const THEMES = [["paper", "Giấy"], ["light", "Sáng"], ["dark", "Tối"]];
+let R = null, lastFocus = null;
+const rp = () => { try { return JSON.parse(localStorage.getItem(RK)) || {}; } catch { return {}; } };
+const rs = o => { try { localStorage.setItem(RK, JSON.stringify({...rp(), ...o})); } catch {} };
+function applyPrefs() {
+  const p = rp(), th = p.theme || "paper";
+  $("#reader").dataset.theme = th; $("#rBody").style.fontSize = (p.fs || 19) + "px";
+  $("#rTheme").textContent = "Nền: " + THEMES.find(t => t[0] === th)[1];
+}
+function parseBook(raw, b) {
+  const t = raw.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\f/g, "\n").replace(/(^|[\s(“"‘'])_([^_\n]+?)_(?=[\s.,;:!?)”"’']|$)/gm, "$1$2");
+  const head = /^(chapter|chương|part|phần|book|letter|stave|adventure|volume|hồi|tập|quyển|tựa)\b.{0,70}$|^[IVXLC]{1,7}\.?(\s+\S.{0,60})?$/i;
+  const items = [];
+  t.split(/\n\s*\n/).forEach(p => {
+    const lines = p.split("\n").map(x => x.trim()).filter(Boolean); if (!lines.length) return;
+    const one = lines.join(" ");
+    const caps = one.length < 60 && one.length > 3 && one === one.toUpperCase() && /\p{L}{3}/u.test(one) && !/[.,;]$/.test(one);
+    if (lines.length === 1 && one.length < 80 && (head.test(one) || caps)) items.push({k:"h", s:one});
+    else if (lines.length >= 3 && one.length / lines.length < 45) items.push({k:"v", s:lines.join("\n")});
+    else items.push({k:"p", s:one});
+  });
+  items.forEach((it, i) => { if (it.k === "h" && !items.slice(i + 1, i + 4).some(x => x.k === "p" && x.s.length > 100)) it.k = "p"; });
+  const pages = [[{k:"title", s:b.title}, {k:"author", s:b.author}, {k:"note", s:`Nguồn văn bản: ${b.src || "không rõ"}. Tình trạng bản quyền: ${b.lic || "phạm vi công cộng"}.`}]];
+  const toc = []; let cur = [], len = 0;
+  const flush = () => { if (cur.length) { pages.push(cur); cur = []; len = 0; } };
+  items.forEach(it => {
+    if (it.k === "h") { if (len > 700) flush(); if (toc.length < 400) toc.push({s:it.s, p:pages.length}); }
+    cur.push(it); len += it.s.length; if (len > 2600) flush();
+  });
+  flush();
+  return {pages, toc};
+}
+function showPage(i) {
+  if (!R) return;
+  R.i = Math.max(0, Math.min(R.pages.length - 1, i));
+  const tag = {title:x => `<h2 class="r-title">${esc(x)}</h2>`, author:x => `<p class="r-author">${esc(x)}</p>`, note:x => `<p class="r-note">${esc(x)}</p>`, h:x => `<h3>${esc(x)}</h3>`, v:x => `<p class="v">${esc(x)}</p>`, p:x => `<p>${esc(x)}</p>`};
+  $("#rBody").innerHTML = R.pages[R.i].map(it => tag[it.k](it.s)).join("");
+  $("#rMain").scrollTop = 0;
+  $("#rBar").style.width = ((R.i + 1) / R.pages.length * 100) + "%";
+  $("#rRange").value = R.i; $("#rPos").textContent = `Trang ${R.i + 1} / ${R.pages.length}`;
+  $("#rPrev").disabled = R.i === 0; $("#rNext").disabled = R.i === R.pages.length - 1;
+  rs({pos:{...(rp().pos || {}), [R.b.id]:R.i}});
+}
+async function openReader(id) {
+  const b = bookOf(id); if (!b || !b.read) return;
+  lastFocus = document.activeElement; R = null;
+  $("#reader").classList.remove("hide"); document.body.classList.add("noscroll");
+  $("#rTitle").textContent = b.title; $("#rAuthor").textContent = b.author; $("#rRes").innerHTML = ""; $("#rList").innerHTML = "";
+  $("#rBody").innerHTML = '<p class="r-note">Đang tải sách…</p>'; applyPrefs(); $("#rClose").focus();
+  try {
+    if (!RCACHE[b.read]) { const r = await fetch(b.read); if (!r.ok) throw new Error("http"); RCACHE[b.read] = parseBook(await r.text(), b); }
+    const bk = RCACHE[b.read]; R = {b, pages:bk.pages, toc:bk.toc, i:0};
+    $("#rRange").max = R.pages.length - 1;
+    $("#rList").innerHTML = R.toc.length ? "<h4>Mục lục</h4>" + R.toc.map(t => `<button class="t" data-p="${t.p}">${esc(t.s)}</button>`).join("") : "<h4>Mục lục</h4><p style='font-size:.85rem'>Sách này không có mục lục.</p>";
+    const saved = +((rp().pos || {})[b.id]) || 0; showPage(saved);
+    if (saved > 0) toast("Tiếp tục đọc từ trang " + (saved + 1));
+    history.replaceState(null, "", "#doc-" + b.id);
+  } catch { $("#rBody").innerHTML = '<p class="r-note">Không tải được nội dung sách. Hãy mở website bằng địa chỉ https (GitHub Pages) và chắc chắn thư mục books/ đã được tải lên.</p>'; }
+}
+function closeReader() {
+  $("#reader").classList.add("hide"); document.body.classList.remove("noscroll"); R = null;
+  history.replaceState(null, "", location.pathname + location.search); if (lastFocus) lastFocus.focus();
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-read]"); if (t) openReader(t.dataset.read); });
+$("#rClose").onclick = closeReader;
+$("#rPrev").onclick = () => R && showPage(R.i - 1);
+$("#rNext").onclick = () => R && showPage(R.i + 1);
+$("#rRange").oninput = e => R && showPage(+e.target.value);
+$("#rToc").onclick = () => { const h = $("#rSide").classList.toggle("hide"); $("#rToc").setAttribute("aria-expanded", !h); };
+$("#rPlus").onclick = () => { rs({fs:Math.min(30, (rp().fs || 19) + 2)}); applyPrefs(); };
+$("#rMinus").onclick = () => { rs({fs:Math.max(14, (rp().fs || 19) - 2)}); applyPrefs(); };
+$("#rTheme").onclick = () => { const i = THEMES.findIndex(t => t[0] === (rp().theme || "paper")); rs({theme:THEMES[(i + 1) % THEMES.length][0]}); applyPrefs(); };
+$("#rSide").onclick = e => { const p = e.target.dataset.p; if (p === undefined || !R) return; showPage(+p); if (innerWidth < 700) $("#rSide").classList.add("hide"); };
+$("#rFind").onsubmit = e => {
+  e.preventDefault(); const q = norm($("#rQ").value.trim()); if (!R) return;
+  if (q.length < 2) { $("#rRes").innerHTML = "<p style='font-size:.85rem'>Nhập ít nhất 2 ký tự.</p>"; return; }
+  if (!R.norm) { R.txt = R.pages.map(pg => pg.map(x => x.s).join(" ")); R.norm = R.txt.map(norm); }
+  const hits = []; R.norm.forEach((t, i) => { const k = t.indexOf(q); if (k >= 0 && hits.length < 60) hits.push(`<button class="t" data-p="${i}">Trang ${i + 1}: …${esc(R.txt[i].slice(Math.max(0, k - 25), k + 55))}…</button>`); });
+  $("#rRes").innerHTML = `<h4>${hits.length ? "Kết quả" + (hits.length === 60 ? " (60 đầu tiên)" : "") : "Không tìm thấy"}</h4>` + hits.join("");
+};
+document.addEventListener("keydown", e => {
+  if ($("#reader").classList.contains("hide")) return;
+  if (e.key === "Escape") closeReader();
+  else if (R && !/INPUT|TEXTAREA/.test(e.target.tagName)) { if (e.key === "ArrowRight") showPage(R.i + 1); if (e.key === "ArrowLeft") showPage(R.i - 1); }
+});
+
+/* covers: 5 bìa, đổi mỗi 2 ngày */
+const COVER_N = 5, COVER_DAYS = 2;
+const GRAD = ["linear-gradient(160deg,#7c2d12,#c2410c)", "linear-gradient(160deg,#134e4a,#0b8793)", "linear-gradient(160deg,#1e3a8a,#2b6cb0)", "linear-gradient(160deg,#3b0764,#7c5cbf)", "linear-gradient(160deg,#14532d,#15803d)"];
+const dstr = n => new Date(n * 864e5).toLocaleDateString("vi-VN", {timeZone:"UTC", day:"2-digit", month:"2-digit", year:"numeric"});
+function genCover(b) {
+  const g = GRAD[[...b.title].reduce((a, c) => a + c.charCodeAt(0), 0) % GRAD.length];
+  return `<div class="gen" style="--g:${g}"><i>${esc(b.cat === "CNTT" ? "Công nghệ thông tin" : b.cat)}</i><b>${esc(b.title)}</b><i>${esc(b.author)}</i></div>`;
+}
+function renderCovers() {
+  const pool = S.books.filter(b => (b.read || b.url) && /^Phạm vi công cộng/.test(b.lic || "") && (b.cat === "Văn học" || b.cat === "Văn hóa")).sort((a, b) => a.id < b.id ? -1 : 1);
+  $("#bia-sach").classList.toggle("hide", !pool.length); if (!pool.length) return;
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5), per = Math.floor(day / COVER_DAYS), start = per * COVER_DAYS;
+  const n = Math.min(COVER_N, pool.length), off = (per * COVER_N) % pool.length, pick = Array.from({length:n}, (_, i) => pool[(off + i) % pool.length]);
+  $("#rot").innerHTML = `<span>Bộ bìa kỳ này: <b>${dstr(start)} – ${dstr(start + 1)}</b></span><span>Bộ mới từ: <b>${dstr(start + 2)}</b></span>`;
+  $("#covers").innerHTML = pick.map((b, i) => `<article class="cv"><div class="art">${b.cover ? `<img src="${esc(b.cover)}" alt="Bìa sách ${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" data-i="${i}">` : genCover(b)}</div><h3>${esc(b.title)}</h3><small>${esc(b.author)}${b.year ? ", " + esc(b.year) : ""}</small><small>Bản quyền: ${esc(b.lic)}. ${b.cover && /gutenberg\.org/.test(b.cover) ? "Bìa: Project Gutenberg" : "Bìa: thiết kế riêng của website"}</small>${b.read ? `<button class="btn gold" data-read="${esc(b.id)}">Đọc ngay trên website</button>` : `<a class="btn gold" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Đọc tại nguồn ↗</a>`}</article>`).join("");
+  $$("#covers img").forEach(im => im.addEventListener("error", () => { im.parentElement.innerHTML = genCover(pick[+im.dataset.i]); }, {once:true}));
+}
+
 /* showcase */
 const COL = {"Văn học":"#c2410c", "Văn hóa":"#2b6cb0", "CNTT":"#0b8793"};
 let CAT = "Văn học", KIND = "all";
 const fmt = d => d ? String(d).split("-").reverse().join("/") : "";
 function tagOf(b) {
-  if (b.url) return `<a class="btn sm" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Đọc miễn phí ↗</a>`;
+  if (b.read) return `<button class="btn sm gold" data-read="${esc(b.id)}">Đọc ngay trên website</button>`;
+  if (b.url) return `<a class="btn sm" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Đọc tại nguồn ↗</a>`;
   return `<span class="tag ${b.avail ? "ok" : "no"}">${b.avail ? `Còn ${b.avail}/${b.copies} bản` : "Đã mượn hết"}</span>`;
 }
 function renderShelf() {
@@ -818,7 +1166,7 @@ function renderShelf() {
   $$("#kindBar button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === KIND));
   const list = S.books.filter(b => b.cat === CAT && (KIND === "all" || b.kind === KIND)).sort((a, b) => (b.kind === "new") - (a.kind === "new") || (Number(b.year) || 0) - (Number(a.year) || 0));
   const lab = b => b.kind === "new" ? "Mới " + esc(b.year) : b.kind === "free" ? "Miễn phí hợp pháp" : "Kinh điển";
-  $("#shelf").innerHTML = list.map(b => `<article class="sbook" style="--c:${COL[CAT]}"><span class="bd ${esc(b.kind)}">${lab(b)}</span><h3>${esc(b.title)}</h3><small>${esc(b.author)}${b.year ? ", " + esc(b.year) : ""}</small><small>DDC ${esc(b.ddc)}</small>${b.url ? `<small>Bản quyền: ${esc(b.lic || "xem điều kiện tại nguồn")}</small>` : ""}${tagOf(b)}</article>`).join("") || "<p>Chưa có sách trong nhóm này.</p>";
+  $("#shelf").innerHTML = list.map(b => `<article class="sbook" style="--c:${COL[CAT]}"><span class="bd ${esc(b.kind)}">${lab(b)}</span><h3>${esc(b.title)}</h3><small>${esc(b.author)}${b.year ? ", " + esc(b.year) : ""}</small><small>DDC ${esc(b.ddc)}</small>${(b.url || b.read) ? `<small>Bản quyền: ${esc(b.lic || "xem điều kiện tại nguồn")}</small>` : ""}${tagOf(b)}</article>`).join("") || "<p>Chưa có sách trong nhóm này.</p>";
 }
 $("#catTabs").onclick = e => { if (e.target.dataset.c) { CAT = e.target.dataset.c; renderShelf(); } };
 $("#kindBar").onclick = e => { if (e.target.dataset.k) { KIND = e.target.dataset.k; renderShelf(); } };
@@ -873,7 +1221,7 @@ $("#mBody").onclick = e => {
 /* chatbot */
 const cb = $("#cb"), msgs = $("#msgs");
 function say(t, who) { const d = document.createElement("div"); d.className = "m " + who; d.textContent = t; msgs.append(d); msgs.scrollTop = msgs.scrollHeight; }
-$("#cb-btn").onclick = () => { const open = cb.classList.toggle("hide") === false; $("#cb-btn").setAttribute("aria-expanded", open); if (open && !msgs.children.length) say("Xin chào! Mình là trợ lý thư viện. Bạn muốn tìm sách hay hỏi về quy định mượn – trả?", "bot"); if (open) $("#cbIn").focus(); };
+$("#cb-btn").onclick = () => { const open = cb.classList.toggle("hide") === false; $("#cb-btn").setAttribute("aria-expanded", open); if (open && !msgs.children.length) say("Xin chào! Mình là trợ lý của Thư viện online. Bạn muốn tìm sách hay hỏi về quy định mượn – trả?", "bot"); if (open) $("#cbIn").focus(); };
 function localAnswer(q) {
   const n = norm(q), s = S.settings;
   if (/dang ky|lam the|cap the|the ban doc|cccd|cmnd/.test(n)) return "Bạn đăng ký ở mục Đăng ký thẻ: nhập họ tên, ngày sinh và số CMND (9 số) hoặc CCCD (12 số). Sau đó mang giấy tờ gốc đến quầy để thủ thư xác minh và kích hoạt thẻ.";
@@ -903,7 +1251,7 @@ $$(".chips button").forEach(b => b.onclick = () => ask(b.textContent));
 
 $("#featBot").onclick = e => { e.preventDefault(); if (cb.classList.contains("hide")) $("#cb-btn").click(); };
 spines();
-init();
+init().then(() => { const m = location.hash.match(/^#doc-(B\d+)$/); if (m) openReader(m[1]); });
 </script>
 </body>
 </html>
