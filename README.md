@@ -1,4 +1,4 @@
-# Quản lý thư viện
+# Thư viện online
 
 Website quản lý thư viện: biên mục, mượn – trả, phạt quá hạn, chatbot AI.
 Địa chỉ: https://nntrung1412.github.io
@@ -18,3 +18,8 @@ Nhóm sinh viên thực hiện: Nguyễn Ngọc Trung - 2510002664; Lê Thanh Ph
 - data.json (công khai) chỉ gồm thiết lập và danh mục sách.
 - Thông tin bạn đọc (họ tên, ngày sinh, CMND/CCCD) và phiếu mượn chỉ lưu trên trình duyệt thủ thư. KHÔNG đưa file sao lưu riêng tư lên GitHub.
 - Số CMND/CCCD được mã hóa SHA-256 và chỉ hiển thị 3 số cuối.
+
+## Đọc sách ngay trên website
+- Các file sách nằm trong thư mục `books/` (UTF-8, định dạng .txt). Nguồn: Project Gutenberg (bản sao từ GITenberg, giữ nguyên phần giấy phép) và Khu đọc mở (CC0, phạm vi công cộng tại Việt Nam).
+- Thêm sách mới: chỉ dùng sách thuộc phạm vi công cộng hoặc có giấy phép cho phép. Tải file .txt lên thư mục `books/`, vào Quản trị, Biên mục, nhập đường dẫn `books/ten-file.txt` vào ô "File sách trong website", rồi tải data.json mới đưa lên GitHub.
+- Mỗi sách có link chia sẻ dạng `https://nntrung1412.github.io/#doc-B013`.

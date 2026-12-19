@@ -1065,16 +1065,23 @@ function parseBook(raw, b) {
     const lines = p.split("\n").map(x => x.trim()).filter(Boolean); if (!lines.length) return;
     const one = lines.join(" ");
     const caps = one.length < 60 && one.length > 3 && one === one.toUpperCase() && /\p{L}{3}/u.test(one) && !/[.,;]$/.test(one);
-    if (lines.length === 1 && one.length < 80 && (head.test(one) || caps)) items.push({k:"h", s:one});
+    if (lines.length === 1 && one.length < 80 && (head.test(one) || caps) && !/gutenberg|\*\*\*/i.test(one)) items.push({k:"h", s:one});
     else if (lines.length >= 3 && one.length / lines.length < 45) items.push({k:"v", s:lines.join("\n")});
     else items.push({k:"p", s:one});
   });
-  items.forEach((it, i) => { if (it.k === "h" && !items.slice(i + 1, i + 4).some(x => x.k === "p" && x.s.length > 100)) it.k = "p"; });
+  for (let i = 0; i < items.length;) {
+    if (items[i].k !== "h") { i++; continue; }
+    let j = i; while (j + 1 < items.length && items[j + 1].k === "h") j++;
+    let ok = false;
+    for (const x of items.slice(j + 1, j + 4)) { if (x.k === "h") break; if (x.k === "p" && x.s.length > 100) { ok = true; break; } }
+    if (j - i > 4 || !ok) for (let m = i; m <= j; m++) items[m].k = "p";
+    i = j + 1;
+  }
   const pages = [[{k:"title", s:b.title}, {k:"author", s:b.author}, {k:"note", s:`Nguồn văn bản: ${b.src || "không rõ"}. Tình trạng bản quyền: ${b.lic || "phạm vi công cộng"}.`}]];
   const toc = []; let cur = [], len = 0;
   const flush = () => { if (cur.length) { pages.push(cur); cur = []; len = 0; } };
-  items.forEach(it => {
-    if (it.k === "h") { if (len > 700) flush(); if (toc.length < 400) toc.push({s:it.s, p:pages.length}); }
+  items.forEach((it, i) => {
+    if (it.k === "h") { const first = !(i && items[i - 1].k === "h"); if (first && len > 700) flush(); if (first && toc.length < 400) toc.push({s:it.s, p:pages.length}); }
     cur.push(it); len += it.s.length; if (len > 2600) flush();
   });
   flush();

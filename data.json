@@ -1,11 +1,11 @@
 {
   "settings": {
-    "name": "Quản lý thư viện",
+    "name": "Thư viện online",
     "hours": "Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
     "loanDays": 14,
     "fine": 2000,
     "max": 5,
-    "notice": "Chào mừng bạn đến với hệ thống quản lý thư viện trực tuyến."
+    "notice": "Chào mừng bạn đến với Thư viện online."
   },
   "books": [
     {
@@ -226,7 +226,9 @@
       "cat": "Văn học",
       "kind": "free",
       "url": "https://vi.wikisource.org/w/index.php?search=T%E1%BA%AFt+%C4%91%C3%A8n",
-      "lic": "Phạm vi công cộng"
+      "lic": "Phạm vi công cộng",
+      "read": "books/tat-den.txt",
+      "src": "Khu đọc mở (khudocmo.github.io), CC0"
     },
     {
       "id": "B019",
@@ -240,7 +242,9 @@
       "cat": "Văn học",
       "kind": "free",
       "url": "https://vi.wikisource.org/w/index.php?search=S%E1%BB%91+%C4%91%E1%BB%8F",
-      "lic": "Phạm vi công cộng"
+      "lic": "Phạm vi công cộng",
+      "read": "books/so-do.txt",
+      "src": "Khu đọc mở (khudocmo.github.io), CC0"
     },
     {
       "id": "B020",
@@ -254,7 +258,10 @@
       "cat": "Văn học",
       "kind": "free",
       "url": "https://www.gutenberg.org/ebooks/1342",
-      "lic": "Phạm vi công cộng"
+      "lic": "Phạm vi công cộng",
+      "cover": "https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg",
+      "read": "books/pride-and-prejudice.txt",
+      "src": "Project Gutenberg (bản sao từ kho GITenberg)"
     },
     {
       "id": "B021",
@@ -268,7 +275,10 @@
       "cat": "Văn học",
       "kind": "free",
       "url": "https://www.gutenberg.org/ebooks/11",
-      "lic": "Phạm vi công cộng"
+      "lic": "Phạm vi công cộng",
+      "cover": "https://www.gutenberg.org/cache/epub/11/pg11.cover.medium.jpg",
+      "read": "books/alice-in-wonderland.txt",
+      "src": "Project Gutenberg (bản sao từ kho GITenberg)"
     },
     {
       "id": "B022",
@@ -310,7 +320,10 @@
       "cat": "Văn hóa",
       "kind": "free",
       "url": "https://www.gutenberg.org/ebooks/132",
-      "lic": "Phạm vi công cộng"
+      "lic": "Phạm vi công cộng",
+      "cover": "https://www.gutenberg.org/cache/epub/132/pg132.cover.medium.jpg",
+      "read": "books/art-of-war.txt",
+      "src": "Project Gutenberg (bản sao từ kho GITenberg)"
     },
     {
       "id": "B025",
@@ -395,6 +408,166 @@
       "kind": "free",
       "url": "https://automatetheboringstuff.com/",
       "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+    },
+    {
+      "id": "B031",
+      "title": "Frankenstein",
+      "author": "Mary Shelley",
+      "ddc": "823.7",
+      "isbn": "",
+      "year": 1818,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn học",
+      "kind": "free",
+      "url": "https://www.gutenberg.org/ebooks/84",
+      "lic": "Phạm vi công cộng",
+      "cover": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg",
+      "read": "books/frankenstein.txt",
+      "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+    },
+    {
+      "id": "B032",
+      "title": "Moby-Dick",
+      "author": "Herman Melville",
+      "ddc": "813.3",
+      "isbn": "",
+      "year": 1851,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn học",
+      "kind": "free",
+      "url": "https://www.gutenberg.org/ebooks/2701",
+      "lic": "Phạm vi công cộng",
+      "cover": "https://www.gutenberg.org/cache/epub/2701/pg2701.cover.medium.jpg",
+      "read": "books/moby-dick.txt",
+      "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+    },
+    {
+      "id": "B033",
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "ddc": "823.8",
+      "isbn": "",
+      "year": 1897,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn học",
+      "kind": "free",
+      "url": "https://www.gutenberg.org/ebooks/345",
+      "lic": "Phạm vi công cộng",
+      "cover": "https://www.gutenberg.org/cache/epub/345/pg345.cover.medium.jpg",
+      "read": "books/dracula.txt",
+      "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+    },
+    {
+      "id": "B034",
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "ddc": "823.8",
+      "isbn": "",
+      "year": 1892,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn học",
+      "kind": "free",
+      "url": "https://www.gutenberg.org/ebooks/1661",
+      "lic": "Phạm vi công cộng",
+      "cover": "https://www.gutenberg.org/cache/epub/1661/pg1661.cover.medium.jpg",
+      "read": "books/sherlock-holmes.txt",
+      "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+    },
+    {
+      "id": "B035",
+      "title": "Great Expectations",
+      "author": "Charles Dickens",
+      "ddc": "823.8",
+      "isbn": "",
+      "year": 1861,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn học",
+      "kind": "free",
+      "url": "https://www.gutenberg.org/ebooks/1400",
+      "lic": "Phạm vi công cộng",
+      "cover": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
+      "read": "books/great-expectations.txt",
+      "src": "Project Gutenberg (bản sao từ kho GITenberg)"
+    },
+    {
+      "id": "B036",
+      "title": "Chí Phèo",
+      "author": "Nam Cao",
+      "ddc": "895.92234",
+      "isbn": "",
+      "year": 1941,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn học",
+      "kind": "free",
+      "lic": "Phạm vi công cộng tại Việt Nam",
+      "read": "books/chi-pheo.txt",
+      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+    },
+    {
+      "id": "B037",
+      "title": "Hồn bướm mơ tiên",
+      "author": "Khái Hưng",
+      "ddc": "895.92234",
+      "isbn": "",
+      "year": 1933,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn học",
+      "kind": "free",
+      "lic": "Phạm vi công cộng tại Việt Nam",
+      "read": "books/hon-buom-mo-tien.txt",
+      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+    },
+    {
+      "id": "B038",
+      "title": "Gió đầu mùa",
+      "author": "Thạch Lam",
+      "ddc": "895.92234",
+      "isbn": "",
+      "year": 1937,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn học",
+      "kind": "free",
+      "lic": "Phạm vi công cộng tại Việt Nam",
+      "read": "books/gio-dau-mua.txt",
+      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+    },
+    {
+      "id": "B039",
+      "title": "Việc làng",
+      "author": "Ngô Tất Tố",
+      "ddc": "895.92234",
+      "isbn": "",
+      "year": 1940,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn học",
+      "kind": "free",
+      "lic": "Phạm vi công cộng tại Việt Nam",
+      "read": "books/viec-lang.txt",
+      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+    },
+    {
+      "id": "B040",
+      "title": "Nho giáo",
+      "author": "Trần Trọng Kim",
+      "ddc": "181.112",
+      "isbn": "",
+      "year": 1930,
+      "copies": 0,
+      "avail": 0,
+      "cat": "Văn hóa",
+      "kind": "free",
+      "lic": "Phạm vi công cộng tại Việt Nam",
+      "read": "books/nho-giao.txt",
+      "src": "Khu đọc mở (khudocmo.github.io), CC0"
     }
   ]
 }
