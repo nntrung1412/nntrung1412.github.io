@@ -1,4 +1,4 @@
-# Thư viện online
+# Thư viện Sáng tạo
 
 Website quản lý thư viện: biên mục, mượn – trả, phạt quá hạn, chatbot AI.
 Địa chỉ: https://nntrung1412.github.io
@@ -23,3 +23,7 @@ Nhóm sinh viên thực hiện: Nguyễn Ngọc Trung - 2510002664; Lê Thanh Ph
 - Các file sách nằm trong thư mục `books/` (UTF-8, định dạng .txt). Nguồn: Project Gutenberg (bản sao từ GITenberg, giữ nguyên phần giấy phép) và Khu đọc mở (CC0, phạm vi công cộng tại Việt Nam).
 - Thêm sách mới: chỉ dùng sách thuộc phạm vi công cộng hoặc có giấy phép cho phép. Tải file .txt lên thư mục `books/`, vào Quản trị, Biên mục, nhập đường dẫn `books/ten-file.txt` vào ô "File sách trong website", rồi tải data.json mới đưa lên GitHub.
 - Mỗi sách có link chia sẻ dạng `https://nntrung1412.github.io/#doc-B013`.
+
+## Phạt quá hạn và liên hệ đóng phạt
+- Vào Quản trị, Thiết lập website, nhập tên người quản lý, điện thoại, email và hình thức nộp phạt. Thông tin này hiển thị công khai ở mục Phạt quá hạn.
+- Bạn đọc đang giữ sách quá hạn hoặc còn nợ phạt bị tạm dừng mượn. Khi nhận trả sách muộn, thủ thư chọn đã thu tiền hay chưa; nếu chưa, dùng nút Thu phạt sau khi bạn đọc nộp tiền.

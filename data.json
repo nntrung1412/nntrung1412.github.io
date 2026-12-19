@@ -1,11 +1,15 @@
 {
   "settings": {
-    "name": "Thư viện online",
+    "name": "Thư viện Sáng tạo",
     "hours": "Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
     "loanDays": 14,
     "fine": 2000,
     "max": 5,
-    "notice": "Chào mừng bạn đến với Thư viện online."
+    "notice": "Chào mừng bạn đến với Thư viện Sáng tạo.",
+    "mgr": "Thủ thư phụ trách",
+    "phone": "",
+    "email": "",
+    "payNote": "nộp trực tiếp tại quầy thư viện"
   },
   "books": [
     {

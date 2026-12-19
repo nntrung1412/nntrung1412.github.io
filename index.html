@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thư viện online | Biên mục, mượn trả, phạt quá hạn, chatbot AI</title>
-<meta name="description" content="Thư viện online: đọc sách miễn phí hợp pháp, đăng ký thẻ bạn đọc, tra cứu, biên mục, mượn – trả, phạt quá hạn và trợ lý AI.">
+<title>Thư viện Sáng tạo | Biên mục, mượn trả, phạt quá hạn, chatbot AI</title>
+<meta name="description" content="Thư viện Sáng tạo: đọc sách miễn phí hợp pháp, đăng ký thẻ bạn đọc, tra cứu, biên mục, mượn – trả, phạt quá hạn và trợ lý AI.">
 <link rel="canonical" href="https://nntrung1412.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="Thư viện online | Biên mục, mượn trả, phạt quá hạn, chatbot AI">
+<meta property="og:title" content="Thư viện Sáng tạo | Biên mục, mượn trả, phạt quá hạn, chatbot AI">
 <meta property="og:description" content="Website quản lý thư viện do nhóm sinh viên Nguyễn Ngọc Trung và Lê Thanh Phong thực hiện, giảng viên hướng dẫn Nguyễn Hữu Trung.">
 <meta property="og:url" content="https://nntrung1412.github.io/">
 <meta name="theme-color" content="#0a1f3c">
@@ -148,12 +148,19 @@ body.noscroll{overflow:hidden}
 .r-nav{display:flex;gap:12px;align-items:center;padding:10px 16px;background:var(--bar);border-top:1px solid rgba(128,128,128,.3)}
 .r-nav input[type=range]{flex:1;padding:0;border:0;box-shadow:none;background:transparent;accent-color:var(--ac)}.r-nav span{font-size:.85rem;min-width:110px;text-align:center}
 @media(max-width:700px){#rSide{position:absolute;inset:0 auto 0 0;z-index:2}.r-nav span{min-width:0;font-size:.78rem}}
+.fines-more{margin-top:24px}
+ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li{margin-bottom:8px}
+.contact{background:var(--navy);color:#e8eef5;border:0}.contact h3{color:#fff}
+.contact dl{display:grid;grid-template-columns:120px 1fr;gap:10px 12px;margin:16px 0 20px}.contact dt{color:#9fb3c6}.contact dd{margin:0;font-weight:600}.contact a{color:var(--gold)}
+.callout{margin-top:16px;padding:14px 16px;background:var(--amber-t);border-left:4px solid var(--gold);border-radius:0 10px 10px 0}
+.callout>b{display:block;margin-bottom:6px;color:var(--amber)}.callout .info{color:var(--ink)}
+.gl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.gl a{background:var(--tint);color:var(--teal-d);padding:3px 11px;border-radius:99px;font-size:.8rem;font-weight:600;text-decoration:none}.gl a:hover{background:#c9e8eb}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f5a524"/><path d="M8 8h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H8zM24 8h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z" fill="#0a1f3c"/></svg><span data-bind="name">Thư viện online</span></a>
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f5a524"/><path d="M8 8h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H8zM24 8h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z" fill="#0a1f3c"/></svg><span data-bind="name">Thư viện Sáng tạo</span></a>
   <nav aria-label="Điều hướng chính"><a href="#bia-sach">Bìa sách</a><a href="#kham-pha">Khám phá</a><a href="#tra-cuu">Tra cứu</a><a href="#dang-ky">Đăng ký thẻ</a><a href="#muon-tra">Mượn – trả</a><a class="cta" href="#quan-tri">Quản trị</a></nav>
 </div></header>
 <main id="top">
@@ -161,7 +168,7 @@ body.noscroll{overflow:hidden}
   <div class="wrap hero-in">
     <div>
       <span class="pill">Biên mục, mượn – trả, phạt quá hạn, chatbot AI</span>
-      <h1 data-bind="name">Thư viện online</h1>
+      <h1 data-bind="name">Thư viện Sáng tạo</h1>
       <p>Đọc sách miễn phí hợp pháp, đăng ký thẻ bằng CCCD, tra cứu kho sách và theo dõi mượn – trả ngay trên website. Biên mục chuẩn DDC, tiền phạt tính tự động, trợ lý AI giải đáp mọi lúc.</p>
       <div class="actions"><a class="btn gold" href="#kham-pha">Khám phá sách</a><a class="btn alt" href="#dang-ky">Đăng ký thẻ bạn đọc</a></div>
       <div class="notice" id="notice"></div>
@@ -173,11 +180,11 @@ body.noscroll{overflow:hidden}
 <div class="wrap"><div class="stats" id="stats" aria-label="Số liệu thư viện"></div></div>
 
 <section class="blk"><div class="wrap">
-  <div class="head"><h2>Giới thiệu Thư viện online</h2><p>Bốn nhóm chức năng chính. Chọn một mục để đi thẳng đến đó.</p></div>
+  <div class="head"><h2>Giới thiệu Thư viện Sáng tạo</h2><p>Bốn nhóm chức năng chính. Chọn một mục để đi thẳng đến đó.</p></div>
   <div class="grid4">
     <a class="feat" href="#quan-tri"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 8h6M9 12h6"/></svg></div><h3>Biên mục</h3><p>Lập, sửa, xóa phiếu tài liệu với ký hiệu DDC và ISBN.</p></a>
     <a class="feat" href="#muon-tra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></div><h3>Mượn – trả</h3><p>Lập phiếu, theo dõi hạn trả và nhận sách về kho.</p></a>
-    <a class="feat" href="#phat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg></div><h3>Phạt quá hạn</h3><p>Tự tính tiền phạt theo số ngày trễ và số cuốn.</p></a>
+    <a class="feat" href="#phat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg></div><h3>Phạt quá hạn</h3><p>Tự tính phạt theo ngày trễ. Chưa nộp phạt thì chưa được mượn tiếp.</p></a>
     <a class="feat" href="#top" id="featBot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></div><h3>Chatbot AI</h3><p>Trả lời bạn đọc về sách, giờ mở cửa và quy định.</p></a>
   </div>
 </div></section>
@@ -223,6 +230,7 @@ body.noscroll{overflow:hidden}
         <li>Thẻ có hiệu lực 12 tháng, mượn tối đa <b data-bind="max"></b> cuốn, mỗi lần <b data-bind="loanDays"></b> ngày.</li>
         <li>Mỗi giấy tờ chỉ được cấp một thẻ.</li>
       </ul>
+      <div class="callout"><b>Lưu ý</b><ul class="info"><li>Thẻ được quyền mượn các đầu sách có bản quyền.</li><li>Một số đầu sách có bản quyền sẽ không được đọc online.</li></ul></div>
       <div id="cardOut" class="hide" aria-live="polite"></div>
     </div>
   </div>
@@ -235,7 +243,7 @@ body.noscroll{overflow:hidden}
     <li><b>Tra cứu</b><span>Chọn tài liệu còn bản trong kho.</span></li>
     <li><b>Lập phiếu mượn</b><span>Thủ thư ghi bạn đọc, sách và hạn trả.</span></li>
     <li><b>Đọc và giữ gìn</b><span>Hạn trả hiển thị ở mục Quản trị.</span></li>
-    <li><b>Trả sách</b><span>Hệ thống tự tính phạt nếu trả muộn.</span></li>
+    <li><b>Trả sách</b><span>Trả muộn phải nộp đủ phạt mới được mượn tiếp.</span></li>
   </ol>
 </div></section>
 
@@ -246,8 +254,27 @@ body.noscroll{overflow:hidden}
       <label for="late">Số ngày trả muộn</label><input id="late" type="number" min="0" value="5">
       <label for="cnt" style="margin-top:10px">Số cuốn</label><input id="cnt" type="number" min="1" value="1">
       <p class="fine-out" id="fineOut" aria-live="polite"></p></div>
-    <div class="box flat"><h3>Nguyên tắc</h3><p>Phạt tính theo ngày lịch, kể cả cuối tuần. Trả đúng hạn không mất phí.</p></div>
+    <div class="box flat"><h3>Quy định xử lý</h3><ul class="info"><li>Phạt tính theo ngày lịch, kể cả cuối tuần. Trả đúng hạn không mất phí.</li><li>Bạn đọc đang giữ sách quá hạn hoặc còn nợ phạt bị <b>tạm dừng mượn</b>.</li><li>Chỉ được mượn tiếp sau khi trả sách và <b>nộp đủ tiền phạt</b>.</li></ul></div>
     <div class="box flat"><h3>Làm mất sách</h3><p>Liên hệ thủ thư để đền sách cùng bản hoặc theo giá bìa. Tiền phạt quá hạn vẫn tính đến ngày báo mất.</p></div>
+  </div>
+  <div class="grid2 fines-more">
+    <div>
+      <div class="box"><h3>Quy trình đóng phạt</h3>
+        <ol class="info">
+          <li>Mang thẻ bạn đọc và sách đã mượn đến gặp người quản lý thư viện, hoặc liên hệ trước qua điện thoại, email.</li>
+          <li>Thủ thư đối chiếu phiếu mượn, số ngày quá hạn và số tiền phạt.</li>
+          <li>Bạn đọc nộp phạt (<span data-bind="payNote"></span>). Thủ thư xác nhận “Đã nộp phạt” trên hệ thống.</li>
+          <li>Sau khi hoàn tất, bạn đọc được mượn sách trở lại bình thường.</li>
+        </ol></div>
+      <div class="box flat" style="margin-top:20px"><h3>Kiểm tra tình trạng thẻ</h3>
+        <form id="chkForm"><label for="chkId">Số thẻ bạn đọc (ví dụ TV0231)</label>
+          <div class="actions"><input id="chkId" style="flex:1;min-width:150px" required autocomplete="off"><button class="btn">Kiểm tra</button></div></form>
+        <p id="chkOut" style="margin:12px 0 0" aria-live="polite"></p></div>
+    </div>
+    <aside class="box contact" id="lien-he"><h3>Liên hệ người quản lý để đóng phạt</h3>
+      <dl><dt>Người quản lý</dt><dd data-bind="mgr"></dd><dt>Điện thoại</dt><dd id="ctPhone"></dd><dt>Email</dt><dd id="ctMail"></dd><dt>Giờ tiếp nhận</dt><dd data-bind="hours"></dd></dl>
+      <p style="margin:0;font-size:.9rem;color:#9fb3c6">Vui lòng mang theo thẻ bạn đọc khi đến đóng phạt.</p>
+    </aside>
   </div>
 </div></section>
 
@@ -285,9 +312,10 @@ body.noscroll{overflow:hidden}
     </div>
     <div id="t4" class="pane hide">
       <p style="color:var(--ink2);font-size:.92rem">Thủ thư đối chiếu giấy tờ gốc rồi bấm <b>Duyệt</b> để kích hoạt thẻ. Chỉ thẻ đang hiệu lực mới được lập phiếu mượn.</p>
-      <div class="tw"><table><thead><tr><th>Số thẻ</th><th>Họ tên</th><th>Giấy tờ</th><th>Điện thoại</th><th>Hết hạn</th><th>Trạng thái</th><th></th></tr></thead><tbody id="mBody"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Số thẻ</th><th>Họ tên</th><th>Giấy tờ</th><th>Điện thoại</th><th>Hết hạn</th><th>Trạng thái</th><th>Nợ phạt</th><th></th></tr></thead><tbody id="mBody"></tbody></table></div>
     </div>
     <div id="t2" class="pane hide">
+      <p style="color:var(--ink2);font-size:.92rem">Bạn đọc đang giữ sách quá hạn hoặc còn nợ phạt bị tạm dừng mượn (hiện mờ trong danh sách) cho đến khi nộp đủ phạt. Bấm <b>Thu phạt</b> để xác nhận đã nộp.</p>
       <form id="loanForm" class="box flat"><div class="row">
         <div><label for="lm">Bạn đọc (thẻ còn hiệu lực)</label><select id="lm" required></select></div>
         <div><label for="lb">Tài liệu</label><select id="lb" required></select></div></div>
@@ -301,6 +329,10 @@ body.noscroll{overflow:hidden}
         <div><label for="sl">Số ngày mượn</label><input id="sl" type="number" min="1"></div>
         <div><label for="sm">Số cuốn tối đa</label><input id="sm" type="number" min="1"></div>
         <div><label for="sf">Phạt/ngày/cuốn (đồng)</label><input id="sf" type="number" min="0"></div>
+        <div><label for="smgr">Người quản lý (nhận đóng phạt)</label><input id="smgr"></div>
+        <div><label for="sph">Điện thoại liên hệ</label><input id="sph" type="tel"></div>
+        <div><label for="sem">Email liên hệ</label><input id="sem" type="email"></div>
+        <div><label for="spay">Hình thức nộp phạt</label><input id="spay" placeholder="nộp trực tiếp tại quầy thư viện"></div>
         <div><label for="sp">PIN thủ thư</label><input id="sp"></div></div>
         <label for="sno">Thông báo trang chủ</label><textarea id="sno" rows="2"></textarea>
         <div class="actions" style="margin-top:12px"><button class="btn">Lưu thiết lập</button>
@@ -317,15 +349,15 @@ body.noscroll{overflow:hidden}
 </main>
 
 <footer><div class="wrap">
-  <div><strong data-bind="name">Thư viện online</strong><span data-bind="hours"></span></div>
+  <div><strong data-bind="name">Thư viện Sáng tạo</strong><span data-bind="hours"></span></div>
   <div class="by"><span>Giảng viên hướng dẫn</span><b>Nguyễn Hữu Trung</b><span>Nhóm sinh viên thực hiện</span><b>Nguyễn Ngọc Trung - 2510002664</b><b>Lê Thanh Phong - 2310060086</b></div>
 </div></footer>
 
 <button id="cb-btn" aria-label="Mở trợ lý AI" aria-expanded="false">💬</button>
 <section id="cb" class="hide" aria-label="Trợ lý AI thư viện">
-  <header>Trợ lý Thư viện online<small>Hỏi về sách, giờ mở cửa, quy định, tiền phạt</small></header>
+  <header>Trợ lý Thư viện Sáng tạo<small>Hỏi về sách, giờ mở cửa, quy định, tiền phạt</small></header>
   <div id="msgs" aria-live="polite"></div>
-  <div class="chips"><button>Giờ mở cửa</button><button>Mức phạt</button><button>Mượn tối đa mấy cuốn</button></div>
+  <div class="chips"><button>Website có tính năng gì?</button><button>Đăng ký thẻ bạn đọc</button><button>Đọc sách online</button><button>Mức phạt</button><button>Giờ mở cửa</button></div>
   <form id="cbForm"><input id="cbIn" placeholder="Nhập câu hỏi…" aria-label="Câu hỏi" autocomplete="off"><button class="btn sm">Gửi</button></form>
 </section>
 <div id="reader" class="hide" role="dialog" aria-modal="true" aria-labelledby="rTitle" data-theme="paper">
@@ -926,8 +958,8 @@ const BOOKS = [
 function seed() {
   const t = new Date();
   return {
-    settings: {name:"Thư viện online", hours:"Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
-      loanDays:14, fine:2000, max:5, pin:"1234", notice:"Chào mừng bạn đến với Thư viện online."},
+    settings: {name:"Thư viện Sáng tạo", hours:"Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
+      loanDays:14, fine:2000, max:5, pin:"1234", mgr:"Thủ thư phụ trách", phone:"", email:"", payNote:"nộp trực tiếp tại quầy thư viện", notice:"Chào mừng bạn đến với Thư viện Sáng tạo."},
     books: BOOKS,
     members: [["TV0231","Lê Minh Châu"],["TV0412","Phạm Quốc Bảo"],["TV0158","Võ Thanh Hà"]].map(([id, name]) => ({id, name, dob:"", phone:"", h:null, last:"", kind:"", issued:iso(addDays(t,-60)), expires:iso(addDays(t,300)), status:"active"})),
     loans: [
@@ -942,13 +974,14 @@ async function init() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch { S = null; }
   if (!S) { try { const r = await fetch("data.json", {cache:"no-store"}); if (r.ok) { const f = await r.json(); S = seed(); Object.assign(S, f, {settings:{...S.settings, ...f.settings}}); } } catch {} }
   if (!S) S = seed(); S.members = S.members || [];
+  S.settings = {...seed().settings, ...S.settings};
   BOOKS.forEach(b => {
     const x = S.books.find(y => y.title === b.title);
     if (!x) { const c = {...b}; if (S.books.some(y => y.id === c.id)) c.id = "B" + String(Math.max(0, ...S.books.map(y => +y.id.slice(1))) + 1).padStart(3, "0"); S.books.push(c); }
     else ["cover", "read", "src", "lic"].forEach(k => { if (b[k] && !x[k]) x[k] = b[k]; });
   });
-  if (S.settings.name === "Quản lý thư viện") S.settings.name = "Thư viện online";
-  if (S.settings.notice === "Chào mừng bạn đến với hệ thống quản lý thư viện trực tuyến.") S.settings.notice = "Chào mừng bạn đến với Thư viện online.";
+  if (S.settings.name === "Quản lý thư viện" || S.settings.name === "Thư viện online") S.settings.name = "Thư viện Sáng tạo";
+  if (["Chào mừng bạn đến với hệ thống quản lý thư viện trực tuyến.", "Chào mừng bạn đến với Thư viện online."].includes(S.settings.notice)) S.settings.notice = "Chào mừng bạn đến với Thư viện Sáng tạo.";
   renderAll();
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} renderAll(); }
@@ -962,8 +995,19 @@ function renderAll() {
   $("#notice").textContent = st.notice; $("#notice").hidden = !st.notice;
   const b = S.books[0];
   $("#heroCard").innerHTML = b ? `<div class="ddc"><span>${esc(b.ddc)}</span><span>${esc(b.id)}</span></div><dl><dt>Nhan đề</dt><dd>${esc(b.title)}</dd><dt>Tác giả</dt><dd>${esc(b.author)}</dd><dt>ISBN</dt><dd>${esc(b.isbn)}</dd><dt>Năm XB</dt><dd>${esc(b.year)}</dd><dt>Tình trạng</dt><dd>${b.avail}/${b.copies} bản có sẵn</dd></dl>` : "";
-  renderStats(); renderCovers(); renderShelf(); renderMembers(); renderSearch(); renderFine(); renderBooks(); renderLoans(); fillSettings();
+  renderContact(); renderStats(); renderCovers(); renderShelf(); renderMembers(); renderSearch(); renderFine(); renderBooks(); renderLoans(); fillSettings();
 }
+function renderContact() {
+  const st = S.settings, ph = (st.phone || "").replace(/[^\d+]/g, "");
+  $("#ctPhone").innerHTML = ph ? `<a href="tel:${esc(ph)}">${esc(st.phone)}</a>` : "Đang cập nhật";
+  $("#ctMail").innerHTML = st.email ? `<a href="mailto:${esc(st.email)}">${esc(st.email)}</a>` : "Đang cập nhật";
+}
+$("#chkForm").onsubmit = e => {
+  e.preventDefault(); const id = $("#chkId").value.trim().toUpperCase(), m = S.members.find(x => x.id === id), out = $("#chkOut");
+  if (!m) { out.textContent = "Không tìm thấy số thẻ này. Hãy kiểm tra lại số thẻ hoặc hỏi thủ thư."; return; }
+  const d = debtOf(`${m.name} (${m.id})`);
+  out.innerHTML = d.overdue || d.unpaid ? `<b style="color:var(--red)">Thẻ ${esc(m.id)} đang tạm dừng mượn.</b> ${d.overdue ? `Đang giữ ${d.overdue} cuốn quá hạn. ` : ""}Tiền phạt cần nộp: <b>${money(d.sum)} đồng</b>. Vui lòng liên hệ người quản lý để đóng phạt.` : `<b style="color:var(--ok)">Thẻ ${esc(m.id)} không nợ phạt.</b> ${m.status === "active" ? "Được mượn bình thường." : "Thẻ chưa ở trạng thái hiệu lực, hãy liên hệ thủ thư."}`;
+};
 function renderStats() {
   const act = S.loans.filter(l => !l.back), od = act.filter(l => loanFine(l).late > 0).length;
   $("#stats").innerHTML = [[S.books.length, "đầu sách"], [S.books.reduce((a, b) => a + b.avail, 0), "bản sẵn sàng"], [act.length, "đang cho mượn"], [od, "quá hạn"]].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
@@ -985,12 +1029,14 @@ function loanFine(l) { const end = l.back || today(), late = Math.max(0, daysBet
 function renderLoans() {
   $("#lBody").innerHTML = [...S.loans].reverse().map(l => {
     const b = bookOf(l.bookId), f = loanFine(l);
-    const status = l.back ? `<span class="tag ok">Đã trả${f.fine ? ", phạt " + money(f.fine) + "đ" : ""}</span>` : f.late ? `<span class="tag late">Quá hạn ${f.late} ngày, phạt ${money(f.fine)}đ</span>` : `<span class="tag ok">Đang mượn</span>`;
-    return `<tr><td>${esc(l.member)}</td><td>${esc(b ? b.title : l.bookId)}</td><td>${l.out}</td><td>${l.due}</td><td>${status}</td><td>${l.back ? "" : `<button class="btn sm" data-ret="${l.id}">Nhận trả</button>`}</td></tr>`;
+    const fa = l.back ? (l.fineAmt ?? f.fine) : f.fine;
+    const status = l.back ? (fa ? (l.paid === false ? `<span class="tag no">Đã trả, chưa nộp phạt ${money(fa)}đ</span>` : `<span class="tag ok">Đã trả, đã nộp phạt ${money(fa)}đ</span>`) : '<span class="tag ok">Đã trả đúng hạn</span>') : f.late ? `<span class="tag late">Quá hạn ${f.late} ngày, phạt ${money(f.fine)}đ</span>` : '<span class="tag ok">Đang mượn</span>';
+    const act = !l.back ? `<button class="btn sm" data-ret="${l.id}">Nhận trả</button>` : l.paid === false ? `<button class="btn sm gold" data-pay="${l.id}">Thu phạt</button>` : "";
+    return `<tr><td>${esc(l.member)}</td><td>${esc(b ? b.title : l.bookId)}</td><td>${l.out}</td><td>${l.due}</td><td>${status}</td><td>${act}</td></tr>`;
   }).join("") || `<tr><td colspan="6">Chưa có phiếu mượn.</td></tr>`;
 }
 function fillSettings() {
-  const s = S.settings, m = {sn:"name", sh:"hours", sl:"loanDays", sm:"max", sf:"fine", sp:"pin", sno:"notice"};
+  const s = S.settings, m = {sn:"name", sh:"hours", sl:"loanDays", sm:"max", sf:"fine", sp:"pin", sno:"notice", smgr:"mgr", sph:"phone", sem:"email", spay:"payNote"};
   for (const k in m) if (document.activeElement.id !== k) $("#" + k).value = s[m[k]];
 }
 
@@ -1022,6 +1068,8 @@ $("#loanForm").onsubmit = e => {
   const m = S.members.find(x => x.id === $("#lm").value), b = bookOf($("#lb").value);
   if (!m || m.status !== "active" || m.expires < today()) return toast("Thẻ bạn đọc chưa được duyệt hoặc đã hết hạn.");
   const member = `${m.name} (${m.id})`;
+  const dbt = debtOf(member);
+  if (dbt.overdue || dbt.unpaid) return toast(dbt.overdue ? `Bạn đọc đang giữ sách quá hạn (tạm tính phạt ${money(dbt.sum)}đ). Cần trả sách và nộp phạt trước khi mượn tiếp.` : `Bạn đọc còn nợ phạt ${money(dbt.sum)}đ. Cần nộp phạt trước khi mượn tiếp.`);
   const active = S.loans.filter(l => !l.back && l.member === member).length;
   if (!b || b.avail < 1) return toast("Tài liệu này đã hết bản.");
   if (active >= S.settings.max) return toast(`Bạn đọc đã mượn đủ ${S.settings.max} cuốn. Cần trả bớt trước.`);
@@ -1030,13 +1078,19 @@ $("#loanForm").onsubmit = e => {
   b.avail--; $("#loanForm").reset(); save(); toast("Đã lập phiếu mượn " + n);
 };
 $("#lBody").onclick = e => {
-  const id = e.target.dataset.ret; if (!id) return;
-  const l = S.loans.find(x => x.id === id), b = bookOf(l.bookId); l.back = today(); if (b) b.avail++;
-  const f = loanFine(l); save(); toast(f.fine ? `Đã nhận trả. Thu phạt ${money(f.fine)} đồng.` : "Đã nhận trả đúng hạn.");
+  const d = e.target.dataset;
+  if (d.pay) { const l = S.loans.find(x => x.id === d.pay); l.paid = true; save(); return toast(`Đã thu phạt ${money(l.fineAmt || 0)} đồng. Bạn đọc được mượn tiếp.`); }
+  if (!d.ret) return;
+  const l = S.loans.find(x => x.id === d.ret), b = bookOf(l.bookId); l.back = today(); if (b) b.avail++;
+  const f = loanFine(l); l.fineAmt = f.fine;
+  l.paid = f.fine === 0 ? true : confirm(`Bạn đọc trả muộn ${f.late} ngày, tiền phạt ${money(f.fine)} đồng.
+Bạn đọc đã nộp phạt chưa?
+Bấm OK nếu đã thu tiền, bấm Hủy nếu chưa.`);
+  save(); toast(!f.fine ? "Đã nhận trả đúng hạn." : l.paid ? `Đã nhận trả và thu phạt ${money(f.fine)} đồng.` : `Đã nhận trả. Bạn đọc còn nợ phạt ${money(f.fine)} đồng, tạm dừng mượn đến khi nộp.`);
 };
 $("#setForm").onsubmit = e => {
   e.preventDefault();
-  Object.assign(S.settings, {name:$("#sn").value, hours:$("#sh").value, loanDays:+$("#sl").value || 14, max:+$("#sm").value || 5, fine:+$("#sf").value || 0, pin:$("#sp").value || "1234", notice:$("#sno").value});
+  Object.assign(S.settings, {name:$("#sn").value, hours:$("#sh").value, loanDays:+$("#sl").value || 14, max:+$("#sm").value || 5, fine:+$("#sf").value || 0, pin:$("#sp").value || "1234", notice:$("#sno").value, mgr:$("#smgr").value.trim(), phone:$("#sph").value.trim(), email:$("#sem").value.trim(), payNote:$("#spay").value.trim()});
   save(); toast("Đã lưu thiết lập");
 };
 const dl = (obj, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:"application/json"})); a.download = name; a.click(); };
@@ -1166,7 +1220,7 @@ const fmt = d => d ? String(d).split("-").reverse().join("/") : "";
 function tagOf(b) {
   if (b.read) return `<button class="btn sm gold" data-read="${esc(b.id)}">Đọc ngay trên website</button>`;
   if (b.url) return `<a class="btn sm" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Đọc tại nguồn ↗</a>`;
-  return `<span class="tag ${b.avail ? "ok" : "no"}">${b.avail ? `Còn ${b.avail}/${b.copies} bản` : "Đã mượn hết"}</span>`;
+  return `<span class="tag ${b.avail ? "ok" : "no"}">${b.avail ? `Còn ${b.avail}/${b.copies} bản (mượn bản in)` : "Đã mượn hết"}</span>`;
 }
 function renderShelf() {
   $$("#catTabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.c === CAT));
@@ -1181,6 +1235,15 @@ $("#kindBar").onclick = e => { if (e.target.dataset.k) { KIND = e.target.dataset
 /* members */
 async function sha(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("tv|" + t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 const idText = m => m.last ? esc(m.kind) + " ***" + esc(m.last) : "—";
+function debtOf(member) {
+  let sum = 0, overdue = 0, unpaid = 0;
+  S.loans.filter(l => l.member === member).forEach(l => {
+    if (!l.back) { const f = loanFine(l); if (f.late) { overdue++; sum += f.fine; } }
+    else if (l.paid === false) { unpaid++; sum += l.fineAmt || 0; }
+  });
+  return {sum, overdue, unpaid};
+}
+const debtTag = m => { const d = debtOf(`${m.name} (${m.id})`); return d.overdue || d.unpaid ? `<span class="tag no">Nợ ${money(d.sum)}đ</span>` : "—"; };
 function memStatus(m) {
   if (m.status === "pending") return '<span class="tag late">Chờ xác minh</span>';
   if (m.status === "locked") return '<span class="tag no">Đã khóa</span>';
@@ -1188,8 +1251,8 @@ function memStatus(m) {
 }
 function renderMembers() {
   const alt = 'style="color:var(--teal-d)"';
-  $("#mBody").innerHTML = S.members.map(m => `<tr><td>${esc(m.id)}</td><td>${esc(m.name)}</td><td>${idText(m)}</td><td>${esc(m.phone || "—")}</td><td>${fmt(m.expires)}</td><td>${memStatus(m)}</td><td class="actions">${m.status === "active" ? `<button class="btn sm alt" ${alt} data-lk="${m.id}">Khóa</button>` : `<button class="btn sm" data-ap="${m.id}">${m.status === "pending" ? "Duyệt" : "Mở"}</button>`}<button class="btn sm alt" ${alt} data-pc="${m.id}">Thẻ</button><button class="btn sm danger" data-md="${m.id}">Xóa</button></td></tr>`).join("") || '<tr><td colspan="7">Chưa có bạn đọc.</td></tr>';
-  $("#lm").innerHTML = S.members.filter(m => m.status === "active" && m.expires >= today()).map(m => `<option value="${m.id}">${esc(m.name)} (${m.id})</option>`).join("");
+  $("#mBody").innerHTML = S.members.map(m => `<tr><td>${esc(m.id)}</td><td>${esc(m.name)}</td><td>${idText(m)}</td><td>${esc(m.phone || "—")}</td><td>${fmt(m.expires)}</td><td>${memStatus(m)}</td><td>${debtTag(m)}</td><td class="actions">${m.status === "active" ? `<button class="btn sm alt" ${alt} data-lk="${m.id}">Khóa</button>` : `<button class="btn sm" data-ap="${m.id}">${m.status === "pending" ? "Duyệt" : "Mở"}</button>`}<button class="btn sm alt" ${alt} data-pc="${m.id}">Thẻ</button><button class="btn sm danger" data-md="${m.id}">Xóa</button></td></tr>`).join("") || '<tr><td colspan="8">Chưa có bạn đọc.</td></tr>';
+  $("#lm").innerHTML = S.members.filter(m => m.status === "active" && m.expires >= today()).map(m => { const d = debtOf(`${m.name} (${m.id})`), bl = d.overdue || d.unpaid; return `<option value="${m.id}"${bl ? " disabled" : ""}>${esc(m.name)} (${m.id})${bl ? " - nợ phạt " + money(d.sum) + "đ" : ""}</option>`; }).join("");
 }
 function showCard(m) {
   const el = $("#cardOut"), st = m.status === "active" ? "Hiệu lực" : m.status === "locked" ? "Đã khóa" : "Chờ thủ thư xác minh";
@@ -1227,37 +1290,62 @@ $("#mBody").onclick = e => {
 
 /* chatbot */
 const cb = $("#cb"), msgs = $("#msgs");
-function say(t, who) { const d = document.createElement("div"); d.className = "m " + who; d.textContent = t; msgs.append(d); msgs.scrollTop = msgs.scrollHeight; }
-$("#cb-btn").onclick = () => { const open = cb.classList.toggle("hide") === false; $("#cb-btn").setAttribute("aria-expanded", open); if (open && !msgs.children.length) say("Xin chào! Mình là trợ lý của Thư viện online. Bạn muốn tìm sách hay hỏi về quy định mượn – trả?", "bot"); if (open) $("#cbIn").focus(); };
+function say(t, who, go) {
+  const d = document.createElement("div"); d.className = "m " + who; d.textContent = t;
+  if (go && go.length) {
+    const g = document.createElement("div"); g.className = "gl";
+    go.forEach(([n, h]) => { const a = document.createElement("a"); a.href = h; a.textContent = n; a.onclick = () => { cb.classList.add("hide"); $("#cb-btn").setAttribute("aria-expanded", "false"); }; g.append(a); });
+    d.append(g);
+  }
+  msgs.append(d); msgs.scrollTop = msgs.scrollHeight; return d;
+}
+$("#cb-btn").onclick = () => { const open = cb.classList.toggle("hide") === false; $("#cb-btn").setAttribute("aria-expanded", open); if (open && !msgs.children.length) say("Xin chào! Mình là trợ lý của Thư viện Sáng tạo. Bạn có thể hỏi về sách, thẻ bạn đọc, quy định mượn – trả, tiền phạt, hoặc gõ “tính năng” để xem tổng hợp các chức năng của website.", "bot"); if (open) $("#cbIn").focus(); };
+const feats = () => {
+  const s = S.settings, nR = S.books.filter(b => b.read).length;
+  return [
+    {n:"Tra cứu tài liệu", re:/tra cuu|tim sach|tim kiem|isbn|ddc/, go:[["Tra cứu", "#tra-cuu"]], s:"tìm sách theo nhan đề, tác giả, ISBN, ký hiệu DDC.", t:`Mục Tra cứu tìm theo nhan đề, tác giả, ISBN, ký hiệu DDC hoặc chuyên mục. Kết quả cho biết sách còn bao nhiêu bản hoặc có đọc online được không. Kho hiện có ${S.books.length} đầu sách.`},
+    {n:"Khám phá kho sách", re:/kham pha|van hoc|van hoa|cntt|cong nghe|sach moi|moi nhat|kinh dien|chuyen muc/, go:[["Khám phá", "#kham-pha"]], s:"sách Văn học, Văn hóa, Công nghệ thông tin; lọc Mới nhất, Kinh điển, Đọc miễn phí.", t:"Mục Khám phá chia sách theo 3 chuyên mục Văn học, Văn hóa, Công nghệ thông tin, và lọc theo Mới nhất, Kinh điển hoặc Đọc miễn phí hợp pháp."},
+    {n:"Bìa sách tuyển chọn", re:/bia sach|\bbia\b|2 ngay|luan phien/, go:[["Bìa sách", "#bia-sach"]], s:"5 bìa sách đọc online, tự đổi bộ mới sau mỗi 2 ngày.", t:"Mục Bìa sách hiển thị 5 bìa tác phẩm thuộc phạm vi công cộng và tự đổi bộ mới sau mỗi 2 ngày. Bấm “Đọc ngay trên website” dưới mỗi bìa để mở sách."},
+    {n:"Đọc sách online", re:/doc online|doc sach|doc truc tuyen|trinh doc|muc luc|co chu|doc tren|nho trang|phim tat/, go:[["Bìa sách", "#bia-sach"], ["Khám phá", "#kham-pha"]], s:`đọc ngay ${nR} sách trên website, có mục lục, tìm trong sách, chỉnh cỡ chữ, đổi nền, nhớ trang đang đọc.`, t:`Có ${nR} sách đọc trực tiếp trên website. Trình đọc có mục lục, tìm trong sách, chỉnh cỡ chữ (A−, A+), đổi nền Giấy, Sáng, Tối, thanh trượt chọn trang, phím mũi tên để lật trang và tự nhớ trang đang đọc. Một số sách có bản quyền sẽ không được đọc online, bạn có thể mượn bản in bằng thẻ bạn đọc.`},
+    {n:"Đăng ký thẻ bạn đọc", re:/dang ky|lam the|cap the|the ban doc|cccd|cmnd|giay to|ban quyen/, go:[["Đăng ký thẻ", "#dang-ky"]], s:"đăng ký bằng CMND (9 số) hoặc CCCD (12 số), số giấy tờ được mã hóa.", t:`Đăng ký ở mục Đăng ký thẻ: nhập họ tên, ngày sinh, số CMND (9 số) hoặc CCCD (12 số). Sau đó mang giấy tờ gốc đến quầy để thủ thư xác minh và kích hoạt. Thẻ có hiệu lực 12 tháng. Lưu ý: thẻ được quyền mượn các đầu sách có bản quyền; một số đầu sách có bản quyền sẽ không được đọc online.`},
+    {n:"Mượn – trả", re:/muon tra|cach muon|muon sach|lap phieu|han tra|toi da|bao nhieu cuon|may cuon|bao lau|may ngay|thoi han|gia han/, go:[["Mượn – trả", "#muon-tra"]], s:`lập phiếu mượn, theo dõi hạn trả, nhận trả sách (tối đa ${s.max} cuốn, ${s.loanDays} ngày).`, t:`Thủ thư lập phiếu mượn cho bạn đọc có thẻ hiệu lực. Mỗi người mượn tối đa ${s.max} cuốn, mỗi lần ${s.loanDays} ngày. Hạn trả và tình trạng từng phiếu xem trong Quản trị, mục Mượn – trả.`},
+    {n:"Phạt quá hạn", re:/phat|tre han|qua han|muon han|kiem tra the/, go:[["Phạt quá hạn", "#phat"], ["Liên hệ đóng phạt", "#lien-he"]], s:`tự tính phạt ${money(s.fine)}đ mỗi cuốn mỗi ngày, kiểm tra thẻ, tạm dừng mượn khi còn nợ phạt.`, t:`Phạt ${money(s.fine)} đồng mỗi cuốn mỗi ngày, tính theo ngày lịch. Ví dụ trả muộn 5 ngày 1 cuốn: ${money(5 * s.fine)} đồng. Bạn đọc đang giữ sách quá hạn hoặc còn nợ phạt bị tạm dừng mượn đến khi nộp đủ phạt. Bạn có thể kiểm tra thẻ ở mục Phạt quá hạn.`},
+    {n:"Liên kết chia sẻ", re:/link|chia se|duong dan/, go:[], s:"mỗi mục và mỗi sách có đường dẫn riêng để chia sẻ.", t:"Mỗi mục có đường dẫn riêng, thêm vào sau địa chỉ website, ví dụ #dang-ky, #lien-he, #phat, #bia-sach. Mỗi sách đọc online có link dạng #doc-B013."},
+    {n:"Trợ lý AI", re:/tro ly|chatbot|\bai\b/, go:[], s:"giải đáp về sách, quy định, thẻ, tiền phạt và hướng dẫn dùng website.", t:"Mình trả lời về sách trong kho, giờ mở cửa, quy định mượn – trả, đăng ký thẻ, tiền phạt và giới thiệu các tính năng. Gõ “tính năng” để xem tổng hợp."},
+    {n:"Khu quản trị", re:/quan tri|bien muc|sao luu|data json|cap nhat|\bpin\b|thiet lap/, go:[["Quản trị", "#quan-tri"]], s:"dành cho thủ thư: biên mục, bạn đọc, mượn – trả, thu phạt, thiết lập, xuất data.json, sao lưu riêng tư.", t:"Khu quản trị (cần PIN) có 4 tab: Biên mục (thêm, sửa, xóa sách, gắn bìa và file đọc online), Bạn đọc (duyệt, khóa, in thẻ, xem nợ phạt), Mượn – trả (lập phiếu, nhận trả, thu phạt) và Thiết lập website (tên, giờ mở cửa, liên hệ, mức phạt). Có xuất data.json công khai và sao lưu riêng tư dữ liệu bạn đọc."}
+  ];
+};
 function localAnswer(q) {
-  const n = norm(q), s = S.settings;
-  if (/dang ky|lam the|cap the|the ban doc|cccd|cmnd/.test(n)) return "Bạn đăng ký ở mục Đăng ký thẻ: nhập họ tên, ngày sinh và số CMND (9 số) hoặc CCCD (12 số). Sau đó mang giấy tờ gốc đến quầy để thủ thư xác minh và kích hoạt thẻ.";
-  if (/mien phi|online|truc tuyen|ebook|sach dien tu/.test(n)) return "Sách đọc miễn phí hợp pháp:\n" + S.books.filter(b => b.url).slice(0, 6).map(b => `- ${b.title} (${b.author})`).join("\n") + "\nXem đầy đủ ở mục Khám phá, chọn Đọc miễn phí.";
-  if (/gio|mo cua|dong cua|lam viec/.test(n)) return "Giờ mở cửa: " + s.hours + ".";
-  if (/phat|tre han|qua han|muon han/.test(n)) return `Phạt quá hạn ${money(s.fine)} đồng mỗi cuốn mỗi ngày. Ví dụ trả muộn 5 ngày 1 cuốn: ${money(5 * s.fine)} đồng.`;
-  if (/toi da|bao nhieu cuon|may cuon|bao lau|may ngay|thoi han|han tra/.test(n)) return `Bạn đọc mượn tối đa ${s.max} cuốn, mỗi lần ${s.loanDays} ngày.`;
+  const n = norm(q), s = S.settings, F = feats();
+  if (/dong phat|nop phat|tien phat|lien he|nguoi quan ly|thu thu|bi khoa|tam dung/.test(n)) return {t:`Để đóng phạt, bạn liên hệ ${s.mgr || "thủ thư"}${s.phone ? ", điện thoại " + s.phone : ""}${s.email ? ", email " + s.email : ""}. Giờ tiếp nhận: ${s.hours}. Mức phạt ${money(s.fine)} đồng mỗi cuốn mỗi ngày. Bạn đọc đang quá hạn hoặc còn nợ phạt sẽ tạm dừng mượn đến khi nộp đủ phạt.`, go:[["Liên hệ đóng phạt", "#lien-he"]]};
+  if (/tinh nang|chuc nang|website (co|lam)|co nhung gi|lam duoc gi|gioi thieu|tong hop|huong dan|giup gi|menu/.test(n)) return {t:`${s.name} có các tính năng chính:\n` + F.map((f, i) => `${i + 1}. ${f.n}: ${f.s}`).join("\n") + "\nBạn hỏi tên một tính năng để mình hướng dẫn chi tiết.", go:[["Bìa sách", "#bia-sach"], ["Đăng ký thẻ", "#dang-ky"], ["Phạt quá hạn", "#phat"], ["Quản trị", "#quan-tri"]]};
+  if (/ban quyen|khong doc (duoc )?online|sach co ban quyen/.test(n)) return {t:"Thẻ bạn đọc được quyền mượn các đầu sách có bản quyền (mượn bản in tại thư viện). Một số đầu sách có bản quyền sẽ không được đọc online. Sách đọc trực tiếp trên website chỉ gồm tác phẩm thuộc phạm vi công cộng hoặc có giấy phép cho phép.", go:[["Đăng ký thẻ", "#dang-ky"], ["Khám phá", "#kham-pha"]]};
+  if (/mien phi|ebook|sach dien tu/.test(n)) return {t:"Sách đọc miễn phí hợp pháp:\n" + S.books.filter(b => b.read || b.url).slice(0, 6).map(b => `- ${b.title} (${b.author})`).join("\n") + "\nXem đầy đủ ở mục Khám phá, chọn Đọc miễn phí.", go:[["Khám phá", "#kham-pha"]]};
+  const f = F.find(x => x.re.test(n)); if (f) return {t:f.t, go:f.go};
+  if (/\bgio\b|mo cua|dong cua|lam viec/.test(n)) return "Giờ mở cửa: " + s.hours + ".";
   if (/mat sach|lam mat|hong sach/.test(n)) return "Nếu làm mất sách, bạn liên hệ thủ thư để đền sách cùng bản hoặc theo giá bìa.";
-  if (/cach muon|muon sach|the thu vien/.test(n)) return "Chọn sách ở mục Tra cứu, mang sách và thẻ bạn đọc đến quầy để thủ thư lập phiếu mượn.";
-  const words = n.split(/\s+/).filter(w => w.length > 2);
-  const hit = S.books.filter(b => words.some(w => norm([b.title, b.author, b.ddc].join(" ")).includes(w)));
-  if (hit.length) return "Mình tìm thấy:\n" + hit.slice(0, 4).map(b => `- ${b.title} (${b.author}), DDC ${b.ddc}: ${b.avail ? "còn " + b.avail + " bản" : "đã mượn hết"}`).join("\n");
-  return "Mình chưa hiểu câu hỏi. Bạn thử hỏi về giờ mở cửa, mức phạt, số sách được mượn, hoặc gõ tên sách/tác giả.";
+  const stop = ["toi", "muon", "doc", "sach", "cuon", "quyen", "xem", "tim", "cho", "the", "nao", "co", "khong"];
+  const words = n.split(/\s+/).filter(w => w.length > 2 && !stop.includes(w));
+  const hit = !words.length ? [] : S.books.filter(b => words.some(w => norm([b.title, b.author, b.ddc].join(" ")).includes(w)));
+  if (hit.length) return {t:"Mình tìm thấy:\n" + hit.slice(0, 4).map(b => `- ${b.title} (${b.author}), DDC ${b.ddc}: ${b.read ? "đọc online được" : b.url ? "đọc miễn phí tại nguồn" : b.avail ? "còn " + b.avail + " bản in" : "đã mượn hết"}`).join("\n"), go:hit.filter(b => b.read).slice(0, 2).map(b => ["Đọc " + b.title, "#doc-" + b.id])};
+  return {t:"Mình chưa hiểu câu hỏi. Bạn thử hỏi về giờ mở cửa, mức phạt, thẻ bạn đọc, tên sách hoặc tác giả, hoặc gõ “tính năng” để xem tổng hợp chức năng của website.", go:[]};
 }
 async function answer(q) {
   if (AI_ENDPOINT) {
     try {
-      const r = await fetch(AI_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question:q, settings:S.settings, books:S.books})});
+      const r = await fetch(AI_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question:q, settings:{...S.settings, pin:undefined}, books:S.books, features:"Các tính năng của website:\n" + feats().map(f => `- ${f.n}: ${f.t}`).join("\n")})});
       if (r.ok) return (await r.json()).answer;
     } catch {}
   }
   return localAnswer(q);
 }
-async function ask(q) { say(q, "me"); say("Đang tìm câu trả lời…", "bot"); const a = await answer(q); msgs.lastChild.textContent = a; msgs.scrollTop = msgs.scrollHeight; }
+async function ask(q) { say(q, "me"); const m = say("Đang tìm câu trả lời…", "bot"); const a = await answer(q); m.remove(); const o = typeof a === "string" ? {t:a, go:[]} : a; say(o.t, "bot", o.go); }
 $("#cbForm").onsubmit = e => { e.preventDefault(); const v = $("#cbIn").value.trim(); if (v) { $("#cbIn").value = ""; ask(v); } };
 $$(".chips button").forEach(b => b.onclick = () => ask(b.textContent));
 
 $("#featBot").onclick = e => { e.preventDefault(); if (cb.classList.contains("hide")) $("#cb-btn").click(); };
 spines();
+addEventListener("hashchange", () => { const m = location.hash.match(/^#doc-(B\d+)$/); if (m) openReader(m[1]); });
 init().then(() => { const m = location.hash.match(/^#doc-(B\d+)$/); if (m) openReader(m[1]); });
 </script>
 </body>
