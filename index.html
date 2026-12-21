@@ -280,11 +280,13 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
 
 <section class="blk" id="quan-tri"><div class="wrap">
   <div class="head"><h2>Khu quản trị</h2><p>Dành cho thủ thư: biên mục, mượn – trả và thiết lập website.</p></div>
-  <div id="lock" class="box lock"><h3>Đăng nhập thủ thư</h3>
-    <label for="pin">Mã PIN</label><input id="pin" type="password" autocomplete="off">
-    <p style="margin:10px 0;font-size:.85rem;color:var(--ink2)">PIN mặc định: <b>1234</b>. Đổi trong mục Thiết lập.</p>
-    <button class="btn" id="unlock">Mở khóa</button></div>
+  <form id="lock" class="box lock" autocomplete="off"><h3>Đăng nhập quản trị viên</h3>
+    <label for="au">Tài khoản</label><input id="au" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="pin" style="margin-top:10px">Mật khẩu</label><input id="pin" type="password" autocomplete="current-password">
+    <p style="margin:10px 0;font-size:.85rem;color:var(--ink2)">Khu vực này chỉ dành cho hai quản trị viên được cấp tài khoản.</p>
+    <button class="btn" id="unlock" type="submit">Đăng nhập</button></form>
   <div id="admin" class="hide">
+    <div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:12px"><span>Đang đăng nhập: <b id="who"></b></span><button class="btn alt sm" id="logout" type="button">Đăng xuất</button></div>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-t="t1">Biên mục</button>
       <button role="tab" aria-selected="false" data-t="t4">Bạn đọc</button>
@@ -333,7 +335,7 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
         <div><label for="sph">Điện thoại liên hệ</label><input id="sph" type="tel"></div>
         <div><label for="sem">Email liên hệ</label><input id="sem" type="email"></div>
         <div><label for="spay">Hình thức nộp phạt</label><input id="spay" placeholder="nộp trực tiếp tại quầy thư viện"></div>
-        <div><label for="sp">PIN thủ thư</label><input id="sp"></div></div>
+        </div>
         <label for="sno">Thông báo trang chủ</label><textarea id="sno" rows="2"></textarea>
         <div class="actions" style="margin-top:12px"><button class="btn">Lưu thiết lập</button>
         <button type="button" class="btn alt" id="exp">Tải data.json (công khai)</button>
@@ -342,6 +344,12 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
         <button type="button" class="btn danger" id="rst">Khôi phục mẫu</button></div>
         <input type="file" id="file" accept=".json" class="hide">
       </form>
+      <div class="box" style="margin-top:18px"><h3>Đổi mật khẩu quản trị viên</h3>
+        <p style="font-size:.88rem;color:var(--ink2);margin:6px 0 10px">Trang web tĩnh không lưu mật khẩu trên máy chủ. Nhập mật khẩu mới để tạo dòng mã băm, rồi thay dòng tương ứng trong mảng <code>ADMINS</code> ở file <code>index.html</code> trên GitHub. Mật khẩu gốc không được ghi lại ở đâu cả.</p>
+        <div class="grid2"><div><label for="cpu">Tài khoản</label><select id="cpu"></select></div>
+        <div><label for="cpp">Mật khẩu mới (tối thiểu 10 ký tự)</label><input id="cpp" type="password" autocomplete="new-password"></div></div>
+        <div class="actions" style="margin-top:10px"><button class="btn sm" id="cpb" type="button">Tạo mã băm</button></div>
+        <textarea id="cpo" rows="3" readonly class="hide" style="margin-top:10px;font-family:monospace;font-size:.8rem"></textarea></div>
       <p style="margin-top:14px;font-size:.9rem;color:var(--ink2)"><b>data.json (công khai)</b> chỉ gồm thiết lập và danh mục sách, an toàn để đưa lên GitHub. Thông tin bạn đọc và phiếu mượn chứa dữ liệu cá nhân nên <b>không</b> nằm trong file này; hãy dùng nút sao lưu riêng tư và cất file ở nơi an toàn, đừng đưa lên GitHub.</p>
     </div>
   </div>
@@ -350,7 +358,7 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
 
 <footer><div class="wrap">
   <div><strong data-bind="name">Thư viện Sáng tạo</strong><span data-bind="hours"></span></div>
-  <div class="by"><span>Giảng viên hướng dẫn</span><b>Nguyễn Hữu Trung</b><span>Nhóm sinh viên thực hiện</span><b>Nguyễn Ngọc Trung - 2510002664</b><b>Lê Thanh Phong - 2310060086</b></div>
+  <div class="by"><span>Môn học</span><b>Công nghệ phần mềm - Lớp ECMP101_B01</b><span>Giảng viên hướng dẫn</span><b>Nguyễn Hữu Trung</b><span>Nhóm sinh viên thực hiện</span><b>Nguyễn Ngọc Trung - 2510002664</b><b>Lê Thanh Phong - 2310060086</b></div>
 </div></footer>
 
 <button id="cb-btn" aria-label="Mở trợ lý AI" aria-expanded="false">💬</button>
@@ -382,6 +390,11 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
 "use strict";
 /* Muốn dùng AI thật: đặt URL proxy (Cloudflare Worker / Vercel) vào đây. KHÔNG đặt API key trong file này. */
 const AI_ENDPOINT = "";
+const ADMIN_ITER = 210000;
+const ADMINS = [
+  {u:"ngoctrung", name:"Nguyễn Ngọc Trung", salt:"5ce1fb0bc5b535c7f1a7eb2f82490eb9", hash:"a4f7b09dca9ed2b2794da02e9ab20c989bb8fc9e255d4bede98e3935ac09c948"},
+  {u:"thanhphong", name:"Lê Thanh Phong", salt:"0a4637aeff8c2c79c3eb65d8556e5a84", hash:"be6f1b4a3b0903b33e34b9de4d020f064d652e6b58d6d09ca56245f7a02844a2"}
+];
 const KEY = "thuvien-v3";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -959,7 +972,7 @@ function seed() {
   const t = new Date();
   return {
     settings: {name:"Thư viện Sáng tạo", hours:"Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
-      loanDays:14, fine:2000, max:5, pin:"1234", mgr:"Thủ thư phụ trách", phone:"", email:"", payNote:"nộp trực tiếp tại quầy thư viện", notice:"Chào mừng bạn đến với Thư viện Sáng tạo."},
+      loanDays:14, fine:2000, max:5, mgr:"Thủ thư phụ trách", phone:"", email:"", payNote:"nộp trực tiếp tại quầy thư viện", notice:"Chào mừng bạn đến với Thư viện Sáng tạo."},
     books: BOOKS,
     members: [["TV0231","Lê Minh Châu"],["TV0412","Phạm Quốc Bảo"],["TV0158","Võ Thanh Hà"]].map(([id, name]) => ({id, name, dob:"", phone:"", h:null, last:"", kind:"", issued:iso(addDays(t,-60)), expires:iso(addDays(t,300)), status:"active"})),
     loans: [
@@ -972,6 +985,7 @@ function seed() {
 let S;
 async function init() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch { S = null; }
+  if (S && S.settings) delete S.settings.pin;
   if (!S) { try { const r = await fetch("data.json", {cache:"no-store"}); if (r.ok) { const f = await r.json(); S = seed(); Object.assign(S, f, {settings:{...S.settings, ...f.settings}}); } } catch {} }
   if (!S) S = seed(); S.members = S.members || [];
   S.settings = {...seed().settings, ...S.settings};
@@ -984,7 +998,7 @@ async function init() {
   if (["Chào mừng bạn đến với hệ thống quản lý thư viện trực tuyến.", "Chào mừng bạn đến với Thư viện online."].includes(S.settings.notice)) S.settings.notice = "Chào mừng bạn đến với Thư viện Sáng tạo.";
   renderAll();
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} renderAll(); }
+function save() { if (S && S.settings) delete S.settings.pin; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} renderAll(); }
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2200); }
 const bookOf = id => S.books.find(b => b.id === id);
 
@@ -1036,15 +1050,44 @@ function renderLoans() {
   }).join("") || `<tr><td colspan="6">Chưa có phiếu mượn.</td></tr>`;
 }
 function fillSettings() {
-  const s = S.settings, m = {sn:"name", sh:"hours", sl:"loanDays", sm:"max", sf:"fine", sp:"pin", sno:"notice", smgr:"mgr", sph:"phone", sem:"email", spay:"payNote"};
+  const s = S.settings, m = {sn:"name", sh:"hours", sl:"loanDays", sm:"max", sf:"fine", sno:"notice", smgr:"mgr", sph:"phone", sem:"email", spay:"payNote"};
   for (const k in m) if (document.activeElement.id !== k) $("#" + k).value = s[m[k]];
 }
 
 /* events */
 $("#q").addEventListener("input", renderSearch);
 ["late", "cnt"].forEach(i => $("#" + i).addEventListener("input", renderFine));
-$("#unlock").onclick = () => { if ($("#pin").value === S.settings.pin) { $("#lock").classList.add("hide"); $("#admin").classList.remove("hide"); } else toast("PIN chưa đúng. Kiểm tra lại và thử tiếp."); };
-$("#pin").addEventListener("keydown", e => e.key === "Enter" && $("#unlock").click());
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+const unhex = h => Uint8Array.from(h.match(/../g), x => parseInt(x, 16));
+async function derive(pw, saltHex) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:unhex(saltHex), iterations:ADMIN_ITER}, k, 256));
+}
+const same = (a, b) => { let r = a.length ^ b.length; for (let i = 0; i < Math.max(a.length, b.length); i++) r |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0); return r === 0; };
+const LK = "tv-login-fail";
+const fails = () => { try { return JSON.parse(sessionStorage.getItem(LK)) || {n:0, t:0}; } catch { return {n:0, t:0}; } };
+function openAdmin(a) { $("#lock").classList.add("hide"); $("#admin").classList.remove("hide"); $("#who").textContent = a.name; $("#pin").value = ""; }
+$("#lock").onsubmit = async e => {
+  e.preventDefault();
+  const f = fails(), wait = f.t - Date.now();
+  if (f.n >= 5 && wait > 0) return toast("Đăng nhập sai nhiều lần. Thử lại sau " + Math.ceil(wait / 60000) + " phút.");
+  const u = $("#au").value.trim().toLowerCase(), pw = $("#pin").value;
+  const a = ADMINS.find(x => x.u === u) || {salt:"00".repeat(16), hash:"", name:""};
+  const ok = same(await derive(pw, a.salt), a.hash) && !!a.hash;
+  if (ok) { try { sessionStorage.removeItem(LK); sessionStorage.setItem("tv-admin", a.u); } catch {} openAdmin(a); return; }
+  const n = (f.n >= 5 ? 0 : f.n) + 1;
+  try { sessionStorage.setItem(LK, JSON.stringify({n, t:n >= 5 ? Date.now() + 5 * 60000 : 0})); } catch {}
+  toast("Tài khoản hoặc mật khẩu chưa đúng.");
+};
+$("#logout").onclick = () => { try { sessionStorage.removeItem("tv-admin"); } catch {} $("#admin").classList.add("hide"); $("#lock").classList.remove("hide"); $("#au").value = ""; };
+try { const s = ADMINS.find(x => x.u === sessionStorage.getItem("tv-admin")); if (s) openAdmin(s); } catch {}
+ADMINS.forEach(a => $("#cpu").add(new Option(a.name + " (" + a.u + ")", a.u)));
+$("#cpb").onclick = async () => {
+  const pw = $("#cpp").value; if (pw.length < 10) return toast("Mật khẩu cần ít nhất 10 ký tự.");
+  const a = ADMINS.find(x => x.u === $("#cpu").value), salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  $("#cpo").value = `  {u:"${a.u}", name:"${a.name}", salt:"${salt}", hash:"${await derive(pw, salt)}"}`;
+  $("#cpo").classList.remove("hide"); $("#cpp").value = "";
+};
 $$("#admin .tabs button").forEach(b => b.onclick = () => { $$("#admin .tabs button").forEach(x => x.setAttribute("aria-selected", x === b)); $$(".pane").forEach(p => p.classList.toggle("hide", p.id !== b.dataset.t)); });
 
 $("#bookForm").onsubmit = e => {
@@ -1090,11 +1133,11 @@ Bấm OK nếu đã thu tiền, bấm Hủy nếu chưa.`);
 };
 $("#setForm").onsubmit = e => {
   e.preventDefault();
-  Object.assign(S.settings, {name:$("#sn").value, hours:$("#sh").value, loanDays:+$("#sl").value || 14, max:+$("#sm").value || 5, fine:+$("#sf").value || 0, pin:$("#sp").value || "1234", notice:$("#sno").value, mgr:$("#smgr").value.trim(), phone:$("#sph").value.trim(), email:$("#sem").value.trim(), payNote:$("#spay").value.trim()});
+  Object.assign(S.settings, {name:$("#sn").value, hours:$("#sh").value, loanDays:+$("#sl").value || 14, max:+$("#sm").value || 5, fine:+$("#sf").value || 0, notice:$("#sno").value, mgr:$("#smgr").value.trim(), phone:$("#sph").value.trim(), email:$("#sem").value.trim(), payNote:$("#spay").value.trim()});
   save(); toast("Đã lưu thiết lập");
 };
 const dl = (obj, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:"application/json"})); a.download = name; a.click(); };
-$("#exp").onclick = () => dl({settings:{...S.settings, pin:undefined}, books:S.books}, "data.json");
+$("#exp").onclick = () => dl({settings:S.settings, books:S.books}, "data.json");
 $("#bak").onclick = () => dl({members:S.members, loans:S.loans}, "sao-luu-ban-doc-RIENG-TU.json");
 $("#imp").onclick = () => $("#file").click();
 $("#file").onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.books) S.books = j.books; if (j.settings) S.settings = {...S.settings, ...j.settings}; if (j.members) S.members = j.members; if (j.loans) S.loans = j.loans; save(); toast("Đã nhập dữ liệu"); } catch { toast("File không hợp lệ. Hãy chọn data.json đã tải từ website."); } };
@@ -1112,7 +1155,7 @@ function applyPrefs() {
   $("#rTheme").textContent = "Nền: " + THEMES.find(t => t[0] === th)[1];
 }
 function parseBook(raw, b) {
-  const t = raw.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\f/g, "\n").replace(/(^|[\s(“"‘'])_([^_\n]+?)_(?=[\s.,;:!?)”"’']|$)/gm, "$1$2");
+  const t = raw.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\f/g, "\n");
   const head = /^(chapter|chương|part|phần|book|letter|stave|adventure|volume|hồi|tập|quyển|tựa)\b.{0,70}$|^[IVXLC]{1,7}\.?(\s+\S.{0,60})?$/i;
   const items = [];
   t.split(/\n\s*\n/).forEach(p => {
@@ -1131,6 +1174,7 @@ function parseBook(raw, b) {
     if (j - i > 4 || !ok) for (let m = i; m <= j; m++) items[m].k = "p";
     i = j + 1;
   }
+  items.forEach(it => { it.s = it.s.replace(/(^|[^\w_])_([^_]+?)_(?=[^\w_]|$)/g, "$1$2"); });
   const pages = [[{k:"title", s:b.title}, {k:"author", s:b.author}, {k:"note", s:`Nguồn văn bản: ${b.src || "không rõ"}. Tình trạng bản quyền: ${b.lic || "phạm vi công cộng"}.`}]];
   const toc = []; let cur = [], len = 0;
   const flush = () => { if (cur.length) { pages.push(cur); cur = []; len = 0; } };
@@ -1312,7 +1356,7 @@ const feats = () => {
     {n:"Phạt quá hạn", re:/phat|tre han|qua han|muon han|kiem tra the/, go:[["Phạt quá hạn", "#phat"], ["Liên hệ đóng phạt", "#lien-he"]], s:`tự tính phạt ${money(s.fine)}đ mỗi cuốn mỗi ngày, kiểm tra thẻ, tạm dừng mượn khi còn nợ phạt.`, t:`Phạt ${money(s.fine)} đồng mỗi cuốn mỗi ngày, tính theo ngày lịch. Ví dụ trả muộn 5 ngày 1 cuốn: ${money(5 * s.fine)} đồng. Bạn đọc đang giữ sách quá hạn hoặc còn nợ phạt bị tạm dừng mượn đến khi nộp đủ phạt. Bạn có thể kiểm tra thẻ ở mục Phạt quá hạn.`},
     {n:"Liên kết chia sẻ", re:/link|chia se|duong dan/, go:[], s:"mỗi mục và mỗi sách có đường dẫn riêng để chia sẻ.", t:"Mỗi mục có đường dẫn riêng, thêm vào sau địa chỉ website, ví dụ #dang-ky, #lien-he, #phat, #bia-sach. Mỗi sách đọc online có link dạng #doc-B013."},
     {n:"Trợ lý AI", re:/tro ly|chatbot|\bai\b/, go:[], s:"giải đáp về sách, quy định, thẻ, tiền phạt và hướng dẫn dùng website.", t:"Mình trả lời về sách trong kho, giờ mở cửa, quy định mượn – trả, đăng ký thẻ, tiền phạt và giới thiệu các tính năng. Gõ “tính năng” để xem tổng hợp."},
-    {n:"Khu quản trị", re:/quan tri|bien muc|sao luu|data json|cap nhat|\bpin\b|thiet lap/, go:[["Quản trị", "#quan-tri"]], s:"dành cho thủ thư: biên mục, bạn đọc, mượn – trả, thu phạt, thiết lập, xuất data.json, sao lưu riêng tư.", t:"Khu quản trị (cần PIN) có 4 tab: Biên mục (thêm, sửa, xóa sách, gắn bìa và file đọc online), Bạn đọc (duyệt, khóa, in thẻ, xem nợ phạt), Mượn – trả (lập phiếu, nhận trả, thu phạt) và Thiết lập website (tên, giờ mở cửa, liên hệ, mức phạt). Có xuất data.json công khai và sao lưu riêng tư dữ liệu bạn đọc."}
+    {n:"Khu quản trị", re:/quan tri|bien muc|sao luu|data json|cap nhat|mat khau|dang nhap|thiet lap/, go:[["Quản trị", "#quan-tri"]], s:"dành cho thủ thư: biên mục, bạn đọc, mượn – trả, thu phạt, thiết lập, xuất data.json, sao lưu riêng tư.", t:"Khu quản trị (cần PIN) có 4 tab: Biên mục (thêm, sửa, xóa sách, gắn bìa và file đọc online), Bạn đọc (duyệt, khóa, in thẻ, xem nợ phạt), Mượn – trả (lập phiếu, nhận trả, thu phạt) và Thiết lập website (tên, giờ mở cửa, liên hệ, mức phạt). Có xuất data.json công khai và sao lưu riêng tư dữ liệu bạn đọc."}
   ];
 };
 function localAnswer(q) {
@@ -1333,7 +1377,7 @@ function localAnswer(q) {
 async function answer(q) {
   if (AI_ENDPOINT) {
     try {
-      const r = await fetch(AI_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question:q, settings:{...S.settings, pin:undefined}, books:S.books, features:"Các tính năng của website:\n" + feats().map(f => `- ${f.n}: ${f.t}`).join("\n")})});
+      const r = await fetch(AI_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question:q, settings:S.settings, books:S.books, features:"Các tính năng của website:\n" + feats().map(f => `- ${f.n}: ${f.t}`).join("\n")})});
       if (r.ok) return (await r.json()).answer;
     } catch {}
   }
