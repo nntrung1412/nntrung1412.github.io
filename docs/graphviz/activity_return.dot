@@ -1,0 +1,20 @@
+digraph G { rankdir=TB; nodesep=0.5; ranksep=0.42; fontname="DejaVu Sans"; pad=0.2;
+ node [fontname="DejaVu Sans", fontsize=19, shape=box, style="rounded,filled", fillcolor="#e0f2f4", color="#0e7c86", penwidth=2, margin="0.2,0.1"];
+ edge [fontname="DejaVu Sans", fontsize=16, color="#475569", arrowsize=0.9];
+ S [shape=circle, label="", width=0.3, style=filled, fillcolor="#0a1f3d", color="#0a1f3d"];
+ A [label="Thủ thư: chọn phiếu,\nbấm Nhận trả", fillcolor="#fef3c7", color="#b45309"];
+ B [label="Hệ thống: ghi ngày trả, tăng số bản,\ntính số ngày trễ = ngày trả − hạn trả"];
+ node [shape=diamond, style=filled, fillcolor="#fff0d9", color="#f5a623", margin="0.05,0.05"];
+ D1 [label="Trả muộn?"]; D2 [label="Thủ thư đã thu\ntiền phạt?"];
+ node [shape=box, style="rounded,filled", color="#0e7c86", margin="0.2,0.1"];
+ F [label="Hệ thống: tiền phạt =\nsố ngày trễ × mức phạt", fillcolor="#e0f2f4"];
+ Y [label="Ghi ĐÃ nộp phạt", fillcolor="#e0f3e6"];
+ N [label="Ghi CHƯA nộp,\ntạm dừng mượn", fillcolor="#fde8e6"];
+ P [label="Thủ thư: bấm Thu phạt\nkhi bạn đọc nộp tiền", fillcolor="#fef3c7", color="#b45309"];
+ E [shape=doublecircle, label="", width=0.25, style=filled, fillcolor="#0a1f3d", color="#0a1f3d"];
+ S -> A -> B -> D1;
+ D1 -> F [label=" [ngày trả > hạn trả]"]; D1 -> E [label="[ngày trả ≤ hạn trả]\nkhông phạt"];
+ F -> D2; D2 -> Y [label=" [đã thu]"]; D2 -> N [label="[chưa thu]"];
+ N -> P; P -> Y; Y -> E;
+ {rank=same; D2; N}
+}

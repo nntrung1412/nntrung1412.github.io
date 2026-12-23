@@ -1,5 +1,7 @@
 # Tài liệu sơ đồ
 
+Xem trực tiếp trên website: `docs.html`.
+
 Sơ đồ của đề tài được vẽ bằng mã nguồn nên có thể sửa và vẽ lại. Công cụ: **Mermaid** (GitHub hiển thị trực tiếp bên dưới), **Graphviz (DOT)** và **Matplotlib**.
 
 | Thư mục | Nội dung |

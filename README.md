@@ -41,3 +41,5 @@ Nhóm sinh viên thực hiện: Nguyễn Ngọc Trung - 2510002664; Lê Thanh Ph
 ## Tài liệu sơ đồ
 
 Xem thư mục [docs/](docs/README.md): sơ đồ Mermaid, Graphviz và mã nguồn.
+
+Trang sơ đồ Mermaid: [docs.html](docs.html)

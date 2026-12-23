@@ -1,0 +1,20 @@
+digraph G { rankdir=TB; nodesep=0.5; ranksep=0.42; fontname="DejaVu Sans"; pad=0.2;
+ node [fontname="DejaVu Sans", fontsize=19, shape=box, style="rounded,filled", fillcolor="#e0f2f4", color="#0e7c86", penwidth=2, margin="0.2,0.1"];
+ edge [fontname="DejaVu Sans", fontsize=16, color="#475569", arrowsize=0.9];
+ S [shape=circle, label="", width=0.3, style=filled, fillcolor="#0a1f3d", color="#0a1f3d"];
+ A [label="Thủ thư: chọn bạn đọc, tài liệu;\nbấm Lập phiếu mượn", fillcolor="#fef3c7", color="#b45309"];
+ node [shape=diamond, style=filled, fillcolor="#fff0d9", color="#f5a623", margin="0.05,0.05"];
+ D1 [label="Thẻ còn hiệu lực?"]; D2 [label="Có phiếu quá hạn\nhoặc nợ phạt?"]; D3 [label="Còn bản?"]; D4 [label="Đã mượn đủ\ngiới hạn?"];
+ node [shape=box, style="rounded,filled", fillcolor="#fde8e6", color="#0e7c86", margin="0.2,0.1"];
+ R1 [label="Từ chối:\nthẻ chưa duyệt, hết hạn"]; R2 [label="Chặn mượn:\nbáo số tiền cần nộp"]; R3 [label="Từ chối:\nhết bản"]; R4 [label="Từ chối:\nđã mượn đủ"];
+ C [label="Hệ thống: tạo phiếu, giảm số bản,\ntính hạn trả (hôm nay + 14 ngày)", fillcolor="#e0f2f4"];
+ OK [label="Thủ thư: nhận xác nhận, giao sách", fillcolor="#fef3c7", color="#b45309"];
+ E [shape=doublecircle, label="", width=0.25, style=filled, fillcolor="#0a1f3d", color="#0a1f3d"];
+ S -> A -> D1;
+ D1 -> D2 [label=" [Hiệu lực và\n hết hạn ≥ hôm nay]"]; D1 -> R1 [label="[ngược lại]"];
+ D2 -> D3 [label=" [quá hạn = 0 và\n không nợ phạt]"]; D2 -> R2 [label="[quá hạn > 0\nhoặc nợ > 0]"];
+ D3 -> D4 [label=" [số bản còn ≥ 1]"]; D3 -> R3 [label="[số bản còn = 0]"];
+ D4 -> C [label=" [đang mượn < 5]"]; D4 -> R4 [label="[đang mượn ≥ 5]"];
+ C -> OK -> E;
+ {rank=same; D1; R1} {rank=same; D2; R2} {rank=same; D3; R3} {rank=same; D4; R4}
+}
