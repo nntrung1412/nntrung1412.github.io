@@ -10,23 +10,23 @@ section,figure{background:#fff;border:1px solid #ddd;border-radius:10px;padding:
 <h2>Sơ đồ Mermaid</h2>
 <section><h2>Trạng thái phiên đăng nhập quản trị</h2><pre class="mermaid">
 stateDiagram-v2
-    direction TB
+    direction LR
     [*] --&gt; ChuaDangNhap
-    ChuaDangNhap --&gt; DaDangNhap: đúng tài khoản và mật khẩu
-    ChuaDangNhap --&gt; ChuaDangNhap: sai (đếm số lần sai)
-    ChuaDangNhap --&gt; BiKhoa5Phut: sai 5 lần liên tiếp
+    ChuaDangNhap --&gt; DaDangNhap: đúng mật khẩu
+    ChuaDangNhap --&gt; ChuaDangNhap: sai
+    ChuaDangNhap --&gt; BiKhoa5Phut: sai 5 lần
     BiKhoa5Phut --&gt; ChuaDangNhap: hết 5 phút
-    DaDangNhap --&gt; ChuaDangNhap: bấm Đăng xuất
-    DaDangNhap --&gt; [*]: đóng tab (hết phiên)
+    DaDangNhap --&gt; ChuaDangNhap: đăng xuất
+    DaDangNhap --&gt; [*]: đóng tab
 </pre><p class="cap">Hình 4.24. Thủ thư chưa đăng nhập → đã đăng nhập; sai 5 lần liên tiếp thì khóa 5 phút.</p><details><summary>Xem mã Mermaid</summary><pre><code>stateDiagram-v2
-    direction TB
+    direction LR
     [*] --&gt; ChuaDangNhap
-    ChuaDangNhap --&gt; DaDangNhap: đúng tài khoản và mật khẩu
-    ChuaDangNhap --&gt; ChuaDangNhap: sai (đếm số lần sai)
-    ChuaDangNhap --&gt; BiKhoa5Phut: sai 5 lần liên tiếp
+    ChuaDangNhap --&gt; DaDangNhap: đúng mật khẩu
+    ChuaDangNhap --&gt; ChuaDangNhap: sai
+    ChuaDangNhap --&gt; BiKhoa5Phut: sai 5 lần
     BiKhoa5Phut --&gt; ChuaDangNhap: hết 5 phút
-    DaDangNhap --&gt; ChuaDangNhap: bấm Đăng xuất
-    DaDangNhap --&gt; [*]: đóng tab (hết phiên)</code></pre></details></section>
+    DaDangNhap --&gt; ChuaDangNhap: đăng xuất
+    DaDangNhap --&gt; [*]: đóng tab</code></pre></details></section>
 <section><h2>Tuần tự đăng nhập quản trị</h2><pre class="mermaid">
 sequenceDiagram
     actor TT as Thủ thư
