@@ -284,15 +284,7 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
     <label for="au">Tài khoản</label><input id="au" autocomplete="username" autocapitalize="none" spellcheck="false">
     <label for="pin" style="margin-top:10px">Mật khẩu</label><input id="pin" type="password" autocomplete="current-password">
     <p style="margin:10px 0;font-size:.85rem;color:var(--ink2)">Khu vực này chỉ dành cho hai quản trị viên được cấp tài khoản.</p>
-    <div class="actions" style="align-items:center;gap:14px"><button class="btn" id="unlock" type="submit">Đăng nhập</button><button class="btn alt sm" id="forgotLink" type="button">Quên mật khẩu?</button></div></form>
-  <form id="forgot" class="box lock hide" autocomplete="off"><h3>Khôi phục mật khẩu</h3>
-    <p style="font-size:.88rem;color:var(--ink2);margin:6px 0 10px">Nhập tài khoản và <b>mã khôi phục</b> (nhận được khi bạn đổi mật khẩu hoặc bấm "Tạo mã khôi phục" trong Khu quản trị). Mỗi mã chỉ dùng được một lần.</p>
-    <label for="fu">Tài khoản</label><input id="fu" autocapitalize="none" spellcheck="false">
-    <label for="fc" style="margin-top:10px">Mã khôi phục</label><input id="fc" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" spellcheck="false">
-    <label for="fp" style="margin-top:10px">Mật khẩu mới (tối thiểu 10 ký tự)</label><input id="fp" type="password" autocomplete="new-password">
-    <label for="fp2" style="margin-top:10px">Nhập lại mật khẩu mới</label><input id="fp2" type="password" autocomplete="new-password">
-    <div class="actions" style="margin-top:12px;align-items:center;gap:14px"><button class="btn" type="submit">Đặt lại mật khẩu</button><button class="btn alt sm" id="forgotBack" type="button">Quay lại đăng nhập</button></div>
-    <div id="fres" class="hide" style="margin-top:12px"></div></form>
+    <button class="btn" id="unlock" type="submit">Đăng nhập</button></form>
   <div id="admin" class="hide">
     <div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:12px"><span>Đang đăng nhập: <b id="who"></b></span><button class="btn alt sm" id="logout" type="button">Đăng xuất</button></div>
     <div class="tabs" role="tablist">
@@ -352,13 +344,13 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
         <button type="button" class="btn danger" id="rst">Khôi phục mẫu</button></div>
         <input type="file" id="file" accept=".json" class="hide">
       </form>
-      <div class="box" style="margin-top:18px"><h3>Đổi mật khẩu và mã khôi phục</h3>
+      <div class="box" style="margin-top:18px"><h3>Đổi mật khẩu quản trị viên</h3>
         <div id="defwarn" class="hide" style="background:#fff4d6;border:1px solid #e0b44c;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.9rem">⚠ Tài khoản này đang dùng <b>mật khẩu mặc định</b>. Hãy đổi sang mật khẩu riêng của bạn.</div>
         <p style="font-size:.88rem;color:var(--ink2);margin:6px 0 10px">Mỗi quản trị viên tự đặt mật khẩu riêng cho tài khoản của mình. Trang web tĩnh không có máy chủ nên mật khẩu mới được lưu (dạng mã băm PBKDF2) <b>ngay trên trình duyệt này</b>; muốn dùng ở máy khác, hãy dán dòng mã băm hiện ra vào mảng <code>ADMINS</code> trong <code>index.html</code> trên GitHub. Mật khẩu gốc không được ghi lại ở đâu cả.</p>
         <div class="grid2"><div><label for="cpo0">Mật khẩu hiện tại</label><input id="cpo0" type="password" autocomplete="current-password"></div><div></div>
         <div><label for="cpp">Mật khẩu mới (tối thiểu 10 ký tự)</label><input id="cpp" type="password" autocomplete="new-password"></div>
         <div><label for="cpp2">Nhập lại mật khẩu mới</label><input id="cpp2" type="password" autocomplete="new-password"></div></div>
-        <div class="actions" style="margin-top:10px"><button class="btn sm" id="cpb" type="button">Đổi mật khẩu</button><button class="btn alt sm" id="crb" type="button">Tạo mã khôi phục mới</button></div>
+        <div class="actions" style="margin-top:10px"><button class="btn sm" id="cpb" type="button">Đổi mật khẩu</button></div>
         <div id="cres" class="hide" style="margin-top:12px"></div></div>
       <p style="margin-top:14px;font-size:.9rem;color:var(--ink2)"><b>data.json (công khai)</b> chỉ gồm thiết lập và danh mục sách, an toàn để đưa lên GitHub. Thông tin bạn đọc và phiếu mượn chứa dữ liệu cá nhân nên <b>không</b> nằm trong file này; hãy dùng nút sao lưu riêng tư và cất file ở nơi an toàn, đừng đưa lên GitHub.</p>
     </div>
@@ -1082,19 +1074,16 @@ const lockedMsg = () => { const f = fails(), wait = f.t - Date.now(); if (f.n >=
 /* mật khẩu riêng của từng quản trị viên lưu ở localStorage (chỉ mã băm); không có thì dùng mật khẩu mặc định trong ADMINS */
 const creds = () => { try { return JSON.parse(localStorage.getItem(CK)) || {}; } catch { return {}; } };
 const saveCreds = c => { try { localStorage.setItem(CK, JSON.stringify(c)); return true; } catch { toast("Trình duyệt không cho lưu. Hãy tắt chế độ riêng tư rồi thử lại."); return false; } };
-const findAdmin = u => { const b = ADMINS.find(x => x.u === u); if (!b) return null; const o = creds()[u]; return o ? {...b, salt:o.salt, hash:o.hash, rec:o.rec, custom:!o.d} : {...b, custom:false}; };
+const findAdmin = u => { const b = ADMINS.find(x => x.u === u); if (!b) return null; const o = creds()[u]; return o ? {...b, salt:o.salt, hash:o.hash, custom:!o.d} : {...b, custom:false}; };
 const rnd16 = () => hex(crypto.getRandomValues(new Uint8Array(16)));
-const normCode = c => String(c).toUpperCase().replace(/[^A-Z0-9]/g, "");
-function newCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; crypto.getRandomValues(new Uint8Array(20)).forEach(x => s += A[x % 32]); return s.match(/.{5}/g).join("-"); }
-async function makeRec() { const code = newCode(), salt = rnd16(); return {code, rec:{salt, hash:await derive(normCode(code), salt)}}; }
 async function setPassword(u, pw) {
-  const salt = rnd16(), hash = await derive(pw, salt), r = await makeRec(), c = creds(), nm = ADMINS.find(x => x.u === u).name;
-  c[u] = {salt, hash, rec:r.rec}; if (!saveCreds(c)) return null;
-  return {code:r.code, line:`  {u:"${u}", name:"${nm}", salt:"${salt}", hash:"${hash}"}`};
+  const salt = rnd16(), hash = await derive(pw, salt), c = creds(), nm = ADMINS.find(x => x.u === u).name;
+  c[u] = {salt, hash}; if (!saveCreds(c)) return null;
+  return {line:`  {u:"${u}", name:"${nm}", salt:"${salt}", hash:"${hash}"}`};
 }
-const codeBox = (code, line) => `<div style="background:#eef6ee;border:1px solid #7bb27b;border-radius:8px;padding:10px 12px"><b>Mã khôi phục của bạn (chỉ hiện một lần, hãy chép và cất kỹ):</b><div style="font:700 1.15rem monospace;letter-spacing:.06em;margin:6px 0">${esc(code)}</div>${line ? `<div style="font-size:.85rem;color:var(--ink2)">Muốn dùng mật khẩu mới ở máy khác: thay dòng của bạn trong mảng <code>ADMINS</code> ở <code>index.html</code> bằng dòng sau rồi đưa lên GitHub.</div><textarea rows="3" readonly style="width:100%;margin-top:6px;font-family:monospace;font-size:.78rem">${esc(line)}</textarea>` : ""}</div>`;
+const hashBox = line => `<div style="background:#eef6ee;border:1px solid #7bb27b;border-radius:8px;padding:10px 12px"><div style="font-size:.85rem;color:var(--ink2)">Muốn dùng mật khẩu mới ở máy khác: thay dòng của bạn trong mảng <code>ADMINS</code> ở <code>index.html</code> bằng dòng sau rồi đưa lên GitHub.</div><textarea rows="3" readonly style="width:100%;margin-top:6px;font-family:monospace;font-size:.78rem">${esc(line)}</textarea></div>`;
 const curAdmin = () => { try { return findAdmin(sessionStorage.getItem("tv-admin")); } catch { return null; } };
-function openAdmin(a) { $("#lock").classList.add("hide"); $("#forgot").classList.add("hide"); $("#admin").classList.remove("hide"); $("#who").textContent = a.name; $("#pin").value = ""; $("#defwarn").classList.toggle("hide", !!findAdmin(a.u).custom); $("#cres").classList.add("hide"); }
+function openAdmin(a) { $("#lock").classList.add("hide"); $("#admin").classList.remove("hide"); $("#who").textContent = a.name; $("#pin").value = ""; $("#defwarn").classList.toggle("hide", !!findAdmin(a.u).custom); $("#cres").classList.add("hide"); }
 $("#lock").onsubmit = async e => {
   e.preventDefault();
   if (lockedMsg()) return;
@@ -1104,21 +1093,6 @@ $("#lock").onsubmit = async e => {
   if (ok) { try { sessionStorage.removeItem(LK); sessionStorage.setItem("tv-admin", a.u); } catch {} openAdmin(a); if (!a.custom) toast("Bạn đang dùng mật khẩu mặc định. Hãy đổi mật khẩu ở mục Đổi mật khẩu của tab Thiết lập website."); return; }
   failBump(fails());
   toast("Tài khoản hoặc mật khẩu chưa đúng.");
-};
-$("#forgotLink").onclick = () => { $("#lock").classList.add("hide"); $("#forgot").classList.remove("hide"); $("#fu").value = $("#au").value; };
-$("#forgotBack").onclick = () => { $("#forgot").classList.add("hide"); $("#lock").classList.remove("hide"); };
-$("#forgot").onsubmit = async e => {
-  e.preventDefault();
-  if (lockedMsg()) return;
-  const u = $("#fu").value.trim().toLowerCase(), p1 = $("#fp").value, p2 = $("#fp2").value, a = findAdmin(u);
-  if (p1.length < 10) return toast("Mật khẩu mới cần ít nhất 10 ký tự.");
-  if (p1 !== p2) return toast("Hai lần nhập mật khẩu mới chưa khớp.");
-  const ok = a && a.rec && same(await derive(normCode($("#fc").value), a.rec.salt), a.rec.hash);
-  if (!ok) { failBump(fails()); return toast("Tài khoản hoặc mã khôi phục chưa đúng (hoặc mã đã dùng)."); }
-  const r = await setPassword(u, p1); if (!r) return;
-  try { sessionStorage.removeItem(LK); } catch {}
-  $("#fres").innerHTML = "✔ Đã đặt lại mật khẩu. Mã cũ đã hết hiệu lực, đây là mã mới:" + codeBox(r.code, r.line); $("#fres").classList.remove("hide");
-  $("#fc").value = $("#fp").value = $("#fp2").value = ""; $("#au").value = u;
 };
 $("#logout").onclick = () => { try { sessionStorage.removeItem("tv-admin"); } catch {} $("#admin").classList.add("hide"); $("#lock").classList.remove("hide"); $("#au").value = ""; $("#cres").classList.add("hide"); };
 try { const s = curAdmin(); if (s) openAdmin(s); } catch {}
@@ -1131,18 +1105,17 @@ $("#cpb").onclick = async () => {
   if (p1 !== p2) return toast("Hai lần nhập mật khẩu mới chưa khớp.");
   if (p1 === cur) return toast("Mật khẩu mới phải khác mật khẩu hiện tại.");
   const r = await setPassword(a.u, p1); if (!r) return;
-  $("#cres").innerHTML = "✔ Đã đổi mật khẩu cho " + esc(a.name) + "." + codeBox(r.code, r.line); $("#cres").classList.remove("hide");
+  $("#cres").innerHTML = "✔ Đã đổi mật khẩu cho " + esc(a.name) + "." + hashBox(r.line); $("#cres").classList.remove("hide");
   $("#cpo0").value = $("#cpp").value = $("#cpp2").value = ""; $("#defwarn").classList.add("hide"); toast("Đã đổi mật khẩu.");
 };
-$("#crb").onclick = async () => {
-  const a = curAdmin(); if (!a) return toast("Hãy đăng nhập lại.");
-  if (lockedMsg()) return;
-  if (!same(await derive($("#cpo0").value, a.salt), a.hash)) { failBump(fails()); return toast("Nhập mật khẩu hiện tại để tạo mã khôi phục."); }
-  const r = await makeRec(), c = creds();
-  c[a.u] = {salt:a.salt, hash:a.hash, rec:r.rec, d:a.custom ? 0 : 1}; if (!saveCreds(c)) return;
-  $("#cres").innerHTML = "✔ Đã tạo mã khôi phục mới (mã cũ hết hiệu lực)." + codeBox(r.code, ""); $("#cres").classList.remove("hide");
-  $("#cpo0").value = ""; $("#defwarn").classList.toggle("hide", !!findAdmin(a.u).custom);
-};
+/* nút hiện/ẩn mật khẩu cho mọi ô mật khẩu */
+$$('input[type="password"]').forEach(i => {
+  const w = document.createElement("div"); w.style.cssText = "position:relative"; i.parentNode.insertBefore(w, i); w.appendChild(i); i.style.paddingRight = "44px";
+  const b = document.createElement("button"); b.type = "button"; b.textContent = "👁"; b.title = "Hiện mật khẩu"; b.setAttribute("aria-label", "Hiện mật khẩu"); b.setAttribute("aria-pressed", "false");
+  b.style.cssText = "position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:1.1rem;padding:6px 8px;opacity:.65";
+  b.onclick = () => { const show = i.type === "password"; i.type = show ? "text" : "password"; b.textContent = show ? "🙈" : "👁"; b.title = show ? "Ẩn mật khẩu" : "Hiện mật khẩu"; b.setAttribute("aria-label", b.title); b.setAttribute("aria-pressed", show); b.style.opacity = show ? 1 : .65; };
+  w.appendChild(b);
+});
 $$("#admin .tabs button").forEach(b => b.onclick = () => { $$("#admin .tabs button").forEach(x => x.setAttribute("aria-selected", x === b)); $$(".pane").forEach(p => p.classList.toggle("hide", p.id !== b.dataset.t)); });
 
 $("#bookForm").onsubmit = e => {
