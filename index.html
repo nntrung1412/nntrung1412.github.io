@@ -427,12 +427,12 @@ const ADMINS = [
 const KEY = "thuvien-v3";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const iso = d => d.toISOString().slice(0, 10);
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); /* theo giờ máy người dùng, không theo UTC */
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const today = () => iso(new Date());
 const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 const money = n => Number(n).toLocaleString("vi-VN");
-const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const norm = s => String(s).toLowerCase().replace(/\s+/g, " ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 
 const BOOKS = [
  {
@@ -1016,6 +1016,7 @@ async function init() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch { S = null; }
   if (S && S.settings) delete S.settings.pin;
   if (!S) { try { const r = await fetch("data.json", {cache:"no-store"}); if (r.ok) { const f = await r.json(); S = seed(); Object.assign(S, f, {settings:{...S.settings, ...f.settings}}); } } catch {} }
+  else { try { const r = await fetch("data.json", {cache:"no-store"}); if (r.ok) { const f = await r.json(); if ((f.v || 0) > (S.dataV || 0) && Array.isArray(f.books)) { f.books.forEach(b => { if (!S.books.some(y => y.title === b.title)) { const c = {...b}; if (S.books.some(y => y.id === c.id)) c.id = "B" + String(Math.max(0, ...S.books.map(y => +y.id.slice(1) || 0)) + 1).padStart(3, "0"); S.books.push(c); } }); S.dataV = f.v; localStorage.setItem(KEY, JSON.stringify(S)); } } } catch {} }
   if (!S) S = seed(); S.members = S.members || [];
   S.settings = {...seed().settings, ...S.settings};
   BOOKS.forEach(b => {
@@ -1230,10 +1231,17 @@ $("#setForm").onsubmit = e => {
   save(); toast("Đã lưu thiết lập");
 };
 const dl = (obj, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:"application/json"})); a.download = name; a.click(); };
-$("#exp").onclick = () => dl({settings:S.settings, books:S.books}, "data.json");
+$("#exp").onclick = () => dl({v:Math.floor(Date.now() / 1000), settings:S.settings, books:S.books}, "data.json");
 $("#bak").onclick = () => dl({members:S.members, loans:S.loans}, "sao-luu-ban-doc-RIENG-TU.json");
 $("#imp").onclick = () => $("#file").click();
-$("#file").onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.books) S.books = j.books; if (j.settings) S.settings = {...S.settings, ...j.settings}; if (j.members) S.members = j.members; if (j.loans) S.loans = j.loans; save(); toast("Đã nhập dữ liệu"); } catch { toast("File không hợp lệ. Hãy chọn data.json đã tải từ website."); } };
+const okUrl = u => !u || /^https:\/\//.test(u), okRead = r => !r || /^books\/[\w.\-]+\.txt$/.test(r);
+const cleanBook = b => { if (!b || typeof b !== "object" || !String(b.title || "").trim()) return null; const c = Math.max(0, Math.floor(+b.copies) || 0), a = Math.min(c, Math.max(0, Math.floor(+b.avail) || 0)); return {...b, id:String(b.id || ""), title:String(b.title), author:String(b.author || ""), copies:c, avail:a, url:okUrl(b.url) ? b.url : "", cover:okUrl(b.cover) ? b.cover : "", read:okRead(b.read) ? b.read : ""}; };
+$("#file").onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (!j || typeof j !== "object") throw 0;
+  if (j.books !== undefined) { if (!Array.isArray(j.books)) throw 0; const bs = j.books.map(cleanBook).filter(Boolean); if (new Set(bs.map(b => b.id)).size !== bs.length || bs.some(b => !b.id)) throw 0; S.books = bs; }
+  if (j.settings) { const t = j.settings, st = {...S.settings, ...t}; st.fine = Math.max(0, +st.fine || 0); st.loanDays = Math.max(1, Math.floor(+st.loanDays) || 14); st.max = Math.max(1, Math.floor(+st.max) || 5); S.settings = st; }
+  if (j.members !== undefined) { if (!Array.isArray(j.members)) throw 0; S.members = j.members; }
+  if (j.loans !== undefined) { if (!Array.isArray(j.loans)) throw 0; S.loans = j.loans; }
+  save(); toast("Đã nhập dữ liệu"); } catch { toast("File không hợp lệ. Hãy chọn data.json đã tải từ website."); } };
 $("#rst").onclick = () => { if (confirm("Khôi phục dữ liệu mẫu? Dữ liệu hiện tại sẽ mất.")) { S = seed(); save(); toast("Đã khôi phục dữ liệu mẫu"); } };
 
 /* reader */
