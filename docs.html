@@ -1,0 +1,95 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tài liệu sơ đồ - Thư viện Sáng tạo</title>
+<style>body{margin:0;font:16px/1.6 system-ui,Segoe UI,sans-serif;color:#1d2b3a;background:#f6f4ef}
+header{background:#14283d;color:#fff;padding:28px 20px}header a{color:#e0b44c}main{max-width:980px;margin:auto;padding:20px}
+section,figure{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px;margin:18px 0}h2{margin-top:0;font-size:1.25rem}
+.cap,figcaption{color:#555;font-size:.92rem;text-align:center}img{max-width:100%;height:auto;display:block;margin:auto}
+.mermaid{text-align:center}details pre{overflow:auto;background:#f0f0f0;padding:10px;border-radius:6px}</style></head><body>
+<header><h1 style="margin:0">Tài liệu sơ đồ</h1><p style="margin:6px 0 0">Môn Công nghệ phần mềm - ECMP101_B01 · Giảng viên: ThS. Nguyễn Hữu Trung · <a href="index.html">← Về trang thư viện</a></p></header>
+<main><p>Công cụ vẽ: <b>Mermaid</b> (các sơ đồ dưới đây được dựng trực tiếp trong trình duyệt từ mã nguồn), <b>Graphviz</b> và <b>Matplotlib</b> (ảnh bên dưới).</p>
+<h2>Sơ đồ Mermaid</h2>
+<section><h2>Trạng thái phiên đăng nhập quản trị</h2><pre class="mermaid">
+stateDiagram-v2
+    direction TB
+    [*] --&gt; ChuaDangNhap
+    ChuaDangNhap --&gt; DaDangNhap: đúng tài khoản và mật khẩu
+    ChuaDangNhap --&gt; ChuaDangNhap: sai (đếm số lần sai)
+    ChuaDangNhap --&gt; BiKhoa5Phut: sai 5 lần liên tiếp
+    BiKhoa5Phut --&gt; ChuaDangNhap: hết 5 phút
+    DaDangNhap --&gt; ChuaDangNhap: bấm Đăng xuất
+    DaDangNhap --&gt; [*]: đóng tab (hết phiên)
+</pre><p class="cap">Hình 4.24. Thủ thư chưa đăng nhập → đã đăng nhập; sai 5 lần liên tiếp thì khóa 5 phút.</p><details><summary>Xem mã Mermaid</summary><pre><code>stateDiagram-v2
+    direction TB
+    [*] --&gt; ChuaDangNhap
+    ChuaDangNhap --&gt; DaDangNhap: đúng tài khoản và mật khẩu
+    ChuaDangNhap --&gt; ChuaDangNhap: sai (đếm số lần sai)
+    ChuaDangNhap --&gt; BiKhoa5Phut: sai 5 lần liên tiếp
+    BiKhoa5Phut --&gt; ChuaDangNhap: hết 5 phút
+    DaDangNhap --&gt; ChuaDangNhap: bấm Đăng xuất
+    DaDangNhap --&gt; [*]: đóng tab (hết phiên)</code></pre></details></section>
+<section><h2>Tuần tự đăng nhập quản trị</h2><pre class="mermaid">
+sequenceDiagram
+    actor TT as Thủ thư
+    participant F as Form đăng nhập
+    participant A as Xác thực (trình duyệt)
+    participant S as sessionStorage
+    TT-&gt;&gt;F: nhập tài khoản, mật khẩu
+    F-&gt;&gt;A: kiemTra(taiKhoan, matKhau)
+    A-&gt;&gt;A: tính PBKDF2-SHA256 (210000 vòng, muối riêng)
+    alt hash khớp
+        A-&gt;&gt;S: lưu phiên quản trị
+        A--&gt;&gt;F: thành công
+        F--&gt;&gt;TT: mở Khu quản trị
+    else sai
+        A-&gt;&gt;S: tăng số lần sai
+        A--&gt;&gt;F: thất bại (khóa 5 phút nếu sai 5 lần)
+        F--&gt;&gt;TT: báo lỗi đăng nhập
+    end
+</pre><p class="cap">Hình 4.25. Xác thực chạy ngay trong trình duyệt bằng PBKDF2-SHA256 (210000 vòng), phiên lưu ở sessionStorage.</p><details><summary>Xem mã Mermaid</summary><pre><code>sequenceDiagram
+    actor TT as Thủ thư
+    participant F as Form đăng nhập
+    participant A as Xác thực (trình duyệt)
+    participant S as sessionStorage
+    TT-&gt;&gt;F: nhập tài khoản, mật khẩu
+    F-&gt;&gt;A: kiemTra(taiKhoan, matKhau)
+    A-&gt;&gt;A: tính PBKDF2-SHA256 (210000 vòng, muối riêng)
+    alt hash khớp
+        A-&gt;&gt;S: lưu phiên quản trị
+        A--&gt;&gt;F: thành công
+        F--&gt;&gt;TT: mở Khu quản trị
+    else sai
+        A-&gt;&gt;S: tăng số lần sai
+        A--&gt;&gt;F: thất bại (khóa 5 phút nếu sai 5 lần)
+        F--&gt;&gt;TT: báo lỗi đăng nhập
+    end</code></pre></details></section>
+<section><h2>Quy trình cập nhật và triển khai website</h2><pre class="mermaid">
+flowchart TD
+    A[Sửa index.html, data.json, books/] --&gt; B[Commit và push lên GitHub]
+    B --&gt; C[GitHub Pages dựng trang]
+    C --&gt; D{HTTPS đã bật?}
+    D -- Có --&gt; E[Website chạy tại nntrung1412.github.io]
+    D -- Chưa --&gt; F[Bật Enforce HTTPS trong Settings] --&gt; C
+    E --&gt; G[Bạn đọc mở bằng trình duyệt]
+    G --&gt; H[(localStorage lưu bạn đọc, phiếu mượn)]
+</pre><p class="cap">Quy trình đưa bản cập nhật lên GitHub Pages.</p><details><summary>Xem mã Mermaid</summary><pre><code>flowchart TD
+    A[Sửa index.html, data.json, books/] --&gt; B[Commit và push lên GitHub]
+    B --&gt; C[GitHub Pages dựng trang]
+    C --&gt; D{HTTPS đã bật?}
+    D -- Có --&gt; E[Website chạy tại nntrung1412.github.io]
+    D -- Chưa --&gt; F[Bật Enforce HTTPS trong Settings] --&gt; C
+    E --&gt; G[Bạn đọc mở bằng trình duyệt]
+    G --&gt; H[(localStorage lưu bạn đọc, phiếu mượn)]</code></pre></details></section>
+
+<h2>Sơ đồ Graphviz</h2>
+<figure><img src="docs/images/erd_crowfoot.png" alt="Hình 4.2. ERD ký pháp chân quạ (Crow's Foot)" loading="lazy"><figcaption>Hình 4.2. ERD ký pháp chân quạ (Crow's Foot)</figcaption></figure>
+<figure><img src="docs/images/activity_loan.png" alt="Hình 4.10. Hoạt động lập phiếu mượn (điều kiện biên: đang mượn < 5)" loading="lazy"><figcaption>Hình 4.10. Hoạt động lập phiếu mượn (điều kiện biên: đang mượn < 5)</figcaption></figure>
+<figure><img src="docs/images/activity_return.png" alt="Hình 4.11. Hoạt động nhận trả (ngày trả ≤ hạn trả: không phạt)" loading="lazy"><figcaption>Hình 4.11. Hoạt động nhận trả (ngày trả ≤ hạn trả: không phạt)</figcaption></figure>
+
+<figure><img src="docs/images/class_access.png" alt="Hình 4.19. Lớp và phân quyền (-, +, #, ~)" loading="lazy"><figcaption>Hình 4.19. Lớp và phân quyền (-, +, #, ~)</figcaption></figure>
+<figure><img src="docs/images/usecase_reader.png" alt="Hình 4.4. Use case của bạn đọc" loading="lazy"><figcaption>Hình 4.4. Use case của bạn đọc</figcaption></figure>
+<figure><img src="docs/images/usecase_librarian.png" alt="Hình 4.5. Use case của thủ thư" loading="lazy"><figcaption>Hình 4.5. Use case của thủ thư</figcaption></figure>
+</main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({startOnLoad:true,securityLevel:"strict",theme:"neutral"});
+</script></body></html>
