@@ -156,12 +156,29 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
 .callout>b{display:block;margin-bottom:6px;color:var(--amber)}.callout .info{color:var(--ink)}
 .gl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.gl a{background:var(--tint);color:var(--teal-d);padding:3px 11px;border-radius:99px;font-size:.8rem;font-weight:600;text-decoration:none}.gl a:hover{background:#c9e8eb}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* UX: menu thu gọn trên điện thoại, vùng bấm lớn, liên kết bỏ qua menu */
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--gold);color:#2b1a00;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{top:10px}
+#navBtn{display:none;background:none;border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;width:44px;height:44px;font-size:1.4rem;cursor:pointer;line-height:1}
+.row{align-items:end}
+@media(max-width:760px){
+  #navBtn{display:inline-flex;align-items:center;justify-content:center}
+  header.top .wrap{min-height:60px;flex-wrap:wrap}
+  header.top nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:4px 0 12px}
+  header.top nav.open{display:flex}
+  header.top nav a{padding:13px 14px;font-size:1rem}
+}
+@media(max-width:760px),(pointer:coarse){
+  .btn,.btn.sm{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+  .chipbar button,.tabs button,.chips button{min-height:44px}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Bỏ qua đến nội dung chính</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f5a524"/><path d="M8 8h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H8zM24 8h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z" fill="#0a1f3c"/></svg><span data-bind="name">Thư viện Sáng tạo</span></a>
-  <nav aria-label="Điều hướng chính"><a href="#bia-sach">Bìa sách</a><a href="#kham-pha">Khám phá</a><a href="#tra-cuu">Tra cứu</a><a href="#dang-ky">Đăng ký thẻ</a><a href="#muon-tra">Mượn – trả</a><a class="cta" href="#quan-tri">Quản trị</a></nav>
+  <button id="navBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+  <nav id="mainNav" aria-label="Điều hướng chính"><a href="#bia-sach">Bìa sách</a><a href="#kham-pha">Khám phá</a><a href="#tra-cuu">Tra cứu</a><a href="#dang-ky">Đăng ký thẻ</a><a href="#muon-tra">Mượn – trả</a><a class="cta" href="#quan-tri">Quản trị</a></nav>
 </div></header>
 <main id="top">
 <section class="hero">
@@ -215,10 +232,10 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
   <div class="grid2">
     <form id="regForm" class="box">
       <div class="row">
-        <div><label for="rn">Họ và tên</label><input id="rn" required autocomplete="name"></div>
+        <div><label for="rn">Họ và tên</label><input id="rn" required autocomplete="name" placeholder="Như trên giấy tờ"></div>
         <div><label for="rd">Ngày sinh</label><input id="rd" type="date" required></div>
-        <div><label for="rid">Số CMND (9 số) hoặc CCCD (12 số)</label><input id="rid" inputmode="numeric" maxlength="12" autocomplete="off" required></div>
-        <div><label for="rp">Số điện thoại (không bắt buộc)</label><input id="rp" type="tel" inputmode="numeric" maxlength="10"></div>
+        <div><label for="rid">Số CMND (9 số) hoặc CCCD (12 số)</label><input id="rid" inputmode="numeric" maxlength="12" autocomplete="off" required placeholder="9 hoặc 12 chữ số" aria-describedby="ridh"></div>
+        <div><label for="rp">Số điện thoại (không bắt buộc)</label><input id="rp" type="tel" inputmode="numeric" maxlength="10" placeholder="Ví dụ 0901234567"></div>
       </div>
       <label class="chk"><input type="checkbox" id="rok"> Tôi đồng ý để thư viện xử lý thông tin cá nhân của tôi cho mục đích cấp thẻ bạn đọc.</label>
       <button class="btn gold">Đăng ký cấp thẻ</button>
@@ -1020,7 +1037,7 @@ function renderAll() {
   document.title = st.name + " | Biên mục, mượn trả, phạt quá hạn, chatbot AI";
   $("#notice").textContent = st.notice; $("#notice").hidden = !st.notice;
   const b = S.books[0];
-  $("#heroCard").innerHTML = b ? `<div class="ddc"><span>${esc(b.ddc)}</span><span>${esc(b.id)}</span></div><dl><dt>Nhan đề</dt><dd>${esc(b.title)}</dd><dt>Tác giả</dt><dd>${esc(b.author)}</dd><dt>ISBN</dt><dd>${esc(b.isbn)}</dd><dt>Năm XB</dt><dd>${esc(b.year)}</dd><dt>Tình trạng</dt><dd>${b.avail}/${b.copies} bản có sẵn</dd></dl>` : "";
+  $("#heroCard").innerHTML = b ? `<div class="ddc"><span>${esc(b.ddc)}</span><span>${esc(b.id)}</span></div><dl><dt>Nhan đề</dt><dd>${esc(b.title)}</dd><dt>Tác giả</dt><dd>${esc(b.author)}</dd>${b.isbn ? `<dt>ISBN</dt><dd>${esc(b.isbn)}</dd>` : ""}<dt>Năm XB</dt><dd>${esc(b.year)}</dd><dt>Tình trạng</dt><dd>${b.avail}/${b.copies} bản có sẵn</dd></dl>` : "";
   renderContact(); renderStats(); renderCovers(); renderShelf(); renderMembers(); renderSearch(); renderFine(); renderBooks(); renderLoans(); fillSettings();
 }
 function renderContact() {
@@ -1044,7 +1061,7 @@ function spines() {
 }
 function renderSearch() {
   const q = norm($("#q").value.trim()), list = S.books.filter(b => !q || norm([b.title, b.author, b.ddc, b.isbn, b.year, b.cat].join(" ")).includes(q));
-  $("#results").innerHTML = list.length ? list.map(b => `<article class="book"><h3>${esc(b.title)}</h3><small>${esc(b.author)}, ${esc(b.year || "")}</small><small>DDC ${esc(b.ddc)}, ISBN ${esc(b.isbn || "chưa có")}</small>${tagOf(b)}</article>`).join("") : `<p>Không tìm thấy tài liệu khớp “${esc($("#q").value)}”. Thử từ khóa ngắn hơn hoặc ký hiệu DDC.</p>`;
+  $("#results").innerHTML = list.length ? list.map(b => `<article class="book"><h3>${esc(b.title)}</h3><small>${esc(b.author)}, ${esc(b.year || "")}</small><small>DDC ${esc(b.ddc)}${b.isbn ? ", ISBN " + esc(b.isbn) : ""}</small>${tagOf(b)}</article>`).join("") : `<p>Không tìm thấy tài liệu khớp “${esc($("#q").value)}”. Thử từ khóa ngắn hơn hoặc ký hiệu DDC.</p>`;
 }
 function renderFine() { $("#fineOut").textContent = money(Math.max(0, +$("#late").value || 0) * Math.max(1, +$("#cnt").value || 1) * S.settings.fine) + " đồng"; }
 function renderBooks() {
@@ -1146,6 +1163,16 @@ $("#cpb").onclick = async () => {
   $("#cres").innerHTML = "✔ Đã đổi mật khẩu cho " + esc(a.name) + "." + hashBox(r.line); $("#cres").classList.remove("hide");
   $("#cpo0").value = $("#cpp").value = $("#cpp2").value = ""; $("#defwarn").classList.add("hide"); toast("Đã đổi mật khẩu.");
 };
+/* menu điện thoại + chừa chỗ cho thanh menu cố định khi nhảy tới mục */
+(() => {
+  const hd = $("header.top"), nav = $("#mainNav"), btn = $("#navBtn");
+  const pad = () => { document.documentElement.style.scrollPaddingTop = (hd.offsetHeight + 12) + "px"; };
+  const setOpen = o => { nav.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); btn.setAttribute("aria-label", o ? "Đóng menu" : "Mở menu"); btn.textContent = o ? "✕" : "☰"; pad(); };
+  btn.onclick = () => setOpen(!nav.classList.contains("open"));
+  nav.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); } });
+  addEventListener("resize", pad); pad();
+})();
 /* nút hiện/ẩn mật khẩu cho mọi ô mật khẩu */
 $$('input[type="password"]').forEach(i => {
   const w = document.createElement("div"); w.style.cssText = "position:relative"; i.parentNode.insertBefore(w, i); w.appendChild(i); i.style.paddingRight = "44px";
