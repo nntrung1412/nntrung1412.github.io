@@ -1,0 +1,8 @@
+flowchart TD
+    A[Sửa index.html, data.json, books/] --> B[Commit và push lên GitHub]
+    B --> C[GitHub Pages dựng trang]
+    C --> D{HTTPS đã bật?}
+    D -- Có --> E[Website chạy tại nntrung1412.github.io]
+    D -- Chưa --> F[Bật Enforce HTTPS trong Settings] --> C
+    E --> G[Bạn đọc mở bằng trình duyệt]
+    G --> H[(localStorage lưu bạn đọc, phiếu mượn)]

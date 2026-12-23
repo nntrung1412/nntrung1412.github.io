@@ -37,3 +37,7 @@ Nhóm sinh viên thực hiện: Nguyễn Ngọc Trung - 2510002664; Lê Thanh Ph
 - Đổi mật khẩu: đăng nhập, vào Thiết lập website, mục "Đổi mật khẩu quản trị viên", nhập mật khẩu mới để lấy dòng mã băm, rồi thay dòng tương ứng trong `ADMINS` và commit lên GitHub.
 - Đăng nhập sai 5 lần sẽ bị khóa 5 phút trên trình duyệt đó. Phiên đăng nhập hết hạn khi đóng tab.
 - Giới hạn: web tĩnh không có máy chủ, nên lớp đăng nhập chạy trên trình duyệt. Nó ngăn người dùng thường vào giao diện quản trị, nhưng không thay thế được xác thực phía máy chủ. Muốn bảo mật thật cần Firebase hoặc Supabase.
+
+## Tài liệu sơ đồ
+
+Xem thư mục [docs/](docs/README.md): sơ đồ Mermaid, Graphviz và mã nguồn.

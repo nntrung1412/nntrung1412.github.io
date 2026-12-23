@@ -1,0 +1,9 @@
+stateDiagram-v2
+    direction TB
+    [*] --> ChuaDangNhap
+    ChuaDangNhap --> DaDangNhap: đúng tài khoản và mật khẩu
+    ChuaDangNhap --> ChuaDangNhap: sai (đếm số lần sai)
+    ChuaDangNhap --> BiKhoa5Phut: sai 5 lần liên tiếp
+    BiKhoa5Phut --> ChuaDangNhap: hết 5 phút
+    DaDangNhap --> ChuaDangNhap: bấm Đăng xuất
+    DaDangNhap --> [*]: đóng tab (hết phiên)

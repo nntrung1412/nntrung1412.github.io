@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor TT as Thủ thư
+    participant F as Form đăng nhập
+    participant A as Xác thực (trình duyệt)
+    participant S as sessionStorage
+    TT->>F: nhập tài khoản, mật khẩu
+    F->>A: kiemTra(taiKhoan, matKhau)
+    A->>A: tính PBKDF2-SHA256 (210000 vòng, muối riêng)
+    alt hash khớp
+        A->>S: lưu phiên quản trị
+        A-->>F: thành công
+        F-->>TT: mở Khu quản trị
+    else sai
+        A->>S: tăng số lần sai
+        A-->>F: thất bại (khóa 5 phút nếu sai 5 lần)
+        F-->>TT: báo lỗi đăng nhập
+    end

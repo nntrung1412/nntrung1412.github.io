@@ -1,0 +1,15 @@
+digraph G { rankdir=LR; nodesep=0.22; ranksep=0.35; fontname="DejaVu Sans"; pad=0.25; splines=true;
+ node [fontname="DejaVu Sans", fontsize=22]; edge [fontname="DejaVu Sans", fontsize=16, color="#475569", arrowsize=0.9];
+ TT [shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#b45309", penwidth=2, label=<<b>Thủ thư</b><br/><font point-size="15">(quản trị viên)<br/>Nguyễn Ngọc Trung<br/>Lê Thanh Phong</font>>, margin="0.25,0.15"];
+ subgraph cluster_s { label="Hệ thống Thư viện Sáng tạo "; labeljust=c; fontsize=22; fontcolor="#0e7c86"; color="#0e7c86"; style="rounded"; penwidth=2; margin=18;
+  node [shape=ellipse, style=filled, fillcolor="#e0f2f4", color="#0e7c86", penwidth=1.5];
+  U7 [label="UC07\nĐăng nhập\nquản trị", fillcolor="#fff7ed", color="#c2410c"];
+  U8 [label="UC08\nQuản lý\nbiên mục"]; U9 [label="UC09\nDuyệt,\nkhóa thẻ"]; U10 [label="UC10\nLập phiếu\nmượn"];
+  U11 [label="UC11\nNhận trả\nsách"]; U12 [label="UC12\nThu phạt"]; U13 [label="UC13\nThiết lập\nwebsite"]; U14 [label="UC14\nSao lưu,\nxuất dữ liệu"];
+  U15 [label="UC15\nKiểm tra\nnợ phạt", fillcolor="#fff7ed", color="#c2410c"]; U16 [label="UC16\nTính tiền\nphạt", fillcolor="#fff7ed", color="#c2410c"];
+ }
+ TT -> U7 [arrowhead=none]; TT -> U8 [arrowhead=none]; TT -> U9 [arrowhead=none]; TT -> U10 [arrowhead=none]; TT -> U11 [arrowhead=none]; TT -> U12 [arrowhead=none]; TT -> U13 [arrowhead=none]; TT -> U14 [arrowhead=none];
+ U10 -> U15 [style=dashed, arrowhead=vee, label="«include»"];
+ U11 -> U16 [style=dashed, arrowhead=vee, label="«include»"];
+ U12 -> U11 [style=dashed, arrowhead=vee, label="«extend»\n(còn nợ phạt)"];
+}

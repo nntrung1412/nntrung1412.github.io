@@ -1,0 +1,12 @@
+digraph G { rankdir=LR; nodesep=0.25; ranksep=0.35; fontname="DejaVu Sans"; pad=0.25; splines=true;
+ node [fontname="DejaVu Sans", fontsize=22]; edge [fontname="DejaVu Sans", fontsize=16, color="#475569", arrowsize=0.9];
+ BD [shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#b45309", penwidth=2, label=<<b>Bạn đọc</b><br/><font point-size="15">(khách mượn sách)</font>>, margin="0.25,0.15"];
+ TT [shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#b45309", penwidth=2, label=<<b>Thủ thư</b><br/><font point-size="15">(tác nhân phụ)</font>>, margin="0.25,0.15"];
+ subgraph cluster_s { label="Hệ thống Thư viện Sáng tạo"; labeljust=c; fontsize=22; fontcolor="#0e7c86"; color="#0e7c86"; style="rounded"; penwidth=2; margin=18;
+  node [shape=ellipse, style=filled, fillcolor="#e0f2f4", color="#0e7c86", penwidth=1.5];
+  U1 [label="UC01\nTra cứu\ntài liệu"]; U2 [label="UC02\nKhám phá\nkho sách"]; U3 [label="UC03\nĐọc sách online"];
+  U4 [label="UC04\nĐăng ký thẻ\nbạn đọc"]; U5 [label="UC05\nKiểm tra\ntình trạng nợ"]; U6 [label="UC06\nHỏi chatbot AI"];
+ }
+ BD -> U1 [arrowhead=none]; BD -> U2 [arrowhead=none]; BD -> U3 [arrowhead=none]; BD -> U4 [arrowhead=none]; BD -> U5 [arrowhead=none]; BD -> U6 [arrowhead=none];
+ U4 -> TT [arrowhead=none, style=dashed, label="xác minh thẻ"];
+}

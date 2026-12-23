@@ -1,0 +1,51 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.9; splines=ortho; compound=true;
+  fontname="DejaVu Sans"; bgcolor="white"; pad=0.25;
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#475569", arrowsize=1.0];
+
+    ND [label=<<table border="2" cellborder="0" cellspacing="0" cellpadding="3" color="#0e7c86">
+      <tr><td bgcolor="#e0f2f4" align="center"><i>«abstract»</i><br/><b>NguoiDung</b><br/><font point-size="9" color="#0e7c86">«nghiepvu»</font></td></tr><hr/>
+      <tr><td align="left" balign="left">- maDinhDanh: String<br/># hoTen: String<br/># trangThai: String</td></tr><hr/>
+      <tr><td align="left" balign="left">+ dangNhap(): boolean<br/># xacThuc(): boolean<br/>~ ghiNhatKy(): void</td></tr></table>>];
+    BD [label=<<table border="2" cellborder="0" cellspacing="0" cellpadding="3" color="#0e7c86">
+      <tr><td bgcolor="#e0f2f4" align="center"><b>BanDoc</b><br/><font point-size="9" color="#0e7c86">«nghiepvu»</font></td></tr><hr/>
+      <tr><td align="left" balign="left">- maBamGiayTo: String<br/>- soCuoi: String<br/># ngayHetHan: Date</td></tr><hr/>
+      <tr><td align="left" balign="left">+ dangKy(): void<br/>+ kiemTraThe(): boolean<br/>+ tinhNoPhat(): int<br/>~ khoa(): void<br/>~ mo(): void</td></tr></table>>];
+    QT [label=<<table border="2" cellborder="0" cellspacing="0" cellpadding="3" color="#0e7c86">
+      <tr><td bgcolor="#e0f2f4" align="center"><b>ThuThu</b><br/><font point-size="9">(thủ thư / quản trị viên)</font><br/><font point-size="9" color="#0e7c86">«nghiepvu»</font></td></tr><hr/>
+      <tr><td align="left" balign="left">- muoi: String<br/>- matKhauBam: String<br/># soLanSai: int</td></tr><hr/>
+      <tr><td align="left" balign="left">+ dangXuat(): void<br/>+ doiMatKhau(): void<br/># khoaTamThoi(): void<br/>- soSanhHang(): boolean</td></tr></table>>];
+    PM [label=<<table border="2" cellborder="0" cellspacing="0" cellpadding="3" color="#0e7c86">
+      <tr><td bgcolor="#e0f2f4" align="center"><b>PhieuMuon</b><br/><font point-size="9" color="#0e7c86">«nghiepvu»</font></td></tr><hr/>
+      <tr><td align="left" balign="left">- maPhieu: String<br/>- tienPhat: int<br/># hanTra: Date<br/>~ ngayTra: Date<br/>~ daNopPhat: boolean</td></tr><hr/>
+      <tr><td align="left" balign="left">+ taoPhieu(): void<br/>+ nhanTra(): void<br/>+ tinhPhat(): int<br/>+ thuPhat(): void<br/>~ kiemTraQuaHan(): boolean</td></tr></table>>];
+    TL [label=<<table border="2" cellborder="0" cellspacing="0" cellpadding="3" color="#0e7c86">
+      <tr><td bgcolor="#e0f2f4" align="center"><b>TaiLieu</b><br/><font point-size="9" color="#0e7c86">«nghiepvu»</font></td></tr><hr/>
+      <tr><td align="left" balign="left">- maSach: String<br/># nhanDe, tacGia: String<br/>- linkNguon: String<br/>~ soBan: int<br/>~ soBanCon: int</td></tr><hr/>
+      <tr><td align="left" balign="left">+ them() sua() xoa()<br/>+ timKiem(tuKhoa)<br/>+ docOnline(): void<br/>~ giamSoBan(): void<br/>~ tangSoBan(): void</td></tr></table>>];
+    DV [label=<<table border="2" cellborder="0" cellspacing="0" cellpadding="3" color="#b45309">
+      <tr><td bgcolor="#fef3c7" align="center"><b>DichVuMuonTra</b><br/><font point-size="9" color="#b45309">«dichvu»</font></td></tr><hr/>
+      <tr><td align="left" balign="left">- thietLap: ThietLap<br/># nhatKy: List</td></tr><hr/>
+      <tr><td align="left" balign="left">+ lapPhieuMuon(): PhieuMuon<br/>+ nhanTraVaThuPhat(): void<br/>~ kiemTraNo(b: BanDoc): int<br/>- luuDuLieu(): void</td></tr></table>>];
+    TLP [label=<<table border="2" cellborder="0" cellspacing="0" cellpadding="3" color="#0e7c86">
+      <tr><td bgcolor="#e0f2f4" align="center"><b>ThietLap</b><br/><font point-size="9" color="#0e7c86">«nghiepvu»</font></td></tr><hr/>
+      <tr><td align="left" balign="left">- soNgayMuon: int<br/>- soCuonToiDa: int<br/>- mucPhat: int<br/>- nguoiQuanLy: String</td></tr><hr/>
+      <tr><td align="left" balign="left">+ layGiaTri(): int<br/>+ capNhat(): void</td></tr></table>>];
+    TI [label=<<table border="2" cellborder="0" cellspacing="0" cellpadding="3" color="#6d28d9">
+      <tr><td bgcolor="#ede9fe" align="center"><b>MatMa</b><br/><font point-size="9" color="#6d28d9">«tienich»</font></td></tr><hr/>
+      <tr><td align="left" balign="left">- soVongLap: int = 210000</td></tr><hr/>
+      <tr><td align="left" balign="left">~ bamSHA256(s): String<br/>~ bamPBKDF2(m, muoi): String<br/>- taoMuoi(): String</td></tr></table>>];
+
+  ND -> BD [dir=back, arrowtail=empty, arrowsize=1.1];
+  ND -> QT [dir=back, arrowtail=empty, arrowsize=1.1];
+  BD -> PM [arrowhead=none, headlabel="*", taillabel="1", labeldistance=2.2];
+  PM -> TL [arrowhead=none, taillabel="*", headlabel="1", labeldistance=2.2];
+  DV -> PM [arrowhead=vee, style=dashed, xlabel="«use»"];
+  DV -> TLP [arrowhead=vee, style=dashed];
+  QT -> TI [arrowhead=vee, style=dashed, xlabel="«use»"];
+  BD -> TI [arrowhead=vee, style=dashed];
+  {rank=same; BD; QT}
+  {rank=same; PM; TI}
+  {rank=same; TL; DV; TLP}
+}
