@@ -284,7 +284,12 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
     <label for="au">Tài khoản</label><input id="au" autocomplete="username" autocapitalize="none" spellcheck="false">
     <label for="pin" style="margin-top:10px">Mật khẩu</label><input id="pin" type="password" autocomplete="current-password">
     <p style="margin:10px 0;font-size:.85rem;color:var(--ink2)">Khu vực này chỉ dành cho hai quản trị viên được cấp tài khoản.</p>
-    <button class="btn" id="unlock" type="submit">Đăng nhập</button></form>
+    <div class="actions" style="align-items:center;gap:14px"><button class="btn" id="unlock" type="submit">Đăng nhập</button><button class="btn alt sm" id="forgotLink" type="button">Quên mật khẩu?</button></div></form>
+  <form id="forgot" class="box lock hide" autocomplete="off"><h3>Lấy lại mật khẩu qua email</h3>
+    <p style="font-size:.88rem;color:var(--ink2);margin:6px 0 10px">Nhập tài khoản quản trị. Hệ thống gửi một thư có liên kết đặt lại mật khẩu đến email đã đăng ký của tài khoản đó.</p>
+    <label for="fu">Tài khoản</label><input id="fu" autocapitalize="none" spellcheck="false">
+    <div class="actions" style="margin-top:12px;align-items:center;gap:14px"><button class="btn" type="submit">Gửi thư đặt lại mật khẩu</button><button class="btn alt sm" id="forgotBack" type="button">Quay lại đăng nhập</button></div>
+    <div id="fres" class="hide" style="margin-top:12px"></div></form>
   <div id="admin" class="hide">
     <div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:12px"><span>Đang đăng nhập: <b id="who"></b></span><button class="btn alt sm" id="logout" type="button">Đăng xuất</button></div>
     <div class="tabs" role="tablist">
@@ -394,6 +399,10 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
 /* Muốn dùng AI thật: đặt URL proxy (Cloudflare Worker / Vercel) vào đây. KHÔNG đặt API key trong file này. */
 const AI_ENDPOINT = "";
 const ADMIN_ITER = 210000;
+/* Quên mật khẩu qua email: dùng Firebase Authentication (miễn phí). Dán "Web API Key" của dự án Firebase vào đây
+   (khóa này công khai theo thiết kế, nên giới hạn theo tên miền nntrung1412.github.io trong Google Cloud). Để trống = chỉ dùng mật khẩu cục bộ. */
+const FIREBASE_API_KEY = "";
+const ADMIN_EMAILS = {ngoctrung:"nguyenngoctrung14121988@gmail.com", thanhphong:""};
 const ADMINS = [
   {u:"ngoctrung", name:"Nguyễn Ngọc Trung", salt:"5ce1fb0bc5b535c7f1a7eb2f82490eb9", hash:"a4f7b09dca9ed2b2794da02e9ab20c989bb8fc9e255d4bede98e3935ac09c948"},
   {u:"thanhphong", name:"Lê Thanh Phong", salt:"0a4637aeff8c2c79c3eb65d8556e5a84", hash:"be6f1b4a3b0903b33e34b9de4d020f064d652e6b58d6d09ca56245f7a02844a2"}
@@ -1082,17 +1091,39 @@ async function setPassword(u, pw) {
   return {line:`  {u:"${u}", name:"${nm}", salt:"${salt}", hash:"${hash}"}`};
 }
 const hashBox = line => `<div style="background:#eef6ee;border:1px solid #7bb27b;border-radius:8px;padding:10px 12px"><div style="font-size:.85rem;color:var(--ink2)">Muốn dùng mật khẩu mới ở máy khác: thay dòng của bạn trong mảng <code>ADMINS</code> ở <code>index.html</code> bằng dòng sau rồi đưa lên GitHub.</div><textarea rows="3" readonly style="width:100%;margin-top:6px;font-family:monospace;font-size:.78rem">${esc(line)}</textarea></div>`;
+const fbOn = u => !!FIREBASE_API_KEY && !!ADMIN_EMAILS[u];
+async function fbCall(path, body) {
+  const r = await fetch("https://identitytoolkit.googleapis.com/v1/" + path + "?key=" + encodeURIComponent(FIREBASE_API_KEY), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  let j = {}; try { j = await r.json(); } catch {}
+  if (!r.ok) throw new Error((j.error && j.error.message) || "LOI_MANG");
+  return j;
+}
+const fbSignIn = (u, pw) => fbCall("accounts:signInWithPassword", {email:ADMIN_EMAILS[u], password:pw, returnSecureToken:true});
+const maskMail = m => m.replace(/^(.).*(@.*)$/, "$1***$2");
 const curAdmin = () => { try { return findAdmin(sessionStorage.getItem("tv-admin")); } catch { return null; } };
-function openAdmin(a) { $("#lock").classList.add("hide"); $("#admin").classList.remove("hide"); $("#who").textContent = a.name; $("#pin").value = ""; $("#defwarn").classList.toggle("hide", !!findAdmin(a.u).custom); $("#cres").classList.add("hide"); }
+function openAdmin(a) { $("#lock").classList.add("hide"); $("#admin").classList.remove("hide"); $("#who").textContent = a.name; $("#pin").value = ""; $("#defwarn").classList.toggle("hide", !!findAdmin(a.u).custom || fbOn(a.u)); $("#cres").classList.add("hide"); }
 $("#lock").onsubmit = async e => {
   e.preventDefault();
   if (lockedMsg()) return;
   const u = $("#au").value.trim().toLowerCase(), pw = $("#pin").value;
-  const a = findAdmin(u) || {salt:"00".repeat(16), hash:"", name:""};
-  const ok = same(await derive(pw, a.salt), a.hash) && !!a.hash;
-  if (ok) { try { sessionStorage.removeItem(LK); sessionStorage.setItem("tv-admin", a.u); } catch {} openAdmin(a); if (!a.custom) toast("Bạn đang dùng mật khẩu mặc định. Hãy đổi mật khẩu ở mục Đổi mật khẩu của tab Thiết lập website."); return; }
+  let a = findAdmin(u) || {salt:"00".repeat(16), hash:"", name:""}, ok = false;
+  if (a.u && fbOn(a.u)) { try { await fbSignIn(a.u, pw); ok = true; } catch (er) { if (/LOI_MANG|Failed to fetch/i.test(er.message)) return toast("Không kết nối được máy chủ xác thực. Kiểm tra mạng rồi thử lại."); } }
+  else ok = same(await derive(pw, a.salt), a.hash) && !!a.hash;
+  if (ok) { try { sessionStorage.removeItem(LK); sessionStorage.setItem("tv-admin", a.u); } catch {} openAdmin(a); if (!a.custom && !fbOn(a.u)) toast("Bạn đang dùng mật khẩu mặc định. Hãy đổi mật khẩu ở mục Đổi mật khẩu của tab Thiết lập website."); return; }
   failBump(fails());
   toast("Tài khoản hoặc mật khẩu chưa đúng.");
+};
+$("#forgotLink").onclick = () => { $("#lock").classList.add("hide"); $("#forgot").classList.remove("hide"); $("#fu").value = $("#au").value; $("#fres").classList.add("hide"); };
+$("#forgotBack").onclick = () => { $("#forgot").classList.add("hide"); $("#lock").classList.remove("hide"); };
+$("#forgot").onsubmit = async e => {
+  e.preventDefault();
+  if (lockedMsg()) return;
+  const u = $("#fu").value.trim().toLowerCase(), box = $("#fres"); box.classList.remove("hide");
+  if (!FIREBASE_API_KEY) { box.textContent = "Chức năng gửi thư chưa được bật cho website này. Hãy liên hệ người quản lý website (cần cấu hình Firebase)."; return; }
+  failBump(fails());   /* mỗi lần gửi tính như một lần thử, tối đa 5 lần rồi chờ 5 phút */
+  const em = ADMIN_EMAILS[u];
+  if (em) { try { await fbCall("accounts:sendOobCode", {requestType:"PASSWORD_RESET", email:em}); } catch (er) { if (/LOI_MANG|Failed to fetch/i.test(er.message)) { box.textContent = "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."; return; } } }
+  box.textContent = "Nếu tài khoản này có email đăng ký, thư đặt lại mật khẩu đã được gửi" + (em ? " đến " + maskMail(em) : "") + ". Hãy mở thư (kiểm tra cả thư rác) và bấm vào liên kết trong thư.";
 };
 $("#logout").onclick = () => { try { sessionStorage.removeItem("tv-admin"); } catch {} $("#admin").classList.add("hide"); $("#lock").classList.remove("hide"); $("#au").value = ""; $("#cres").classList.add("hide"); };
 try { const s = curAdmin(); if (s) openAdmin(s); } catch {}
@@ -1100,10 +1131,17 @@ $("#cpb").onclick = async () => {
   const a = curAdmin(); if (!a) return toast("Hãy đăng nhập lại.");
   if (lockedMsg()) return;
   const cur = $("#cpo0").value, p1 = $("#cpp").value, p2 = $("#cpp2").value;
-  if (!same(await derive(cur, a.salt), a.hash)) { failBump(fails()); return toast("Mật khẩu hiện tại chưa đúng."); }
+  let idTok = "";
+  if (fbOn(a.u)) { try { idTok = (await fbSignIn(a.u, cur)).idToken; } catch (er) { if (/LOI_MANG|Failed to fetch/i.test(er.message)) return toast("Không kết nối được máy chủ xác thực."); failBump(fails()); return toast("Mật khẩu hiện tại chưa đúng."); } }
+  else if (!same(await derive(cur, a.salt), a.hash)) { failBump(fails()); return toast("Mật khẩu hiện tại chưa đúng."); }
   if (p1.length < 10) return toast("Mật khẩu mới cần ít nhất 10 ký tự.");
   if (p1 !== p2) return toast("Hai lần nhập mật khẩu mới chưa khớp.");
   if (p1 === cur) return toast("Mật khẩu mới phải khác mật khẩu hiện tại.");
+  if (fbOn(a.u)) {
+    try { await fbCall("accounts:update", {idToken:idTok, password:p1, returnSecureToken:false}); } catch (er) { return toast("Không đổi được mật khẩu: " + (/WEAK_PASSWORD/.test(er.message) ? "mật khẩu quá yếu." : "thử lại sau.")); }
+    $("#cres").innerHTML = "✔ Đã đổi mật khẩu cho " + esc(a.name) + ". Mật khẩu mới có hiệu lực ở mọi máy."; $("#cres").classList.remove("hide");
+    $("#cpo0").value = $("#cpp").value = $("#cpp2").value = ""; return toast("Đã đổi mật khẩu.");
+  }
   const r = await setPassword(a.u, p1); if (!r) return;
   $("#cres").innerHTML = "✔ Đã đổi mật khẩu cho " + esc(a.name) + "." + hashBox(r.line); $("#cres").classList.remove("hide");
   $("#cpo0").value = $("#cpp").value = $("#cpp2").value = ""; $("#defwarn").classList.add("hide"); toast("Đã đổi mật khẩu.");
