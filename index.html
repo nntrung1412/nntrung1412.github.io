@@ -634,11 +634,10 @@ const BOOKS = [
   "ddc": "895.92212",
   "isbn": "",
   "year": "Đầu thế kỷ XIX",
-  "copies": 0,
-  "avail": 0,
+  "copies": 2,
+  "avail": 2,
   "cat": "Văn học",
-  "kind": "free",
-  "url": "https://vi.wikisource.org/w/index.php?search=Truy%E1%BB%87n+Ki%E1%BB%81u",
+  "kind": "classic",
   "lic": "Phạm vi công cộng"
  },
  {
@@ -648,11 +647,10 @@ const BOOKS = [
   "ddc": "895.92232",
   "isbn": "",
   "year": 1939,
-  "copies": 0,
-  "avail": 0,
+  "copies": 2,
+  "avail": 2,
   "cat": "Văn học",
-  "kind": "free",
-  "url": "https://vi.wikisource.org/w/index.php?search=T%E1%BA%AFt+%C4%91%C3%A8n",
+  "kind": "classic",
   "lic": "Phạm vi công cộng",
   "read": "books/tat-den.txt",
   "src": "Khu đọc mở (khudocmo.github.io), CC0"
@@ -664,11 +662,10 @@ const BOOKS = [
   "ddc": "895.92232",
   "isbn": "",
   "year": 1936,
-  "copies": 0,
-  "avail": 0,
+  "copies": 2,
+  "avail": 2,
   "cat": "Văn học",
-  "kind": "free",
-  "url": "https://vi.wikisource.org/w/index.php?search=S%E1%BB%91+%C4%91%E1%BB%8F",
+  "kind": "classic",
   "lic": "Phạm vi công cộng",
   "read": "books/so-do.txt",
   "src": "Khu đọc mở (khudocmo.github.io), CC0"
@@ -714,11 +711,10 @@ const BOOKS = [
   "ddc": "959.7",
   "isbn": "",
   "year": 1920,
-  "copies": 0,
-  "avail": 0,
+  "copies": 2,
+  "avail": 2,
   "cat": "Văn hóa",
-  "kind": "free",
-  "url": "https://vi.wikisource.org/w/index.php?search=Vi%E1%BB%87t+Nam+s%E1%BB%AD+l%C6%B0%E1%BB%A3c",
+  "kind": "classic",
   "lic": "Phạm vi công cộng"
  },
  {
@@ -728,11 +724,10 @@ const BOOKS = [
   "ddc": "390.09597",
   "isbn": "",
   "year": 1915,
-  "copies": 0,
-  "avail": 0,
+  "copies": 2,
+  "avail": 2,
   "cat": "Văn hóa",
-  "kind": "free",
-  "url": "https://vi.wikisource.org/w/index.php?search=Vi%E1%BB%87t+Nam+phong+t%E1%BB%A5c",
+  "kind": "classic",
   "lic": "Phạm vi công cộng"
  },
  {
@@ -1019,6 +1014,7 @@ async function init() {
   else { try { const r = await fetch("data.json", {cache:"no-store"}); if (r.ok) { const f = await r.json(); if ((f.v || 0) > (S.dataV || 0) && Array.isArray(f.books)) { f.books.forEach(b => { if (!S.books.some(y => y.title === b.title)) { const c = {...b}; if (S.books.some(y => y.id === c.id)) c.id = "B" + String(Math.max(0, ...S.books.map(y => +y.id.slice(1) || 0)) + 1).padStart(3, "0"); S.books.push(c); } }); S.dataV = f.v; localStorage.setItem(KEY, JSON.stringify(S)); } } } catch {} }
   if (!S) S = seed(); S.members = S.members || [];
   S.settings = {...seed().settings, ...S.settings};
+  S.books.forEach(b => { if (b.url && /wiki(source|pedia)\.org/.test(b.url)) { delete b.url; b.kind = "classic"; if (!b.copies) { b.copies = 2; b.avail = 2 - S.loans.filter(l => !l.back && l.bookId === b.id).length; } } });
   BOOKS.forEach(b => {
     const x = S.books.find(y => y.title === b.title);
     if (!x) { const c = {...b}; if (S.books.some(y => y.id === c.id)) c.id = "B" + String(Math.max(0, ...S.books.map(y => +y.id.slice(1))) + 1).padStart(3, "0"); S.books.push(c); }
@@ -1363,7 +1359,7 @@ const COL = {"Văn học":"#c2410c", "Văn hóa":"#2b6cb0", "CNTT":"#0b8793"};
 let CAT = "Văn học", KIND = "all";
 const fmt = d => d ? String(d).split("-").reverse().join("/") : "";
 function tagOf(b) {
-  if (b.read) return `<button class="btn sm gold" data-read="${esc(b.id)}">Đọc ngay trên website</button>`;
+  if (b.read) return `<button class="btn sm gold" data-read="${esc(b.id)}">Đọc ngay trên website</button>` + (b.copies > 0 ? ` <span class="tag ${b.avail ? "ok" : "no"}">${b.avail ? `Còn ${b.avail}/${b.copies} bản (mượn tại thư viện)` : "Đã mượn hết"}</span>` : "");
   if (b.url) return `<a class="btn sm" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Đọc tại nguồn ↗</a>`;
   return `<span class="tag ${b.avail ? "ok" : "no"}">${b.avail ? `Còn ${b.avail}/${b.copies} bản (mượn bản in)` : "Đã mượn hết"}</span>`;
 }
