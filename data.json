@@ -1,5 +1,5 @@
 {
-  "v": 2,
+  "v": 3,
   "settings": {
     "name": "Thư viện Sáng tạo",
     "hours": "Thứ 2 đến Thứ 7: 7:30–20:00. Chủ nhật: 8:00–17:00",
@@ -261,7 +261,7 @@
       "kind": "free",
       "url": "https://www.gutenberg.org/ebooks/1342",
       "lic": "Phạm vi công cộng",
-      "cover": "https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg",
+      "cover": "books/covers/pg1342.jpg",
       "read": "books/pride-and-prejudice.txt",
       "src": "Project Gutenberg (bản sao từ kho GITenberg)"
     },
@@ -422,7 +422,7 @@
       "kind": "free",
       "url": "https://www.gutenberg.org/ebooks/84",
       "lic": "Phạm vi công cộng",
-      "cover": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg",
+      "cover": "books/covers/pg84.jpg",
       "read": "books/frankenstein.txt",
       "src": "Project Gutenberg (bản sao từ kho GITenberg)"
     },
@@ -439,7 +439,7 @@
       "kind": "free",
       "url": "https://www.gutenberg.org/ebooks/2701",
       "lic": "Phạm vi công cộng",
-      "cover": "https://www.gutenberg.org/cache/epub/2701/pg2701.cover.medium.jpg",
+      "cover": "books/covers/pg2701.jpg",
       "read": "books/moby-dick.txt",
       "src": "Project Gutenberg (bản sao từ kho GITenberg)"
     },
@@ -456,7 +456,7 @@
       "kind": "free",
       "url": "https://www.gutenberg.org/ebooks/345",
       "lic": "Phạm vi công cộng",
-      "cover": "https://www.gutenberg.org/cache/epub/345/pg345.cover.medium.jpg",
+      "cover": "books/covers/pg345.jpg",
       "read": "books/dracula.txt",
       "src": "Project Gutenberg (bản sao từ kho GITenberg)"
     },
@@ -473,7 +473,7 @@
       "kind": "free",
       "url": "https://www.gutenberg.org/ebooks/1661",
       "lic": "Phạm vi công cộng",
-      "cover": "https://www.gutenberg.org/cache/epub/1661/pg1661.cover.medium.jpg",
+      "cover": "books/covers/pg1661.jpg",
       "read": "books/sherlock-holmes.txt",
       "src": "Project Gutenberg (bản sao từ kho GITenberg)"
     },
@@ -490,7 +490,7 @@
       "kind": "free",
       "url": "https://www.gutenberg.org/ebooks/1400",
       "lic": "Phạm vi công cộng",
-      "cover": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
+      "cover": "books/covers/pg1400.jpg",
       "read": "books/great-expectations.txt",
       "src": "Project Gutenberg (bản sao từ kho GITenberg)"
     },

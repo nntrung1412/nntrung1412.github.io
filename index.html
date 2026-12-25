@@ -328,7 +328,7 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
           <div><label for="bkind">Nhóm hiển thị</label><select id="bkind"><option value="new">Mới nhất</option><option value="classic">Kinh điển</option><option value="free">Miễn phí hợp pháp</option></select></div>
           <div><label for="burl">Liên kết đọc miễn phí (https)</label><input id="burl" type="url" placeholder="Chỉ dùng cho sách hợp pháp"></div>
           <div><label for="bread">File sách trong website (books/ten-file.txt)</label><input id="bread" placeholder="books/ten-sach.txt"></div>
-          <div><label for="bcov">Ảnh bìa (https, không vi phạm bản quyền)</label><input id="bcov" type="url" placeholder="Bìa thuộc phạm vi công cộng"></div>
+          <div><label for="bcov">Ảnh bìa (https, không vi phạm bản quyền)</label><input id="bcov" placeholder="Bìa thuộc phạm vi công cộng"></div>
         </div>
         <div class="actions"><button class="btn" id="bSave">Lưu phiếu biên mục</button><button type="button" class="btn alt" id="bReset">Làm mới</button></div>
       </form>
@@ -683,7 +683,7 @@ const BOOKS = [
   "kind": "free",
   "url": "https://www.gutenberg.org/ebooks/1342",
   "lic": "Phạm vi công cộng",
-  "cover": "https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg",
+  "cover": "books/covers/pg1342.jpg",
   "read": "books/pride-and-prejudice.txt",
   "src": "Project Gutenberg (bản sao từ kho GITenberg)"
  },
@@ -844,7 +844,7 @@ const BOOKS = [
   "kind": "free",
   "url": "https://www.gutenberg.org/ebooks/84",
   "lic": "Phạm vi công cộng",
-  "cover": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg",
+  "cover": "books/covers/pg84.jpg",
   "read": "books/frankenstein.txt",
   "src": "Project Gutenberg (bản sao từ kho GITenberg)"
  },
@@ -861,7 +861,7 @@ const BOOKS = [
   "kind": "free",
   "url": "https://www.gutenberg.org/ebooks/2701",
   "lic": "Phạm vi công cộng",
-  "cover": "https://www.gutenberg.org/cache/epub/2701/pg2701.cover.medium.jpg",
+  "cover": "books/covers/pg2701.jpg",
   "read": "books/moby-dick.txt",
   "src": "Project Gutenberg (bản sao từ kho GITenberg)"
  },
@@ -878,7 +878,7 @@ const BOOKS = [
   "kind": "free",
   "url": "https://www.gutenberg.org/ebooks/345",
   "lic": "Phạm vi công cộng",
-  "cover": "https://www.gutenberg.org/cache/epub/345/pg345.cover.medium.jpg",
+  "cover": "books/covers/pg345.jpg",
   "read": "books/dracula.txt",
   "src": "Project Gutenberg (bản sao từ kho GITenberg)"
  },
@@ -895,7 +895,7 @@ const BOOKS = [
   "kind": "free",
   "url": "https://www.gutenberg.org/ebooks/1661",
   "lic": "Phạm vi công cộng",
-  "cover": "https://www.gutenberg.org/cache/epub/1661/pg1661.cover.medium.jpg",
+  "cover": "books/covers/pg1661.jpg",
   "read": "books/sherlock-holmes.txt",
   "src": "Project Gutenberg (bản sao từ kho GITenberg)"
  },
@@ -912,7 +912,7 @@ const BOOKS = [
   "kind": "free",
   "url": "https://www.gutenberg.org/ebooks/1400",
   "lic": "Phạm vi công cộng",
-  "cover": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
+  "cover": "books/covers/pg1400.jpg",
   "read": "books/great-expectations.txt",
   "src": "Project Gutenberg (bản sao từ kho GITenberg)"
  },
@@ -1018,7 +1018,7 @@ async function init() {
   BOOKS.forEach(b => {
     const x = S.books.find(y => y.title === b.title);
     if (!x) { const c = {...b}; if (S.books.some(y => y.id === c.id)) c.id = "B" + String(Math.max(0, ...S.books.map(y => +y.id.slice(1))) + 1).padStart(3, "0"); S.books.push(c); }
-    else ["cover", "read", "src", "lic"].forEach(k => { if (b[k] && !x[k]) x[k] = b[k]; });
+    else { ["cover", "read", "src", "lic"].forEach(k => { if (b[k] && !x[k]) x[k] = b[k]; }); if (/^books\/covers\//.test(b.cover || "") && /^https:\/\/www\.gutenberg\.org\//.test(x.cover || "")) x.cover = b.cover; }
   });
   if (S.settings.name === "Quản lý thư viện" || S.settings.name === "Thư viện online") S.settings.name = "Thư viện Sáng tạo";
   if (["Chào mừng bạn đến với hệ thống quản lý thư viện trực tuyến.", "Chào mừng bạn đến với Thư viện online."].includes(S.settings.notice)) S.settings.notice = "Chào mừng bạn đến với Thư viện Sáng tạo.";
@@ -1184,7 +1184,7 @@ $("#bookForm").onsubmit = e => {
   e.preventDefault();
   const id = $("#bid").value, copies = +$("#bc").value;
   const data = {title:$("#bt").value.trim(), author:$("#ba").value.trim(), ddc:$("#bd").value.trim(), isbn:$("#bi").value.trim(), year:+$("#by").value || "", copies, cat:$("#bcat").value, kind:$("#bkind").value, url:$("#burl").value.trim(), cover:$("#bcov").value.trim(), read:$("#bread").value.trim()};
-  if ((data.url && !/^https:\/\//.test(data.url)) || (data.cover && !/^https:\/\//.test(data.cover))) return toast("Liên kết cần bắt đầu bằng https://");
+  if ((data.url && !/^https:\/\//.test(data.url)) || (data.cover && !/^(https:\/\/|books\/covers\/[\w.\-]+\.(jpg|png|webp)$)/.test(data.cover))) return toast("Liên kết cần bắt đầu bằng https://");
   if (data.read && !/^books\/[\w.\-]+\.txt$/.test(data.read)) return toast("Đường dẫn file sách phải có dạng books/ten-file.txt");
   if (id) { const b = bookOf(id), out = b.copies - b.avail; Object.assign(b, data, {avail: Math.max(0, copies - out)}); toast("Đã cập nhật phiếu " + id); }
   else { const n = "B" + String(Math.max(0, ...S.books.map(b => +b.id.slice(1))) + 1).padStart(3, "0"); S.books.push({id:n, ...data, avail:copies}); toast("Đã thêm phiếu " + n); }
@@ -1231,7 +1231,7 @@ $("#exp").onclick = () => dl({v:Math.floor(Date.now() / 1000), settings:S.settin
 $("#bak").onclick = () => dl({members:S.members, loans:S.loans}, "sao-luu-ban-doc-RIENG-TU.json");
 $("#imp").onclick = () => $("#file").click();
 const okUrl = u => !u || /^https:\/\//.test(u), okRead = r => !r || /^books\/[\w.\-]+\.txt$/.test(r);
-const cleanBook = b => { if (!b || typeof b !== "object" || !String(b.title || "").trim()) return null; const c = Math.max(0, Math.floor(+b.copies) || 0), a = Math.min(c, Math.max(0, Math.floor(+b.avail) || 0)); return {...b, id:String(b.id || ""), title:String(b.title), author:String(b.author || ""), copies:c, avail:a, url:okUrl(b.url) ? b.url : "", cover:okUrl(b.cover) ? b.cover : "", read:okRead(b.read) ? b.read : ""}; };
+const cleanBook = b => { if (!b || typeof b !== "object" || !String(b.title || "").trim()) return null; const c = Math.max(0, Math.floor(+b.copies) || 0), a = Math.min(c, Math.max(0, Math.floor(+b.avail) || 0)); return {...b, id:String(b.id || ""), title:String(b.title), author:String(b.author || ""), copies:c, avail:a, url:okUrl(b.url) ? b.url : "", cover:okUrl(b.cover) || /^books\/covers\/[\w.\-]+\.(jpg|png|webp)$/.test(b.cover || "") ? b.cover : "", read:okRead(b.read) ? b.read : ""}; };
 $("#file").onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (!j || typeof j !== "object") throw 0;
   if (j.books !== undefined) { if (!Array.isArray(j.books)) throw 0; const bs = j.books.map(cleanBook).filter(Boolean); if (new Set(bs.map(b => b.id)).size !== bs.length || bs.some(b => !b.id)) throw 0; S.books = bs; }
   if (j.settings) { const t = j.settings, st = {...S.settings, ...t}; st.fine = Math.max(0, +st.fine || 0); st.loanDays = Math.max(1, Math.floor(+st.loanDays) || 14); st.max = Math.max(1, Math.floor(+st.max) || 5); S.settings = st; }
@@ -1350,7 +1350,7 @@ function renderCovers() {
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5), per = Math.floor(day / COVER_DAYS), start = per * COVER_DAYS;
   const n = Math.min(COVER_N, pool.length), off = (per * COVER_N) % pool.length, pick = Array.from({length:n}, (_, i) => pool[(off + i) % pool.length]);
   $("#rot").innerHTML = `<span>Bộ bìa kỳ này: <b>${dstr(start)} – ${dstr(start + 1)}</b></span><span>Bộ mới từ: <b>${dstr(start + 2)}</b></span>`;
-  $("#covers").innerHTML = pick.map((b, i) => `<article class="cv"><div class="art">${b.cover ? `<img src="${esc(b.cover)}" alt="Bìa sách ${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" data-i="${i}">` : genCover(b)}</div><h3>${esc(b.title)}</h3><small>${esc(b.author)}${b.year ? ", " + esc(b.year) : ""}</small><small>Bản quyền: ${esc(b.lic)}. ${b.cover && /gutenberg\.org/.test(b.cover) ? "Bìa: Project Gutenberg" : "Bìa: thiết kế riêng của website"}</small>${b.read ? `<button class="btn gold" data-read="${esc(b.id)}">Đọc ngay trên website</button>` : `<a class="btn gold" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Đọc tại nguồn ↗</a>`}</article>`).join("");
+  $("#covers").innerHTML = pick.map((b, i) => `<article class="cv"><div class="art">${b.cover ? `<img src="${esc(b.cover)}" alt="Bìa sách ${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" data-i="${i}">` : genCover(b)}</div><h3>${esc(b.title)}</h3><small>${esc(b.author)}${b.year ? ", " + esc(b.year) : ""}</small><small>Bản quyền: ${esc(b.lic)}. ${b.cover && /gutenberg\.org|^books\/covers\//.test(b.cover) ? "Bìa: Project Gutenberg (GITenberg)" : "Bìa: thiết kế riêng của website"}</small>${b.read ? `<button class="btn gold" data-read="${esc(b.id)}">Đọc ngay trên website</button>` : `<a class="btn gold" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Đọc tại nguồn ↗</a>`}</article>`).join("");
   $$("#covers img").forEach(im => im.addEventListener("error", () => { im.parentElement.innerHTML = genCover(pick[+im.dataset.i]); }, {once:true}));
 }
 
