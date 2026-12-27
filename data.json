@@ -23,7 +23,8 @@
       "copies": 4,
       "avail": 3,
       "cat": "Văn học",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b001.jpg"
     },
     {
       "id": "B002",
@@ -35,7 +36,8 @@
       "copies": 3,
       "avail": 3,
       "cat": "Văn học",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b002.jpg"
     },
     {
       "id": "B003",
@@ -47,7 +49,8 @@
       "copies": 2,
       "avail": 1,
       "cat": "Văn hóa",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b003.jpg"
     },
     {
       "id": "B004",
@@ -59,7 +62,8 @@
       "copies": 5,
       "avail": 5,
       "cat": "CNTT",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b004.jpg"
     },
     {
       "id": "B005",
@@ -71,7 +75,8 @@
       "copies": 2,
       "avail": 2,
       "cat": "Khác",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b005.jpg"
     },
     {
       "id": "B006",
@@ -83,7 +88,8 @@
       "copies": 2,
       "avail": 1,
       "cat": "Khác",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b006.jpg"
     },
     {
       "id": "B007",
@@ -95,7 +101,8 @@
       "copies": 2,
       "avail": 2,
       "cat": "Văn học",
-      "kind": "new"
+      "kind": "new",
+      "cover": "books/covers/b007.jpg"
     },
     {
       "id": "B008",
@@ -107,7 +114,8 @@
       "copies": 2,
       "avail": 2,
       "cat": "Văn học",
-      "kind": "new"
+      "kind": "new",
+      "cover": "books/covers/b008.jpg"
     },
     {
       "id": "B009",
@@ -119,7 +127,8 @@
       "copies": 2,
       "avail": 2,
       "cat": "Văn học",
-      "kind": "new"
+      "kind": "new",
+      "cover": "books/covers/b009.jpg"
     },
     {
       "id": "B010",
@@ -131,7 +140,8 @@
       "copies": 2,
       "avail": 2,
       "cat": "Văn hóa",
-      "kind": "new"
+      "kind": "new",
+      "cover": "books/covers/b010.jpg"
     },
     {
       "id": "B011",
@@ -143,7 +153,8 @@
       "copies": 3,
       "avail": 3,
       "cat": "Văn hóa",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b011.jpg"
     },
     {
       "id": "B012",
@@ -155,7 +166,8 @@
       "copies": 2,
       "avail": 2,
       "cat": "Văn hóa",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b012.jpg"
     },
     {
       "id": "B013",
@@ -167,7 +179,8 @@
       "copies": 2,
       "avail": 2,
       "cat": "CNTT",
-      "kind": "new"
+      "kind": "new",
+      "cover": "books/covers/b013.jpg"
     },
     {
       "id": "B014",
@@ -179,7 +192,8 @@
       "copies": 2,
       "avail": 2,
       "cat": "CNTT",
-      "kind": "new"
+      "kind": "new",
+      "cover": "books/covers/b014.jpg"
     },
     {
       "id": "B015",
@@ -191,7 +205,8 @@
       "copies": 3,
       "avail": 3,
       "cat": "CNTT",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b015.jpg"
     },
     {
       "id": "B016",
@@ -203,7 +218,8 @@
       "copies": 3,
       "avail": 3,
       "cat": "CNTT",
-      "kind": "classic"
+      "kind": "classic",
+      "cover": "books/covers/b016.jpg"
     },
     {
       "id": "B017",
@@ -216,7 +232,8 @@
       "avail": 2,
       "cat": "Văn học",
       "kind": "classic",
-      "lic": "Phạm vi công cộng"
+      "lic": "Phạm vi công cộng",
+      "cover": "books/covers/b017.jpg"
     },
     {
       "id": "B018",
@@ -231,7 +248,8 @@
       "kind": "classic",
       "lic": "Phạm vi công cộng",
       "read": "books/tat-den.txt",
-      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+      "src": "Khu đọc mở (khudocmo.github.io), CC0",
+      "cover": "books/covers/b018.jpg"
     },
     {
       "id": "B019",
@@ -246,7 +264,8 @@
       "kind": "classic",
       "lic": "Phạm vi công cộng",
       "read": "books/so-do.txt",
-      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+      "src": "Khu đọc mở (khudocmo.github.io), CC0",
+      "cover": "books/covers/b019.jpg"
     },
     {
       "id": "B020",
@@ -293,7 +312,8 @@
       "avail": 2,
       "cat": "Văn hóa",
       "kind": "classic",
-      "lic": "Phạm vi công cộng"
+      "lic": "Phạm vi công cộng",
+      "cover": "books/covers/b022.jpg"
     },
     {
       "id": "B023",
@@ -306,7 +326,8 @@
       "avail": 2,
       "cat": "Văn hóa",
       "kind": "classic",
-      "lic": "Phạm vi công cộng"
+      "lic": "Phạm vi công cộng",
+      "cover": "books/covers/b023.jpg"
     },
     {
       "id": "B024",
@@ -337,7 +358,8 @@
       "cat": "CNTT",
       "kind": "free",
       "url": "https://git-scm.com/book",
-      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn",
+      "cover": "books/covers/b025.jpg"
     },
     {
       "id": "B026",
@@ -351,7 +373,8 @@
       "cat": "CNTT",
       "kind": "free",
       "url": "https://eloquentjavascript.net/",
-      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn",
+      "cover": "books/covers/b026.jpg"
     },
     {
       "id": "B027",
@@ -365,7 +388,8 @@
       "cat": "CNTT",
       "kind": "free",
       "url": "https://allendowney.github.io/ThinkPython/",
-      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn",
+      "cover": "books/covers/b027.jpg"
     },
     {
       "id": "B028",
@@ -379,7 +403,8 @@
       "cat": "CNTT",
       "kind": "free",
       "url": "https://linuxcommand.org/tlcl.php",
-      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn",
+      "cover": "books/covers/b028.jpg"
     },
     {
       "id": "B029",
@@ -393,7 +418,8 @@
       "cat": "CNTT",
       "kind": "free",
       "url": "https://d2l.ai/",
-      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn",
+      "cover": "books/covers/b029.jpg"
     },
     {
       "id": "B030",
@@ -407,7 +433,8 @@
       "cat": "CNTT",
       "kind": "free",
       "url": "https://automatetheboringstuff.com/",
-      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn"
+      "lic": "Giấy phép mở (Creative Commons), xem điều kiện tại nguồn",
+      "cover": "books/covers/b030.jpg"
     },
     {
       "id": "B031",
@@ -507,7 +534,8 @@
       "kind": "free",
       "lic": "Phạm vi công cộng tại Việt Nam",
       "read": "books/chi-pheo.txt",
-      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+      "src": "Khu đọc mở (khudocmo.github.io), CC0",
+      "cover": "books/covers/b036.jpg"
     },
     {
       "id": "B037",
@@ -522,7 +550,8 @@
       "kind": "free",
       "lic": "Phạm vi công cộng tại Việt Nam",
       "read": "books/hon-buom-mo-tien.txt",
-      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+      "src": "Khu đọc mở (khudocmo.github.io), CC0",
+      "cover": "books/covers/b037.jpg"
     },
     {
       "id": "B038",
@@ -537,7 +566,8 @@
       "kind": "free",
       "lic": "Phạm vi công cộng tại Việt Nam",
       "read": "books/gio-dau-mua.txt",
-      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+      "src": "Khu đọc mở (khudocmo.github.io), CC0",
+      "cover": "books/covers/b038.jpg"
     },
     {
       "id": "B039",
@@ -552,7 +582,8 @@
       "kind": "free",
       "lic": "Phạm vi công cộng tại Việt Nam",
       "read": "books/viec-lang.txt",
-      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+      "src": "Khu đọc mở (khudocmo.github.io), CC0",
+      "cover": "books/covers/b039.jpg"
     },
     {
       "id": "B040",
@@ -567,7 +598,8 @@
       "kind": "free",
       "lic": "Phạm vi công cộng tại Việt Nam",
       "read": "books/nho-giao.txt",
-      "src": "Khu đọc mở (khudocmo.github.io), CC0"
+      "src": "Khu đọc mở (khudocmo.github.io), CC0",
+      "cover": "books/covers/b040.jpg"
     }
   ]
 }
