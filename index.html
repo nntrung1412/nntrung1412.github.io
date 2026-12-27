@@ -374,7 +374,7 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
         <div id="defwarn" class="hide" style="background:#fff4d6;border:1px solid #e0b44c;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.9rem">⚠ Tài khoản này đang dùng <b>mật khẩu mặc định</b>. Hãy đổi sang mật khẩu riêng của bạn.</div>
         <p style="font-size:.88rem;color:var(--ink2);margin:6px 0 10px">Mỗi quản trị viên tự đặt mật khẩu riêng cho tài khoản của mình. Trang web tĩnh không có máy chủ nên mật khẩu mới được lưu (dạng mã băm PBKDF2) <b>ngay trên trình duyệt này</b>; muốn dùng ở máy khác, hãy dán dòng mã băm hiện ra vào mảng <code>ADMINS</code> trong <code>index.html</code> trên GitHub. Mật khẩu gốc không được ghi lại ở đâu cả.</p>
         <div class="grid2"><div><label for="cpo0">Mật khẩu hiện tại</label><input id="cpo0" type="password" autocomplete="current-password"></div><div></div>
-        <div><label for="cpp">Mật khẩu mới (tối thiểu 10 ký tự)</label><input id="cpp" type="password" autocomplete="new-password"></div>
+        <div><label for="cpp">Mật khẩu mới (tối thiểu 10 ký tự, có chữ hoa, chữ số và ký tự đặc biệt)</label><input id="cpp" type="password" autocomplete="new-password"></div>
         <div><label for="cpp2">Nhập lại mật khẩu mới</label><input id="cpp2" type="password" autocomplete="new-password"></div></div>
         <div class="actions" style="margin-top:10px"><button class="btn sm" id="cpb" type="button">Đổi mật khẩu</button></div>
         <div id="cres" class="hide" style="margin-top:12px"></div></div>
@@ -1162,6 +1162,9 @@ $("#cpb").onclick = async () => {
   if (fbOn(a.u)) { try { idTok = (await fbSignIn(a.u, cur)).idToken; } catch (er) { if (/LOI_MANG|Failed to fetch/i.test(er.message)) return toast("Không kết nối được máy chủ xác thực."); failBump(fails()); return toast("Mật khẩu hiện tại chưa đúng."); } }
   else if (!same(await derive(cur, a.salt), a.hash)) { failBump(fails()); return toast("Mật khẩu hiện tại chưa đúng."); }
   if (p1.length < 10) return toast("Mật khẩu mới cần ít nhất 10 ký tự.");
+  if (!/[A-Z]/.test(p1)) return toast("Mật khẩu mới cần ít nhất 1 chữ cái viết hoa (A-Z).");
+  if (!/[0-9]/.test(p1)) return toast("Mật khẩu mới cần ít nhất 1 chữ số (0-9).");
+  if (!/[^A-Za-z0-9]/.test(p1)) return toast("Mật khẩu mới cần ít nhất 1 ký tự đặc biệt, ví dụ ! @ # $ %.");
   if (p1 !== p2) return toast("Hai lần nhập mật khẩu mới chưa khớp.");
   if (p1 === cur) return toast("Mật khẩu mới phải khác mật khẩu hiện tại.");
   if (fbOn(a.u)) {
