@@ -314,6 +314,7 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
       <button role="tab" aria-selected="false" data-t="t4">Bạn đọc</button>
       <button role="tab" aria-selected="false" data-t="t2">Mượn – trả</button>
       <button role="tab" aria-selected="false" data-t="t3">Thiết lập website</button>
+      <button role="tab" aria-selected="false" data-t="t5">🔑 Đổi mật khẩu</button>
     </div>
     <div id="t1" class="pane">
       <form id="bookForm" class="box flat"><input type="hidden" id="bid">
@@ -366,7 +367,10 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
         <button type="button" class="btn danger" id="rst">Khôi phục mẫu</button></div>
         <input type="file" id="file" accept=".json" class="hide">
       </form>
-      <div class="box" style="margin-top:18px"><h3>Đổi mật khẩu quản trị viên</h3>
+      <p style="margin-top:14px;font-size:.9rem;color:var(--ink2)"><b>data.json (công khai)</b> chỉ gồm thiết lập và danh mục sách, an toàn để đưa lên GitHub. Thông tin bạn đọc và phiếu mượn chứa dữ liệu cá nhân nên <b>không</b> nằm trong file này; hãy dùng nút sao lưu riêng tư và cất file ở nơi an toàn, đừng đưa lên GitHub.</p>
+    </div>
+    <div id="t5" class="pane hide">
+      <div class="box"><h3>Đổi mật khẩu quản trị viên</h3>
         <div id="defwarn" class="hide" style="background:#fff4d6;border:1px solid #e0b44c;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.9rem">⚠ Tài khoản này đang dùng <b>mật khẩu mặc định</b>. Hãy đổi sang mật khẩu riêng của bạn.</div>
         <p style="font-size:.88rem;color:var(--ink2);margin:6px 0 10px">Mỗi quản trị viên tự đặt mật khẩu riêng cho tài khoản của mình. Trang web tĩnh không có máy chủ nên mật khẩu mới được lưu (dạng mã băm PBKDF2) <b>ngay trên trình duyệt này</b>; muốn dùng ở máy khác, hãy dán dòng mã băm hiện ra vào mảng <code>ADMINS</code> trong <code>index.html</code> trên GitHub. Mật khẩu gốc không được ghi lại ở đâu cả.</p>
         <div class="grid2"><div><label for="cpo0">Mật khẩu hiện tại</label><input id="cpo0" type="password" autocomplete="current-password"></div><div></div>
@@ -374,7 +378,12 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
         <div><label for="cpp2">Nhập lại mật khẩu mới</label><input id="cpp2" type="password" autocomplete="new-password"></div></div>
         <div class="actions" style="margin-top:10px"><button class="btn sm" id="cpb" type="button">Đổi mật khẩu</button></div>
         <div id="cres" class="hide" style="margin-top:12px"></div></div>
-      <p style="margin-top:14px;font-size:.9rem;color:var(--ink2)"><b>data.json (công khai)</b> chỉ gồm thiết lập và danh mục sách, an toàn để đưa lên GitHub. Thông tin bạn đọc và phiếu mượn chứa dữ liệu cá nhân nên <b>không</b> nằm trong file này; hãy dùng nút sao lưu riêng tư và cất file ở nơi an toàn, đừng đưa lên GitHub.</p>
+      <div class="box" style="margin-top:18px"><h3>Email nhận thư khôi phục mật khẩu</h3>
+        <p style="font-size:.88rem;color:var(--ink2);margin:6px 0 10px">Email hiện tại: <b id="emcur">chưa có</b>. Khi bạn quên mật khẩu, thư đặt lại sẽ gửi đến email này (cần bật Firebase, xem HUONG_DAN_BAT_EMAIL_QUEN_MAT_KHAU.md).</p>
+        <div class="grid2"><div><label for="emn">Email mới</label><input id="emn" type="email" autocomplete="email" maxlength="120" placeholder="ten@gmail.com"></div>
+        <div><label for="emp">Mật khẩu hiện tại (để xác nhận)</label><input id="emp" type="password" autocomplete="current-password"></div></div>
+        <div class="actions" style="margin-top:10px"><button class="btn sm" id="emb" type="button">Cập nhật email</button></div>
+        <div id="emres" class="hide" style="margin-top:12px"></div></div>
     </div>
   </div>
 </div></section>
@@ -1105,17 +1114,21 @@ async function setPassword(u, pw) {
   return {line:`  {u:"${u}", name:"${nm}", salt:"${salt}", hash:"${hash}"}`};
 }
 const hashBox = line => `<div style="background:#eef6ee;border:1px solid #7bb27b;border-radius:8px;padding:10px 12px"><div style="font-size:.85rem;color:var(--ink2)">Muốn dùng mật khẩu mới ở máy khác: thay dòng của bạn trong mảng <code>ADMINS</code> ở <code>index.html</code> bằng dòng sau rồi đưa lên GitHub.</div><textarea rows="3" readonly style="width:100%;margin-top:6px;font-family:monospace;font-size:.78rem">${esc(line)}</textarea></div>`;
-const fbOn = u => !!FIREBASE_API_KEY && !!ADMIN_EMAILS[u];
+const MK = "tv-admin-mail";
+const mails = () => { try { return JSON.parse(localStorage.getItem(MK) || "{}") || {}; } catch { return {}; } };
+const mailOf = u => mails()[u] || ADMIN_EMAILS[u] || "";
+const fbOn = u => !!FIREBASE_API_KEY && !!mailOf(u);
 async function fbCall(path, body) {
   const r = await fetch("https://identitytoolkit.googleapis.com/v1/" + path + "?key=" + encodeURIComponent(FIREBASE_API_KEY), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
   let j = {}; try { j = await r.json(); } catch {}
   if (!r.ok) throw new Error((j.error && j.error.message) || "LOI_MANG");
   return j;
 }
-const fbSignIn = (u, pw) => fbCall("accounts:signInWithPassword", {email:ADMIN_EMAILS[u], password:pw, returnSecureToken:true});
+const fbSignIn = (u, pw) => fbCall("accounts:signInWithPassword", {email:mailOf(u), password:pw, returnSecureToken:true});
 const maskMail = m => m.replace(/^(.).*(@.*)$/, "$1***$2");
 const curAdmin = () => { try { return findAdmin(sessionStorage.getItem("tv-admin")); } catch { return null; } };
-function openAdmin(a) { $("#lock").classList.add("hide"); $("#admin").classList.remove("hide"); $("#who").textContent = a.name; $("#pin").value = ""; $("#defwarn").classList.toggle("hide", !!findAdmin(a.u).custom || fbOn(a.u)); $("#cres").classList.add("hide"); }
+function showMail() { const a = curAdmin(); $("#emcur").textContent = a && mailOf(a.u) ? maskMail(mailOf(a.u)) : "chưa có"; }
+function openAdmin(a) { showMail(); $("#lock").classList.add("hide"); $("#admin").classList.remove("hide"); $("#who").textContent = a.name; $("#pin").value = ""; $("#defwarn").classList.toggle("hide", !!findAdmin(a.u).custom || fbOn(a.u)); $("#cres").classList.add("hide"); }
 $("#lock").onsubmit = async e => {
   e.preventDefault();
   if (lockedMsg()) return;
@@ -1123,7 +1136,7 @@ $("#lock").onsubmit = async e => {
   let a = findAdmin(u) || {salt:"00".repeat(16), hash:"", name:""}, ok = false;
   if (a.u && fbOn(a.u)) { try { await fbSignIn(a.u, pw); ok = true; } catch (er) { if (/LOI_MANG|Failed to fetch/i.test(er.message)) return toast("Không kết nối được máy chủ xác thực. Kiểm tra mạng rồi thử lại."); } }
   else ok = same(await derive(pw, a.salt), a.hash) && !!a.hash;
-  if (ok) { try { sessionStorage.removeItem(LK); sessionStorage.setItem("tv-admin", a.u); } catch {} openAdmin(a); if (!a.custom && !fbOn(a.u)) toast("Bạn đang dùng mật khẩu mặc định. Hãy đổi mật khẩu ở mục Đổi mật khẩu của tab Thiết lập website."); return; }
+  if (ok) { try { sessionStorage.removeItem(LK); sessionStorage.setItem("tv-admin", a.u); } catch {} openAdmin(a); if (!a.custom && !fbOn(a.u)) { $("#admin .tabs [data-t=t5]").click(); } if (!a.custom && !fbOn(a.u)) toast("Bạn đang dùng mật khẩu mặc định. Hãy đổi mật khẩu ở mục Đổi mật khẩu của tab Thiết lập website."); return; }
   failBump(fails());
   toast("Tài khoản hoặc mật khẩu chưa đúng.");
 };
@@ -1135,7 +1148,7 @@ $("#forgot").onsubmit = async e => {
   const u = $("#fu").value.trim().toLowerCase(), box = $("#fres"); box.classList.remove("hide");
   if (!FIREBASE_API_KEY) { box.textContent = "Chức năng gửi thư chưa được bật cho website này. Hãy liên hệ người quản lý website (cần cấu hình Firebase)."; return; }
   failBump(fails());   /* mỗi lần gửi tính như một lần thử, tối đa 5 lần rồi chờ 5 phút */
-  const em = ADMIN_EMAILS[u];
+  const em = mailOf(u);
   if (em) { try { await fbCall("accounts:sendOobCode", {requestType:"PASSWORD_RESET", email:em}); } catch (er) { if (/LOI_MANG|Failed to fetch/i.test(er.message)) { box.textContent = "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."; return; } } }
   box.textContent = "Nếu tài khoản này có email đăng ký, thư đặt lại mật khẩu đã được gửi" + (em ? " đến " + maskMail(em) : "") + ". Hãy mở thư (kiểm tra cả thư rác) và bấm vào liên kết trong thư.";
 };
@@ -1159,6 +1172,24 @@ $("#cpb").onclick = async () => {
   const r = await setPassword(a.u, p1); if (!r) return;
   $("#cres").innerHTML = "✔ Đã đổi mật khẩu cho " + esc(a.name) + "." + hashBox(r.line); $("#cres").classList.remove("hide");
   $("#cpo0").value = $("#cpp").value = $("#cpp2").value = ""; $("#defwarn").classList.add("hide"); toast("Đã đổi mật khẩu.");
+};
+$("#emb").onclick = async () => {
+  const a = curAdmin(); if (!a) return toast("Hãy đăng nhập lại.");
+  if (lockedMsg()) return;
+  const em = $("#emn").value.trim().toLowerCase(), cur = $("#emp").value;
+  if (em.length > 120 || !/^[^\s@]{1,64}@[^\s@]{1,100}\.[^\s@.]{2,}$/.test(em)) return toast("Email chưa đúng định dạng.");
+  if (em === mailOf(a.u)) return toast("Đây đang là email hiện tại của bạn.");
+  let idTok = "";
+  if (fbOn(a.u)) { try { idTok = (await fbSignIn(a.u, cur)).idToken; } catch (er) { if (/LOI_MANG|Failed to fetch/i.test(er.message)) return toast("Không kết nối được máy chủ xác thực."); failBump(fails()); return toast("Mật khẩu hiện tại chưa đúng."); } }
+  else if (!same(await derive(cur, a.salt), a.hash)) { failBump(fails()); return toast("Mật khẩu hiện tại chưa đúng."); }
+  if (FIREBASE_API_KEY) {
+    if (!fbOn(a.u) && !a.custom) return toast("Hãy đổi sang mật khẩu riêng (tab Đổi mật khẩu) trước khi đăng ký email khôi phục.");
+    try { if (fbOn(a.u)) await fbCall("accounts:update", {idToken:idTok, email:em, returnSecureToken:false}); else await fbCall("accounts:signUp", {email:em, password:cur, returnSecureToken:false}); }
+    catch (er) { return toast(/EMAIL_EXISTS/.test(er.message) ? "Email này đã được đăng ký cho một tài khoản khác." : /LOI_MANG|Failed to fetch/i.test(er.message) ? "Không kết nối được máy chủ xác thực." : "Không cập nhật được email trên máy chủ xác thực."); }
+  }
+  const m = mails(); m[a.u] = em; try { localStorage.setItem(MK, JSON.stringify(m)); } catch { return toast("Trình duyệt không cho lưu dữ liệu."); }
+  showMail(); $("#emp").value = $("#emn").value = "";
+  $("#emres").innerHTML = "✔ Đã lưu email khôi phục cho " + esc(a.name) + ": " + esc(maskMail(em)) + "." + (FIREBASE_API_KEY ? "" : " Chức năng gửi thư chưa được bật (chưa có khóa Firebase), email được lưu để dùng khi bật.") + `<div style="font-size:.85rem;color:var(--ink2);margin-top:6px">Để email này áp dụng ở mọi máy, thêm vào <code>ADMIN_EMAILS</code> trong <code>index.html</code>: <code>${esc(a.u)}:"${esc(em)}"</code></div>`; $("#emres").classList.remove("hide"); toast("Đã cập nhật email.");
 };
 /* menu điện thoại + chừa chỗ cho thanh menu cố định khi nhảy tới mục */
 (() => {
