@@ -346,6 +346,7 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
         <div><label for="lm">Bạn đọc (thẻ còn hiệu lực)</label><select id="lm" required></select></div>
         <div><label for="lb">Tài liệu</label><select id="lb" required></select></div></div>
         <button class="btn">Lập phiếu mượn</button></form>
+      <div id="dueBox" class="callout" role="status"></div>
       <div class="tw" style="margin-top:18px"><table><thead><tr><th>Bạn đọc</th><th>Sách</th><th>Ngày mượn</th><th>Hạn trả</th><th>Trạng thái</th><th></th></tr></thead><tbody id="lBody"></tbody></table></div>
     </div>
     <div id="t3" class="pane hide">
@@ -1108,7 +1109,17 @@ function renderBooks() {
   $("#lb").innerHTML = S.books.filter(b => b.avail > 0).map(b => `<option value="${b.id}">${esc(b.title)} (${b.avail} bản)</option>`).join("");
 }
 function loanFine(l) { const end = l.back || today(), late = Math.max(0, daysBetween(l.due, end)); return {late, fine: late * S.settings.fine}; }
+/* phiếu sắp đến hạn trong DUE_DAYS ngày, chưa trả và chưa quá hạn */
+const DUE_DAYS = 3;
+function dueSoon() {
+  return S.loans.filter(l => !l.back).map(l => ({...l, left:daysBetween(today(), l.due)})).filter(l => l.left >= 0 && l.left <= DUE_DAYS).sort((a, b) => a.left - b.left);
+}
+function renderDue() {
+  const d = dueSoon();
+  $("#dueBox").innerHTML = `<b>Sắp đến hạn trong ${DUE_DAYS} ngày: ${d.length} phiếu</b>` + (d.length ? `<ul class="info">${d.map(l => `<li>${esc(l.member)}: ${esc((bookOf(l.bookId) || {}).title || l.bookId)}, ${l.left ? `còn ${l.left} ngày` : "đến hạn hôm nay"} (${fmt(l.due)})</li>`).join("")}</ul>` : "Không có phiếu nào cần nhắc.");
+}
 function renderLoans() {
+  renderDue();
   $("#lBody").innerHTML = [...S.loans].reverse().map(l => {
     const b = bookOf(l.bookId), f = loanFine(l);
     const fa = l.back ? (l.fineAmt ?? f.fine) : f.fine;
