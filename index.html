@@ -309,6 +309,7 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
     <div id="fres" class="hide" style="margin-top:12px"></div></form>
   <div id="admin" class="hide">
     <div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:12px"><span>Đang đăng nhập: <b id="who"></b></span><button class="btn alt sm" id="logout" type="button">Đăng xuất</button></div>
+    <div id="bakNote" class="callout hide" role="status" style="margin:0 0 14px"></div>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-t="t1">Biên mục</button>
       <button role="tab" aria-selected="false" data-t="t4">Bạn đọc</button>
@@ -345,6 +346,7 @@ ol.info{margin:0;padding-left:22px;color:var(--ink2);font-size:.95rem}ol.info li
         <div><label for="lm">Bạn đọc (thẻ còn hiệu lực)</label><select id="lm" required></select></div>
         <div><label for="lb">Tài liệu</label><select id="lb" required></select></div></div>
         <button class="btn">Lập phiếu mượn</button></form>
+      <div id="dueBox" class="callout" role="status"></div>
       <div class="tw" style="margin-top:18px"><table><thead><tr><th>Bạn đọc</th><th>Sách</th><th>Ngày mượn</th><th>Hạn trả</th><th>Trạng thái</th><th></th></tr></thead><tbody id="lBody"></tbody></table></div>
     </div>
     <div id="t3" class="pane hide">
@@ -1107,7 +1109,17 @@ function renderBooks() {
   $("#lb").innerHTML = S.books.filter(b => b.avail > 0).map(b => `<option value="${b.id}">${esc(b.title)} (${b.avail} bản)</option>`).join("");
 }
 function loanFine(l) { const end = l.back || today(), late = Math.max(0, daysBetween(l.due, end)); return {late, fine: late * S.settings.fine}; }
+/* phiếu sắp đến hạn trong DUE_DAYS ngày, chưa trả và chưa quá hạn */
+const DUE_DAYS = 3;
+function dueSoon() {
+  return S.loans.filter(l => !l.back).map(l => ({...l, left:daysBetween(today(), l.due)})).filter(l => l.left >= 0 && l.left <= DUE_DAYS).sort((a, b) => a.left - b.left);
+}
+function renderDue() {
+  const d = dueSoon();
+  $("#dueBox").innerHTML = `<b>Sắp đến hạn trong ${DUE_DAYS} ngày: ${d.length} phiếu</b>` + (d.length ? `<ul class="info">${d.map(l => `<li>${esc(l.member)}: ${esc((bookOf(l.bookId) || {}).title || l.bookId)}, ${l.left ? `còn ${l.left} ngày` : "đến hạn hôm nay"} (${fmt(l.due)})</li>`).join("")}</ul>` : "Không có phiếu nào cần nhắc.");
+}
 function renderLoans() {
+  renderDue();
   $("#lBody").innerHTML = [...S.loans].reverse().map(l => {
     const b = bookOf(l.bookId), f = loanFine(l);
     const fa = l.back ? (l.fineAmt ?? f.fine) : f.fine;
@@ -1117,11 +1129,28 @@ function renderLoans() {
   }).join("") || `<tr><td colspan="6">Chưa có phiếu mượn.</td></tr>`;
 }
 function fillSettings() {
+  renderBackup();
   const s = S.settings, m = {sn:"name", sh:"hours", sl:"loanDays", sm:"max", sf:"fine", sno:"notice", smgr:"mgr", sph:"phone", sem:"email", spay:"payNote"};
   for (const k in m) if (document.activeElement.id !== k) $("#" + k).value = s[m[k]];
 }
 
+/* nhắc sao lưu dữ liệu riêng tư sau BAK_DAYS ngày */
+const BAK_DAYS = 7;
+function backupState() {
+  if (!S.loans.length) return {need:false};
+  if (!S.lastBak) return {need:true, days:null};
+  const days = Math.max(0, daysBetween(S.lastBak, today()));
+  return {need:days > BAK_DAYS, days};
+}
+function renderBackup() {
+  const st = backupState(), el = $("#bakNote");
+  el.classList.toggle("hide", !st.need);
+  el.innerHTML = st.need ? `<b>${st.days === null ? "Chưa sao lưu dữ liệu bạn đọc lần nào" : `Đã ${st.days} ngày chưa sao lưu dữ liệu bạn đọc`}</b>Bạn đọc và phiếu mượn chỉ nằm trên trình duyệt này, xóa dữ liệu trình duyệt là mất. <button type="button" class="btn sm" id="bakNow" style="margin-left:6px">Sao lưu ngay</button>` : "";
+}
+function doBackup() { dl({members:S.members, loans:S.loans}, "sao-luu-ban-doc-RIENG-TU.json"); S.lastBak = today(); save(); toast("Đã tải tệp sao lưu. Hãy cất ở nơi an toàn."); }
+
 /* events */
+$("#bakNote").onclick = e => { if (e.target.id === "bakNow") doBackup(); };
 $("#q").addEventListener("input", renderSearch);
 ["late", "cnt"].forEach(i => $("#" + i).addEventListener("input", renderFine));
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -1295,7 +1324,7 @@ $("#setForm").onsubmit = e => {
 };
 const dl = (obj, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:"application/json"})); a.download = name; a.click(); };
 $("#exp").onclick = () => dl({v:Math.floor(Date.now() / 1000), settings:S.settings, books:S.books}, "data.json");
-$("#bak").onclick = () => dl({members:S.members, loans:S.loans}, "sao-luu-ban-doc-RIENG-TU.json");
+$("#bak").onclick = doBackup;
 $("#imp").onclick = () => $("#file").click();
 const okUrl = u => !u || /^https:\/\//.test(u), okRead = r => !r || /^books\/[\w.\-]+\.txt$/.test(r);
 const cleanBook = b => { if (!b || typeof b !== "object" || !String(b.title || "").trim()) return null; const c = Math.max(0, Math.floor(+b.copies) || 0), a = Math.min(c, Math.max(0, Math.floor(+b.avail) || 0)); return {...b, id:String(b.id || ""), title:String(b.title), author:String(b.author || ""), copies:c, avail:a, url:okUrl(b.url) ? b.url : "", cover:okUrl(b.cover) || /^books\/covers\/[\w.\-]+\.(jpg|png|webp)$/.test(b.cover || "") ? b.cover : "", read:okRead(b.read) ? b.read : ""}; };
