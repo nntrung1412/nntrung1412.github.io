@@ -1271,6 +1271,7 @@ $("#loanForm").onsubmit = e => {
   if (dbt.overdue || dbt.unpaid) return toast(dbt.overdue ? `Bạn đọc đang giữ sách quá hạn (tạm tính phạt ${money(dbt.sum)}đ). Cần trả sách và nộp phạt trước khi mượn tiếp.` : `Bạn đọc còn nợ phạt ${money(dbt.sum)}đ. Cần nộp phạt trước khi mượn tiếp.`);
   const active = S.loans.filter(l => !l.back && l.member === member).length;
   if (!b || b.avail < 1) return toast("Tài liệu này đã hết bản.");
+  if (S.loans.some(l => !l.back && l.member === member && (l.bookId === b.id || (bookOf(l.bookId) || {}).title === b.title))) return toast(`Bạn đọc đang mượn “${b.title}”. Mỗi nhan đề chỉ được mượn một bản cùng lúc.`);
   if (active >= S.settings.max) return toast(`Bạn đọc đã mượn đủ ${S.settings.max} cuốn. Cần trả bớt trước.`);
   const n = "L" + String(Math.max(0, ...S.loans.map(l => +l.id.slice(1))) + 1).padStart(3, "0");
   S.loans.push({id:n, member, bookId:b.id, out:today(), due:iso(addDays(new Date(), S.settings.loanDays)), back:null});
