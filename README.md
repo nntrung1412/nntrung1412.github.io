@@ -43,3 +43,22 @@ Nhóm sinh viên thực hiện: Nguyễn Ngọc Trung - 2510002664; Lê Thanh Ph
 Xem thư mục [docs/](docs/README.md): sơ đồ Mermaid, Graphviz và mã nguồn.
 
 Trang sơ đồ Mermaid: [docs.html](docs.html)
+
+## Quy trình Git và Jira
+
+- Công việc quản lý trên Jira, mã dạng `TVST-số`. Tên nhánh, commit và pull request đều có mã này.
+- `main`: bản đang chạy, mỗi bản có tag. `develop`: nơi gộp tính năng.
+- Tính năng: tách nhánh `TVST-số-mô-tả` từ `develop`, mở pull request vào `develop`.
+- Phát hành: nhánh `release/...` tách từ `develop`, gộp vào `main` và `develop`.
+- Sửa lỗi gấp: tách nhánh từ `main`, gộp vào cả `main` và `develop`.
+- Các thay đổi: xem [CHANGELOG.md](CHANGELOG.md).
+
+## Kiểm thử
+
+Cần Python và Playwright (`pip install playwright`, `playwright install chromium`). Chạy từng tệp:
+
+```
+python tests/test_muon_trung.py
+python tests/test_sao_luu.py
+python tests/test_sap_den_han.py
+```
